@@ -1,0 +1,2 @@
+GSAP 3.15.1 — Standard 'no charge' license: https://gsap.com/standard-license
+Free for commercial use incl. all plugins. Restriction: may not be used in tools that compete with Webflow's visual animation builder.
