@@ -1,0 +1,62 @@
+# Asset Manifest — 1202 Studio
+
+Every generated asset with model, settings, reference media and job ID, so it can be regenerated or used as a reference later.
+Higgsfield job IDs can be passed back as `medias[].value` (role `image_references`) for consistency.
+
+## Reference uploads (style-only; never reproduce their characters/logos/text)
+
+| File | Higgsfield media_id |
+|---|---|
+| references/ref-01-outlaw-poster.png | `d534c62e-71bd-4a3b-b240-467338773e32` |
+| references/ref-02-studio01.jpeg | `44a6280a-aeb0-4cf0-a4e2-c3983062a123` |
+| references/ref-03-mechoryn.png | `993d7ed9-d64d-486d-8689-0e8446208314` |
+| references/ref-04-dikshant.png.jpg | `d38511b0-36f0-4fca-9a15-a7ea49cf4ddb` |
+
+## Phase 1 — drafts (2026-11-30) · total spend 9.0 credits (399.04 → 390.04)
+
+Seeds: the Higgsfield API does not return seeds for these models. Regenerate from the job ID (as a reference) plus the prompt.
+
+| # | File (design/drafts/) | Model · settings | Refs | Job ID | Cost |
+|---|---|---|---|---|---|
+| 0 | mascot-a-bit1202.png | nano_banana_2 · 1k · 1:1 | — | `8935f135-fb51-4e2e-934b-124e4841af94` | 1.5 |
+| 1 | mascot-b-volt.png | nano_banana_2 · 1k · 1:1 | — | `ad7f423e-be8d-4f60-bcf5-f350e6505dd4` | 1.5 |
+| 2 | mascot-c-sonkun.png | nano_banana_2 · 1k · 1:1 | — | `33ec686d-4b12-4d99-87b8-0b267b32fea5` | 1.5 |
+| 3 | service-room-redecor.png | gpt_image_2_6 · low · 1k · 4:5 | ref-03 | `e7446bc1-ad13-4abe-b351-48c791b93cca` | 0.75 |
+| 4 | service-character-design.png | gpt_image_2_6 · low · 1k · 4:5 | ref-01 | `2cedd83a-3a24-4b83-b5ed-281237eda868` | 0.75 |
+| 5 | sfx-katakana-sheet.png (+ `-clean`) | gpt_image_2_6 · low · 1k · 1:1 · background transparent | — | `60b834a9-7ef3-4e45-8b13-9dd3d116945b` | 0.75 |
+| 6 | hero-a-light-v1-rejected-dark.png | gpt_image_2_6 · low · 1k · 16:9 | job 0 + ref-02 | `031185cd-598a-4885-9c07-41c7a8599e9e` | 0.75 |
+| 7 | hero-b-dark.png | gpt_image_2_6 · low · 1k · 16:9 | job 0 + ref-01 | `441e8a58-0226-48c4-b18a-be7ae175cb11` | 0.75 |
+| 8 | hero-a-light.png | gpt_image_2_6 · low · 1k · 16:9 · background opaque | job 0 + ref-02 | `4bfcd8f2-ecd4-4e09-999b-52d36d95c354` | 0.75 |
+
+Notes
+- #6 was rejected because the model rendered a dark vignette, which is wrong for Direction A. #8 fixes it by putting "ENTIRE background flat paper-grey, no dark areas" first in the prompt.
+- #5: the transparent PNG has a semi-transparent dark glow. It was cleaned by zeroing alpha below 235 (`sfx-katakana-sheet-clean.png`), then cut into `design/preview/assets/sfx-*.webp`. For Phase 2, vectorize the lettering or regenerate each word on its own.
+- Preview WebPs in `design/preview/assets/` are resized copies made with PIL (quality 78–85).
+
+### Prompts (verbatim)
+
+**#0 mascot A — BIT-1202**
+> Original mascot character concept, NOT based on any existing franchise. Name: "BIT-1202". A small chibi courier robot (2.5 heads tall) whose helmet is shaped like a Vietnamese non la conical hat with thin circuit-trace lines and a tiny antenna tipped with a glowing square. Face is a rounded black CRT visor screen showing two cute pixel eyes and a smile. Chunky streetwear: oversized cyan bomber jacket with a '1202' patch, navy cargo shorts, big hot-pink chunky sneakers. Holding a stylus like a sword. Energetic pose, peace sign. Anime streetwear illustration, bold confident ink lineart, flat cel shading with subtle halftone dots, limited palette: navy ink #1B2440, peach #FFB38A, cyan #3FD3DA, hot pink #FF3D7F, off-white. Full body, 3/4 view, plain light paper-grey background #E4E6E1 with a big peach circle behind, a few handwritten margin scribbles, small stars and lightning doodles, technical line annotation callouts. Clean, readable silhouette, mascot-friendly.
+
+**#1 mascot B — VOLT**
+> Original mascot character concept, NOT based on any existing franchise. Name: "VOLT". A cheeky electric fox spirit mascot, chibi proportions, standing upright. Its fluffy tail ends in a two-prong power plug and a coiled cable; small lightning-bolt shaped ear tips; wears an oversized navy hoodie with a '1202' chest print and tiny round tech goggles pushed up on its head. Sparks crackle around its paws. Mischievous grin, one fang. Anime streetwear illustration, bold confident ink lineart, flat cel shading with subtle halftone dots, limited palette: navy ink #1B2440, amber #FFB020, hot magenta #FF2E88, cyan #3FD3DA, off-white. Full body, 3/4 view, plain light paper-grey background #E4E6E1 with a big peach circle behind, scribbled doodles (stars, crown, lightning), handwritten margin note. Clean readable silhouette, mascot-friendly.
+
+**#2 mascot C — SON-KUN**
+> Original mascot character concept, NOT based on any existing franchise. Name: "SON-KUN". A chibi avatar of a young Vietnamese creative-technologist: messy black hair, big expressive eyes, confident grin, wearing an oversized peach techwear jacket covered in sticker patches, a cyan scarf, wireless headphones around the neck, and holding a glowing drawing tablet. A tiny round helper drone with one camera eye floats beside him. Pose: pointing forward at the viewer like 'let's go!'. Anime streetwear illustration, bold confident ink lineart, flat cel shading with subtle halftone dots, limited palette: navy ink #1B2440, peach #FFB38A, cyan #3FD3DA, hot pink #FF3D7F, off-white. Full body, 3/4 view, plain light paper-grey background #E4E6E1 with a big peach circle behind, scribbled doodles (stars, crown, lightning, smiley), handwritten margin note. Clean readable silhouette, mascot-friendly.
+
+**#3 service — room redecor**
+> Use the reference ONLY for illustration style, line weight, palette and poster-card layout language; do NOT copy its character, helmet, logos or text. Service card illustration for 'AI ROOM REDECORATION'. Split composition with a diagonal slash: left half a plain, messy small apartment bedroom drawn in grey sketch lines (BEFORE), right half the same room redesigned in full color — cozy Japanese-Scandinavian decor, plants, warm lamp, wood shelves, LED strip (AFTER). Small HUD label tags '01 BEFORE' and '02 AFTER', a few price-tag stickers floating, a dotted measuring annotation line. Anime streetwear illustration, bold ink lineart, flat cel shading, halftone accents, palette navy #1B2440, peach #FFB38A, cyan #3FD3DA, hot pink #FF3D7F, paper-grey #E4E6E1. No people. Clean, readable.
+
+**#4 service — character design**
+> Use the reference ONLY for HUD/poster layout language, texture and amber-magenta duotone; do NOT copy any character, face, title, logo or text from it. Service card illustration for 'AI CHARACTER DESIGN': an ORIGINAL anime girl character (short silver bob with a cyan streak, mechanic jumpsuit tied at the waist, wrench on shoulder, confident smirk) shown as a character-select stats card: big portrait inside a HUD frame with corner brackets, a small radar reticle, stat bars labeled 'SPD', 'STR', 'CHARM', a barcode and serial micro-text 'OC-1202-07', vertical decorative katakana 'キャラクター' on the side. Dark near-black background #0E0D12, amber #FFB020 and magenta #FF2E88 duotone, cyan accent, halftone and scratched print texture. Anime cel shading, bold lineart.
+
+**#5 SFX sheet**
+> Sticker sheet of hand-inked Japanese manga sound-effect lettering (onomatopoeia), each word isolated with generous spacing on a transparent background, for use as web UI stickers. Words (katakana, exactly as written): 'ドン!' (huge impact), 'ゴゴゴ' (menacing rumble, stacked vertically), 'バーン!' (burst), 'シュッ' (fast swoosh), 'キラッ' (sparkle), 'ズバッ' (slash). Style: bold brush-ink manga lettering, thick black outline with a white inner stroke, fills in hot pink #FF3D7F, cyan #3FD3DA, amber #FFB020 and navy #1B2440, small speed lines and impact sparks attached, slightly skewed dynamic angles. Each word clearly separated in a 3x2 grid. No background, no extra text.
+
+**#7 hero B — dark**
+> Hero key art illustration for a website (NO readable text, NO logos). Image 1 is our mascot BIT-1202 (chibi robot with Vietnamese conical non la hat with circuit lines, black CRT visor face with pixel eyes, bomber jacket with '1202' patch, sneakers) — keep his design. Image 2 is ONLY a reference for the dark HUD poster language, scratched print texture, halftone and amber/magenta duotone; do NOT copy any character, face, title or text from it. Scene: night, mascot in a low heroic three-quarter pose on the right 60% of the frame, rim-lit in magenta, jacket recolored amber, a big radar reticle and target circle behind him, thin HUD frame brackets, barcodes and tiny serial-number marks, a holographic sticker accent, speed lines radiating from behind; left 40% is near-black #0E0D12 empty space for a headline. Amber #FFB020 + magenta #FF2E88 duotone with cyan pixel eyes as the only cool accent. Anime cel shading, bold ink lineart, film grain and halftone.
+
+**#8 hero A — light (final draft)**
+> BRIGHT DAYTIME LIGHT-THEMED hero illustration. The ENTIRE background is flat light paper-grey #E4E6E1 (like newsprint paper) — absolutely no dark areas, no black, no vignette, no glow. NO text, NO UI, NO logos. Image 1 is our mascot BIT-1202 (chibi robot, Vietnamese conical non la hat with circuit lines, black CRT visor face with cyan pixel eyes, cyan bomber jacket with '1202' patch, navy shorts, hot pink sneakers) — keep his design exactly. Image 2 is ONLY a style reference for the light paper background, big peach circle and thin technical line annotations; do NOT copy its character. Composition: mascot leaping toward the viewer in a dynamic foreshortened anime pose, stylus thrust forward, placed in the right 60% of the frame over a large flat peach #FFB38A circle; thin navy technical callout lines with small arrows, crosshair reticles, little stars, lightning doodles, a handwritten-style squiggle; left 40% is empty light paper-grey for a headline. Bold navy ink lineart, flat cel shading, halftone dots, palette navy #1B2440, peach, cyan #3FD3DA, hot pink #FF3D7F.
+
+(#6 used the same prompt as #8 minus the first sentence and the `background: opaque` setting.)
