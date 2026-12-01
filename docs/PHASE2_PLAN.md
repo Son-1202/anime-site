@@ -14,6 +14,7 @@
 | 9 | Repo / domain | Keep this repo; **buy a new domain on Cloudflare** together during setup |
 | 10 | Credits | OK to spend on finals (≈150; see §4) |
 | 11 | Hero video | Recommendation: **no video in v1** (§3) |
+| — | Form submit | Single **"SEND IT!"** sakuga button; **"Hold to send" (Aura Clash) removed** and the library dropped from the stack |
 | — | Language / region | **English only, US/EU focus. No Vietnamese page and no Vietnam-specific references** (removed nón lá robot, HCMC mentions, Shopee/Zalo/MoMo) |
 
 ## 1. Stack (updated: all-Cloudflare, no Vercel)
@@ -34,7 +35,7 @@
 | 0 | Lock the remaining answers (§5) | Son + PM | — | Updated docs |
 | 1 | **Final assets** (Higgsfield) | sub-agent "assets" | mascot pick | `public/assets/**` + MANIFEST entries |
 | 2 | Scaffold: Next.js static export + TS + Tailwind v4, tokens → CSS vars + `@theme`, `next/font` (latin), content in `content/services.json` + `content/work/*.mdx` | PM | 0 | Repo skeleton, CI (lint, typecheck, build) |
-| 3 | Motion core: `useGSAP` provider, Lenis↔ScrollTrigger, CustomEase registry, shared effects canvas, `useReducedMotion`, sakuga/aura client-only wrappers | PM | 2 | `lib/motion/*`, `components/fx/*` |
+| 3 | Motion core: `useGSAP` provider, Lenis↔ScrollTrigger, CustomEase registry, shared effects canvas, `useReducedMotion`, sakuga client-only wrappers (button, tabs, slider, progress) | PM | 2 | `lib/motion/*`, `components/fx/*` |
 | 4 | Sections: Hero → Marquee → Services (+5 demos) → Work (+case pages) → Process → About → FAQ → Form → Footer | sub-agent "sections" (worktree), PM review | 2, 3 (+1) | `components/sections/*` |
 | 5 | Cloudflare Worker: form API, Turnstile, R2, D1, email; `wrangler.toml`; secrets via `wrangler secret` (never committed) | PM | 0, 4 | Working submit + success/fail |
 | 6 | Preloader + section wipes + polish (last, per brief) | PM | 4 | — |

@@ -393,3 +393,8 @@ The lead ran the preview in Playwright's bundled headless Chromium (the sub-agen
 - ⚠️ ScrollTrigger + scrubbed `clip-path` wipe: the timeline must give the wipe tween the full duration (1.0) and overlap the content fade, or the wipe finishes in the first ~20% of the scroll and is never seen. Refresh triggers after `document.fonts.ready` too.
 - Aura Clash `aura-button` is wired as an optional "HOLD TO SEND" only when the preview is served over http, with WebGL2 and motion on. Verified when served (headless Chromium + SwiftShader WebGL2): the element is defined and rendered, with no page errors (only GPU ReadPixels performance warnings).
 - Not yet tested: Safari, Firefox, real iOS/Android, a screen reader. That is Phase 2 QA.
+
+## 9. Decision update (2026-12-01)
+
+- **Aura Clash UI removed from the project.** Son chose to keep only the "SEND IT!" sakuga button. The `design/preview/vendor/aura-clash-ui/` copy is deleted. No Aura code, shaders or sounds ship.
+- sakuga-vfx shadow gotcha: `--sk-btn-sh` / `--sk-alt-sh` default to `var(--sk-sh)` resolved at `:root` (lavender), so overriding `--sk-sh` in a scene block does not change the button shadow. Set `--sk-btn-sh`, `--sk-alt-sh` and `--sk-btn-line` explicitly per scene.

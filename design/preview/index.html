@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-mode="hybrid" data-aura-theme="dark" data-aura-element="solar">
+<html lang="en" data-mode="hybrid">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,11 +27,11 @@
 [data-scene=day]{ --bg:var(--paper); --surface:var(--paper-hi); --fg:var(--ink); --fg-muted:var(--ink-muted); --line:var(--ink);
   --accent:var(--pink); --accent-text:var(--pink-text); --accent-2:var(--cyan); --accent-3:var(--peach); --cta-bg:var(--ink); --cta-fg:var(--paper-hi);
   --doodle:var(--ink); --hud:var(--ink);
-  --sk-card:var(--paper-hi); --sk-ink:var(--ink); --sk-dim:var(--ink-muted); --sk-soft:var(--peach); --sk-pri:var(--cyan); --sk-pri-ink:var(--ink); --sk-acc:var(--pink); --sk-track:#c9ccc4; --sk-fill:var(--pink); --sk-r:2px; --sk-sh:5px 5px 0 var(--ink); --sk-tick:var(--ink); --sk-on-pri:var(--ink); }
+  --sk-card:var(--paper-hi); --sk-ink:var(--ink); --sk-dim:var(--ink-muted); --sk-soft:var(--peach); --sk-pri:var(--cyan); --sk-pri-ink:var(--ink); --sk-acc:var(--pink); --sk-track:#c9ccc4; --sk-fill:var(--pink); --sk-r:2px; --sk-sh:5px 5px 0 var(--ink); --sk-btn-sh:5px 5px 0 var(--pink); --sk-alt-sh:5px 5px 0 var(--ink); --sk-btn-line:var(--ink); --sk-alt-line:var(--ink); --sk-bw:3px; --sk-tick:var(--ink); --sk-on-pri:var(--ink); }
 [data-scene=night]{ color-scheme:dark; --bg:var(--void); --surface:var(--void-hi); --fg:var(--bone); --fg-muted:var(--bone-muted); --line:var(--amber);
   --accent:var(--magenta); --accent-text:var(--magenta); --accent-2:var(--amber); --accent-3:var(--magenta); --cta-bg:var(--amber); --cta-fg:var(--void);
   --doodle:var(--lime); --hud:var(--amber);
-  --sk-card:var(--void-hi); --sk-ink:var(--bone); --sk-dim:var(--bone-muted); --sk-soft:var(--magenta); --sk-pri:var(--amber); --sk-pri-ink:var(--void); --sk-acc:var(--lime); --sk-track:#3a3442; --sk-fill:var(--amber); --sk-r:2px; --sk-sh:5px 5px 0 var(--magenta); --sk-tick:var(--amber); --sk-btn-line:var(--amber); --sk-on-pri:var(--void); }
+  --sk-card:var(--void-hi); --sk-ink:var(--bone); --sk-dim:var(--bone-muted); --sk-soft:var(--magenta); --sk-pri:var(--amber); --sk-pri-ink:var(--void); --sk-acc:var(--lime); --sk-track:#3a3442; --sk-fill:var(--amber); --sk-r:2px; --sk-sh:5px 5px 0 var(--magenta); --sk-btn-sh:5px 5px 0 var(--magenta); --sk-alt-sh:5px 5px 0 var(--magenta); --sk-alt-line:var(--amber); --sk-bw:3px; --sk-tick:var(--amber); --sk-btn-line:var(--amber); --sk-on-pri:var(--void); }
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -357,7 +357,7 @@ html.rm .svc .speed{display:none}
   <b>PREVIEW</b>
   <div class="grp" role="group" aria-label="Direction"><span>DIR</span>
     <button data-mode="a" aria-pressed="false">A · Light</button><button data-mode="b" aria-pressed="false">B · Dark</button><button data-mode="hybrid" aria-pressed="true">Hybrid ★</button></div>
-  <div class="grp" role="group" aria-label="Mascot option"><span>PET</span><button data-mascot="p1" aria-pressed="true">CAT</button><button data-mascot="p2" aria-pressed="false">PUPPY</button><button data-mascot="p3" aria-pressed="false">HELPER</button></div>
+  <div class="grp" role="group" aria-label="Mascot option"><span>PET</span><button data-mascot="p1" aria-pressed="false">CAT</button><button data-mascot="p2" aria-pressed="false">PUPPY</button><button data-mascot="p3" aria-pressed="true">HELPER ✓</button></div>
   <div class="grp"><button id="dpReplay">↻ Intro</button><button id="dpMotion" aria-pressed="true">Motion: on</button><button id="dpMobile">▯ Mobile 390</button></div>
   <button class="x" id="dpMin" aria-label="Collapse preview controls">–</button>
 </div>
@@ -388,7 +388,7 @@ html.rm .svc .speed{display:none}
 <section id="hero" class="band" data-band="day" aria-labelledby="heroTitle">
   <div class="wipe"></div>
   <div class="hero-art" aria-hidden="true">
-    <img id="heroImg" src="assets/son-p1.webp" alt="" width="750" height="1002" fetchpriority="high">
+    <img id="heroImg" src="assets/son-p3.webp" alt="" width="750" height="1002" fetchpriority="high">
   </div>
   <svg class="deco" data-depth="30" style="left:37%;top:13%;width:56px" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M32 2v18M32 44v18M2 32h18M44 32h18" stroke="currentColor" stroke-width="1.5"/></svg>
   <svg class="deco" data-depth="-40" style="left:43%;top:70%;width:28px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--accent)"/></svg>
@@ -495,13 +495,12 @@ html.rm .svc .speed{display:none}
         </div>
         <div class="submit-row">
           <sakuga-button type="button" id="sendBtn"><span data-i18n="form.send">Send it!</span></sakuga-button>
-          <span id="auraSlot"></span>
           <span class="note" data-i18n="form.sendNote">no spam, promise</span>
         </div>
         <p class="sr" aria-live="polite" id="formStatus"></p>
       </form>
       <aside class="summary" aria-label="Request summary">
-        <img class="mascot-img" src="assets/son-p1.webp" alt="Son, the 1202 Studio mascot" width="900" height="900" loading="lazy">
+        <img class="mascot-img" src="assets/son-p3.webp" alt="Son, the 1202 Studio mascot" width="900" height="900" loading="lazy">
         <dl>
           <dt>SERVICES</dt><dd id="sumSvc">—</dd>
           <dt>BUDGET</dt><dd id="sumBud">—</dd>
@@ -534,7 +533,7 @@ html.rm .svc .speed{display:none}
 
 <div id="cutin" role="status" aria-live="polite">
   <img class="sfx" src="assets/sfx-baan.webp" alt="" aria-hidden="true">
-  <img class="face mascot-img" src="assets/son-p1.webp" alt="">
+  <img class="face mascot-img" src="assets/son-p3.webp" alt="">
   <div><strong data-i18n="toast.t">Request received!</strong><span data-i18n="toast.s">I'll reply within 12h and start right away.</span></div>
 </div>
 
@@ -958,12 +957,6 @@ $('#dpMin').addEventListener('click', e => { const p = $('#dp'); p.classList.tog
 $('#dpMobile').addEventListener('click', () => { const m = $('#mframe'); $('iframe', m).src = location.pathname + '?embed=1&mode=' + root.dataset.mode + '&mascot=' + MASCOT; m.classList.add('open'); m.setAttribute('aria-hidden','false'); });
 $('#mframe').addEventListener('click', e => { if (e.target === e.currentTarget || e.target.tagName === 'P') { e.currentTarget.classList.remove('open'); $('iframe', e.currentTarget).src = 'about:blank'; } });
 
-/* ---------- optional: Aura Clash hold-to-charge (served over http only, WebGL2, motion on) ---------- */
-if (location.protocol !== 'file:' && !RM && !root.classList.contains('embed')) {
-  const s = document.createElement('script'); s.type = 'module';
-  s.textContent = `if(document.createElement('canvas').getContext('webgl2')){try{const m=await import('./vendor/aura-clash-ui/aura-clash.js');m.AuraClash.muted=true;const b=document.createElement('aura-button');b.setAttribute('label','HOLD TO SEND');document.getElementById('auraSlot').appendChild(b);b.addEventListener('click',()=>document.getElementById('sendBtn').click());}catch(e){console.warn('Aura Clash not loaded',e)}}`;
-  document.body.appendChild(s);
-}
 
 /* ---------- mascot option (preview only) ---------- */
 let MASCOT = 'a';
@@ -978,7 +971,7 @@ $$('#dp [data-mascot]').forEach(b => b.addEventListener('click', () => { applyMa
 if (innerWidth < 700){ $('#dp').classList.add('min'); $('#dpMin').textContent = '+'; }
 applyMode(params.get('mode') || store.get('mode') || 'hybrid');
 applyLang('en', false);
-applyMascot(['p1','p2','p3'].includes(params.get('mascot') || store.get('mascot')) ? (params.get('mascot') || store.get('mascot')) : 'p1');
+applyMascot(['p1','p2','p3'].includes(params.get('mascot') || store.get('mascot')) ? (params.get('mascot') || store.get('mascot')) : 'p3');
 marquee(); wipes(); reveals(); updateNav();
 if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
 new ResizeObserver(() => ScrollTrigger.refresh()).observe(document.querySelector('main'));
