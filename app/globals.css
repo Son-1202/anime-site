@@ -72,6 +72,28 @@ html.lenis, html.lenis body { height: auto; }
 /* ============ PRELOADER ============ */
 #pre { position: fixed; inset: 0; z-index: 2000; background: var(--void); color: var(--bone); display: none; place-items: center; overflow: hidden; clip-path: circle(150% at 50% 50%); }
 html[data-intro] #pre { display: grid; }
+/* The opening is driven by CSS so it starts at first paint and never waits for JS hydration (mobile LCP).
+   JS only adds extras: canvas speed lines, scrambled title, sound, skip. Desktop ≈2.25 s, phones ≈1.2 s. */
+html[data-intro] body { overflow: hidden; }
+html[data-intro] #pre {
+  --t-slam: .55s; --t-hit: .77s; --t-iris: 1.6s; --d-iris: .65s;
+  animation: pre-shake .28s linear var(--t-hit) 1, pre-iris var(--d-iris) cubic-bezier(.65, 0, .35, 1) var(--t-iris) forwards;
+  background: var(--void) repeating-conic-gradient(from 0deg at 50% 50%, rgba(243, 233, 216, .5) 0deg .5deg, transparent .5deg 6deg);
+}
+html[data-intro] #pre .pre-sfx { animation: pre-slam .22s cubic-bezier(.7, 0, .84, 0) var(--t-slam) both, pre-breathe .4s ease-in-out calc(var(--t-hit) + .05s) 2 alternate; }
+html[data-intro] #pre::after { content: ''; position: absolute; inset: 0; background: #fff; mix-blend-mode: difference; opacity: 0; pointer-events: none; animation: pre-flash 60ms steps(1) var(--t-hit) 1; }
+@media (max-width: 900px) { html[data-intro] #pre { --t-slam: .26s; --t-hit: .48s; --t-iris: .77s; --d-iris: .45s; background-color: rgba(14, 13, 18, .82); } }
+html.intro-skip #pre { display: none !important; }
+@keyframes pre-slam { from { transform: scale(3.2) rotate(-24deg); opacity: 0; } to { transform: rotate(-6deg); opacity: 1; } }
+@keyframes pre-breathe { from { transform: rotate(-6deg); } to { transform: scale(1.06) rotate(-6deg); } }
+@keyframes pre-flash { 0%, 100% { opacity: 1; } }
+@keyframes pre-shake { 0% { translate: 8px -4px; } 25% { translate: -8px 4px; } 50% { translate: 5px -2px; } 75% { translate: -3px 0; } 100% { translate: 0 0; } }
+@keyframes pre-iris { from { clip-path: circle(150% at 50% 50%); } to { clip-path: circle(0% at 50% 50%); visibility: hidden; } }
+@keyframes pre-fade { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  html[data-intro] #pre { animation: pre-fade .3s ease .6s forwards; background: var(--void); }
+  html[data-intro] #pre .pre-sfx, html[data-intro] #pre::after { animation: none; transform: rotate(-6deg); }
+}
 #pre canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 #pre .pre-line { position: absolute; top: calc(50% + min(22vw, 190px)); left: 0; right: 0; text-align: center; font: 700 13px/1 var(--f-mono); letter-spacing: .3em; color: var(--amber); }
 #pre .pre-sfx { position: relative; width: min(64vw, 420px); filter: drop-shadow(8px 8px 0 #000); }
@@ -122,7 +144,7 @@ html[data-intro] #pre { display: grid; }
 .hero-art::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--bg) 0%, transparent 26%); }
 .hero-copy { position: relative; z-index: 2; padding-top: clamp(40px, 8vh, 110px); max-width: min(820px, 50vw); }
 .brush { font: 400 clamp(28px, 3.4vw, 52px)/1 var(--f-brush); color: var(--fg); display: flex; align-items: center; gap: 14px; margin: 18px 0 2px; }
-.brush b { font-weight: 400; color: var(--accent); position: relative; }
+.brush b { font-weight: 400; color: var(--accent-text); position: relative; }
 .brush b::after { content: ''; position: absolute; left: -4%; right: -6%; bottom: -.08em; height: .16em; background: var(--accent-2); transform: rotate(-2deg); z-index: -1; border-radius: 4px; }
 .mega { font: 400 var(--fs-mega)/.86 var(--f-display); text-transform: uppercase; margin: 6px 0 22px; padding-top: .06em; letter-spacing: -.005em; }
 .mega .line { display: block; }
@@ -141,7 +163,7 @@ html.js .mega { opacity: 0; animation: reveal 0s 3.6s forwards; }
   .hero-art { position: relative; right: auto; top: auto; bottom: auto; width: calc(100% + 2 * var(--gutter)); margin: 0 calc(-1 * var(--gutter)); aspect-ratio: 4 / 3.1; }
   .hero-art img { object-position: 50% 20%; object-fit: cover; }
   .hero-art::before { background: linear-gradient(0deg, var(--bg) 0%, transparent 24%); }
-  .hero-copy { padding-top: 0; margin-top: -28px; max-width: none; }
+  .hero-copy { padding-top: 0; margin-top: 12px; max-width: none; }
   .hero-note, .deco { display: none; }
   .hero-ctas .btn { flex: 1 1 100%; justify-content: center; }
 }

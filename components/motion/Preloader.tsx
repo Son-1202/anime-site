@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import { gsap } from '@/lib/motion/gsap';
-import { flash, shake, thump } from '@/lib/motion/fx';
+import { thump } from '@/lib/motion/fx';
 import { prefersReduced } from '@/lib/motion/reduced';
 import { markIntroDone } from '@/lib/motion/intro';
 import { lockScroll } from '@/lib/motion/scroll';
@@ -22,8 +22,7 @@ function speedLines(cv: HTMLCanvasElement) {
     const cy = H / 2;
     const R = Math.hypot(W, H) / 2;
     const r0 = Math.min(W, H) * 0.24;
-    ctx.fillStyle = '#0E0D12';
-    ctx.fillRect(0, 0, W, H);
+    ctx.clearRect(0, 0, W, H);
     const n = matchMedia('(pointer: coarse)').matches ? 75 : 150;
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2;
@@ -43,8 +42,9 @@ function speedLines(cv: HTMLCanvasElement) {
 
 /**
  * EP.00 opening cut-in (MOTION.md §2 #1): once per session (decided before paint by the inline boot script
- * in app/layout.tsx), ≤2.3 s, skippable by button, click, Esc/Enter/Space. Speed lines → scrambled title →
- * ドン! slam + impact → iris close. Reduced motion: a static card for 0.6 s, then a fade.
+ * in app/layout.tsx). The beats (ドン! slam, 1-frame flash, shake, iris close) are pure CSS in globals.css so they
+ * start at first paint; this component adds canvas speed lines, the scrambled title, the thump and skip handling.
+ * Desktop ≈2.25 s, phones ≈1.2 s. Reduced motion: a static card for 0.6 s, then a fade.
  */
 export default function Preloader() {
   const pre = useRef<HTMLDivElement>(null);
@@ -55,6 +55,7 @@ export default function Preloader() {
 
   useEffect(() => {
     const html = document.documentElement;
+    const el = pre.current!;
     if (!html.hasAttribute('data-intro')) {
       markIntroDone();
       return;
@@ -66,39 +67,52 @@ export default function Preloader() {
     }
     html.dataset.introPlayed = '1';
     lockScroll(true);
+
     let stopLines = () => {};
+    let finished = false;
     const finish = () => {
+      if (finished) return;
+      finished = true;
       stopLines();
       html.removeAttribute('data-intro');
       lockScroll(false);
       markIntroDone();
     };
 
-    const tl = gsap.timeline({ onComplete: finish });
-    if (prefersReduced()) {
-      tl.to(pre.current, { opacity: 0, duration: 0.3, delay: 0.6 });
+    // The CSS animation (globals.css, "PRELOADER") is the source of truth; find its closing animation.
+    const closing = el.getAnimations?.().find((a) => {
+      const name = (a as CSSAnimation).animationName;
+      return name === 'pre-iris' || name === 'pre-fade';
+    });
+    const timers: number[] = [];
+    if (!closing || closing.playState === 'finished') {
+      finish(); // hydrated after the intro already ended (slow device) or no animation support
     } else {
-      stopLines = speedLines(canvas.current!);
-      tl.set(sfx.current, { scale: 3.2, rotate: -24, opacity: 0 })
-        .to(line.current, { duration: 0.7, scrambleText: { text: '1202 STUDIO PRESENTS', chars: 'アイウエオカキクケコ1202', speed: 0.7 } }, 0.1)
-        .to(sfx.current, { scale: 1, rotate: -6, opacity: 1, duration: 0.22, ease: 'power4.in' }, 0.55)
-        .add(() => {
-          flash();
-          shake(pre.current, 8);
-          thump(55, 0.35);
-        }, 0.77)
-        .to(sfx.current, { scale: 1.06, duration: 0.4, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 0.8)
-        .to(pre.current, { clipPath: 'circle(0% at 50% 50%)', duration: 0.65, ease: 'power3.inOut' }, 1.6);
+      closing.finished.then(finish, finish);
+      if (!prefersReduced()) {
+        stopLines = speedLines(canvas.current!);
+        const t = (closing.currentTime as number) ?? 0; // ms since the closing animation's timeline start
+        const hit = parseFloat(getComputedStyle(el).getPropertyValue('--t-hit')) * 1000 || 770;
+        const delay = (closing.effect?.getTiming().delay as number) ?? 1600;
+        const elapsed = t + delay; // both animations share the same start time
+        if (elapsed < hit) timers.push(window.setTimeout(() => thump(55, 0.35), hit - elapsed));
+        if (elapsed < delay * 0.6) {
+          gsap.to(line.current, { duration: Math.min(0.7, (delay - elapsed) / 1000 / 2), scrambleText: { text: '1202 STUDIO PRESENTS', chars: 'アイウエオカキクケコ1202', speed: 0.7 } });
+        }
+      }
     }
 
-    const skip = () => tl.progress(1);
+    const skip = () => {
+      html.classList.add('intro-skip');
+      finish();
+    };
     const onKey = (e: KeyboardEvent) => {
+      if (finished) return;
       if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         skip();
       }
     };
-    const el = pre.current!;
     el.addEventListener('click', skip);
     window.addEventListener('keydown', onKey);
     skipBtn.current?.focus({ preventScroll: true });
@@ -106,7 +120,7 @@ export default function Preloader() {
     return () => {
       el.removeEventListener('click', skip);
       window.removeEventListener('keydown', onKey);
-      tl.kill();
+      timers.forEach(clearTimeout);
       stopLines();
       lockScroll(false);
     };

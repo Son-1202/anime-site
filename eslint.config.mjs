@@ -11,7 +11,7 @@ const config = [
     },
   },
   {
-    ignores: ['.next/**', 'out/**', 'worker/**', '.wrangler/**', 'node_modules/**', 'design/**', 'public/vendor/**', 'scripts/**', 'next-env.d.ts'],
+    ignores: ['.claude/**', '.next/**', 'out/**', 'worker/**', '.wrangler/**', 'node_modules/**', 'design/**', 'public/vendor/**', 'scripts/**', 'next-env.d.ts'],
   },
 ];
 

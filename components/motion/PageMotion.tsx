@@ -41,7 +41,7 @@ export default function PageMotion() {
         start: 'top 85%',
         once: true,
         onEnter: () => {
-          const s = SplitText.create(el, { type: 'chars', charsClass: 'split-char' });
+          const s = SplitText.create(el, { type: 'chars', charsClass: 'split-char', aria: 'hidden' });
           gsap.from(s.chars, { yPercent: 110, opacity: 0, duration: 0.45, ease: 'slam', stagger: 0.02, onComplete: () => s.revert() });
         },
       });

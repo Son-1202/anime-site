@@ -91,7 +91,6 @@ export default function Services() {
               type="button"
               className="svc"
               aria-haspopup="dialog"
-              aria-label={`${s.title}: from $${s.price}${s.unit ? ` per ${s.unit}` : ''}, ${s.delivery}. Open details`}
               onClick={(e) => ui.openPanel({ kind: 'service', index: i }, e.currentTarget)}
             >
               <span className="speed" aria-hidden="true" />
@@ -100,13 +99,13 @@ export default function Services() {
                   <path key={d} vectorEffect="non-scaling-stroke" d={d} />
                 ))}
               </svg>
-              <span className="sticker" aria-hidden="true">
+              <span className="sticker">
                 FROM ${s.price}
               </span>
               <span className="thumb">
                 <Picture src={s.image} alt="" sizes={i < 2 ? '(max-width: 640px) 85vw, (max-width: 1100px) 50vw, 700px' : '(max-width: 640px) 85vw, (max-width: 1100px) 50vw, 460px'} />
               </span>
-              <span className="meta" aria-hidden="true">
+              <span className="meta">
                 <span className="num">{s.no}</span>
                 <span className="t">{s.title}</span>
                 <span className="d">{s.line}</span>

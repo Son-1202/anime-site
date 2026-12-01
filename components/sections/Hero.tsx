@@ -27,7 +27,7 @@ export default function Hero() {
         gsap.set(title, { opacity: 1, animation: 'none' });
         if (prefersReduced()) return;
 
-        const split = SplitText.create(title.querySelectorAll('.w'), { type: 'chars', charsClass: 'split-char' });
+        const split = SplitText.create(title.querySelectorAll('.w'), { type: 'chars', charsClass: 'split-char', aria: 'none' });
         const tl = gsap.timeline({ onComplete: idle });
         tl.from(split.chars, { yPercent: -140, rotate: () => gsap.utils.random(-25, 25), opacity: 0, duration: 0.55, ease: 'slam', stagger: { each: 0.035 } })
           .from(title.querySelector('.dot'), { scale: 0, rotate: 180, duration: 0.3, ease: 'back.out(4)' }, '-=.15')
@@ -106,10 +106,11 @@ export default function Hero() {
             </span>
           </p>
           <h1 className="mega" id="heroTitle">
-            <span className="line">
+            <span className="sr">{`${h.line1} ${h.line2}.`}</span>
+            <span className="line" aria-hidden="true">
               <span className="w">{h.line1}</span>
             </span>
-            <span className="line">
+            <span className="line" aria-hidden="true">
               <span className="w">{h.line2}</span>
               <span className="dot" />
             </span>
