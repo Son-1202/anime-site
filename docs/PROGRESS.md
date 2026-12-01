@@ -1,23 +1,22 @@
 # PROGRESS
 
-_Last updated: 2026-11-30 · Phase: **1 — DESIGN (complete, waiting for APPROVED)**_
+_Last updated: 2026-12-01 · Phase: **1 — DESIGN (revision 2, waiting for the mascot pick and then APPROVED)**_
 
 ## Done
-- [x] Studied the 4 references and uploaded them to Higgsfield (media IDs in `assets/MANIFEST.md`)
-- [x] `docs/RESEARCH.md`: sakuga-vfx, Aura Clash, GSAP 3.15, Lenis, react-manga-effects (abandoned), Arwes, React Bits, OGL; licences; decision table; lead verification notes
-- [x] `docs/DESIGN.md`: tokens for A / B / Hybrid with WCAG ratios, type system (all fonts verified for Vietnamese; Caveat swapped for Pangolin), grid, HUD kit, textures, mascot rules, band rules, mobile rules
-- [x] `docs/MOTION.md`: 22 component specs, easing library, reduced motion, perf budget
-- [x] `docs/SITEMAP.md`: routes and every section's EN/VI copy and CTAs
-- [x] Draft visuals (9 jobs, 9 credits): 3 mascots, hero A (retry) + B, 2 service cards, SFX sheet → `design/drafts/`
-- [x] `design/preview/index.html`: clickable static preview with A/B/Hybrid toggle, EN/VI, motion toggle, 390px mobile frame; prototypes preloader cut-in, hero impact, card HUD draw, iris + slash wipes, Flip filter, before/after, lens, cut-in toast. Verified in headless Chromium: no console errors, no horizontal scroll at 390px.
-- [x] `docs/PHASE2_PLAN.md`: tasks, sub-agent split, credit estimate, questions
+- [x] Rev 1 (2026-11-30): RESEARCH, DESIGN, MOTION, SITEMAP, drafts, clickable preview, Phase 2 plan
+- [x] Preview published as a private claude.ai page: https://claude.ai/artifact/Bccn7431NHi4cLPBMdhGeg
+- [x] Rev 2 (2026-12-01), from Son's answers:
+  - Hybrid confirmed; English only (VI page and toggle removed); all Vietnam-specific references removed (nón lá robot, HCMC, Shopee/Zalo/MoMo); body font → Plus Jakarta Sans
+  - 3 new mascot options drawn from Son's photo (`references/avatar.jpeg`): A Chibi Operator / B Rush Mode / C Agent Summoner (4.5 credits)
+  - Positioning → small rush jobs (24–72h, 12h rush) with proposed prices
+  - Stack → all Cloudflare (static export, Worker form API + Turnstile + R2 + D1 + Email Routing, Web Analytics)
+  - Preview: mascot A/B/C switch in the panel; BIT‑1202 art removed from all sections
 
 ## Next
-- Son reviews the preview → APPROVED or feedback (iterate on Phase 1 if needed)
-- Then Phase 2, step 0: lock decisions and the credit OK
+- Son picks the mascot (A/B/C) → APPROVED → Phase 2
 
 ## Blocked / waiting on Son
-- Prices, form provider, analytics provider, portfolio items, socials, domain/repo, credit OK (see PHASE2_PLAN §3)
+- Mascot pick, price confirmation, meaning of the "Link" payment, VietQR placement, domain, socials, portfolio items (see PHASE2_PLAN §5)
 
 ## How to view the preview
-Open `design/preview/index.html` directly in a browser (works from `file://`; Google Fonts needs internet). To also try the optional Aura Clash hold-to-send button: `cd design/preview && python3 -m http.server 8000` and open `http://localhost:8000`.
+Open `design/preview/index.html` in a browser, or use the published link above. The bottom-left panel switches Direction, Mascot A/B/C and Motion.

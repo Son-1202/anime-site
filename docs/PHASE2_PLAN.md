@@ -1,61 +1,86 @@
 # PHASE 2 PLAN — build (starts only after Son replies **APPROVED**)
 
-## 1. Task breakdown
+## 0. Decisions so far (Son, 2026-12-01)
+
+| # | Topic | Decision |
+|---|---|---|
+| 1 | Direction | **Hybrid** (day/night episodes) |
+| 2 | Mascot | **Son's own anime avatar** from `references/avatar.jpeg`; 3 options drafted (A Chibi Operator / B Rush Mode / C Agent Summoner); Son picks one, then approves |
+| 3 | Positioning | **Small rush jobs**, fulfilment automated with AI agents; not big projects |
+| 4–5 | Form + analytics | **Cloudflare** (see §1) |
+| 6 | Payments | PayPal · Wise · payment "Link" (meaning to confirm) · bank QR for clients in Vietnam |
+| 7 | Portfolio | Son provides real projects later; labelled placeholders until then |
+| 8 | Contact | son@1202design.com |
+| 9 | Repo / domain | Recommendation: **keep this repo** (§3); domain coming from Son |
+| 10 | Credits | OK to spend on finals (≈150; see §4) |
+| 11 | Hero video | Recommendation: **no video in v1** (§3) |
+| — | Language / region | **English only, US/EU focus. No Vietnamese page and no Vietnam-specific references** (removed nón lá robot, HCMC mentions, Shopee/Zalo/MoMo) |
+
+## 1. Stack (updated: all-Cloudflare, no Vercel)
+
+| Need | Choice | Notes |
+|---|---|---|
+| Framework | Next.js App Router + TypeScript + Tailwind v4, **static export** (`output: 'export'`) | The site is one page plus case studies, so no server rendering is needed. Static export removes the Next-on-Workers adapter risk. next-intl is dropped (EN only). |
+| Hosting | **Cloudflare Workers static assets** (or Pages) + custom domain | Free tier covers this traffic; preview deployments per branch. |
+| Form backend | **Cloudflare Worker** `/api/commission` | Validates input → **Turnstile** (invisible, free) → uploads refs to **R2** → logs the request in **D1** → emails son@1202design.com via **Email Routing `send_email`** binding. Needs the domain's DNS on Cloudflare with Email Routing on, and the destination address verified. |
+| Auto-reply / agent hook | Same Worker posts the request to a webhook | Hook for your agent pipeline: auto-quote, auto-start rush jobs. Phase 2b. |
+| Analytics | **Cloudflare Web Analytics** | Free, cookieless, so no consent banner is needed for EU visitors. |
+| Spam / abuse | Turnstile + per-IP rate limit (Workers Rate Limiting binding) + 10 MB / 5 files cap | |
+
+## 2. Task breakdown
 
 | # | Workstream | Owner | Depends on | Output |
 |---|---|---|---|---|
-| 0 | Lock decisions: direction, mascot, prices, form/analytics providers, domain | Son + PM | — | Updated DESIGN/SITEMAP |
-| 1 | **Final assets** (Higgsfield, after the credit OK) | sub-agent "assets" | 0 | `public/assets/**` + MANIFEST.md entries |
-| 2 | Scaffold: Next.js App Router + TS + Tailwind v4, tokens → CSS vars + `@theme`, fonts (next/font, VI subsets), next-intl (`/` EN, `/vi`), content in JSON/MDX (`content/services.*.json`, `content/work/*.mdx`) | PM | 0 | Repo skeleton, CI (lint, typecheck, build) |
-| 3 | Motion core: `useGSAP` provider, Lenis↔ScrollTrigger bridge, CustomEase registry, shared effects canvas, `useReducedMotion`, sakuga/aura client-only wrappers (`next/dynamic`, ref + `addEventListener`) | PM | 2 | `lib/motion/*`, `components/fx/*` |
-| 4 | Sections, in order: Hero → Marquee → Services (+5 demos) → Work (+case pages) → Process → About → FAQ → Form → Footer | sub-agent "sections" in a worktree, reviewed by PM | 2, 3 (+1 for art) | `app/[locale]/page.tsx` + `components/sections/*` |
-| 5 | Form backend (provider TBD) + upload handling + spam protection (honeypot + rate limit / Turnstile) | PM | 0, 4 | Working submit + success/fail states |
-| 6 | Preloader + section wipes + polish (built last, per brief) | PM | 4 | — |
-| 7 | SEO: metadata per locale, hreflang, OG images (Higgsfield art + text), sitemap.xml, robots, JSON-LD (ProfessionalService + Offer per service) | sub-agent "seo" | 4 | — |
-| 8 | **QA**: Playwright smoke (Chromium/WebKit/Firefox), mobile emulation (iPhone 15, Pixel 8), reduced motion, axe a11y, Lighthouse CI (desktop ≥90/100, mobile ≥80), broken links, VI overflow screenshots for every section | sub-agent "qa" | 4–7 | QA report + fixes |
-| 9 | Deploy: new GitHub repo under Son-1202 (or keep this one), Vercel preview → send URL + fill-in checklist | PM (needs Son's OK to publish) | 8 | Preview URL |
+| 0 | Lock the remaining answers (§5) | Son + PM | — | Updated docs |
+| 1 | **Final assets** (Higgsfield) | sub-agent "assets" | mascot pick | `public/assets/**` + MANIFEST entries |
+| 2 | Scaffold: Next.js static export + TS + Tailwind v4, tokens → CSS vars + `@theme`, `next/font` (latin), content in `content/services.json` + `content/work/*.mdx` | PM | 0 | Repo skeleton, CI (lint, typecheck, build) |
+| 3 | Motion core: `useGSAP` provider, Lenis↔ScrollTrigger, CustomEase registry, shared effects canvas, `useReducedMotion`, sakuga/aura client-only wrappers | PM | 2 | `lib/motion/*`, `components/fx/*` |
+| 4 | Sections: Hero → Marquee → Services (+5 demos) → Work (+case pages) → Process → About → FAQ → Form → Footer | sub-agent "sections" (worktree), PM review | 2, 3 (+1) | `components/sections/*` |
+| 5 | Cloudflare Worker: form API, Turnstile, R2, D1, email; `wrangler.toml`; secrets via `wrangler secret` (never committed) | PM | 0, 4 | Working submit + success/fail |
+| 6 | Preloader + section wipes + polish (last, per brief) | PM | 4 | — |
+| 7 | SEO: metadata, OG images, sitemap.xml, robots, JSON-LD (ProfessionalService + Offer per service) | sub-agent "seo" | 4 | — |
+| 8 | **QA**: Playwright (Chromium/WebKit/Firefox), mobile emulation, reduced motion, axe, Lighthouse CI (desktop ≥90/100, mobile ≥80), broken links | sub-agent "qa" | 4–7 | QA report + fixes |
+| 9 | Deploy to a Cloudflare preview URL → send the URL + fill-in checklist. **Publishing needs Son's OK.** | PM | 8 | Preview URL |
 
-Parallelism: workstreams 1 and 2–3 run at the same time; 4 splits across 2 worktree sub-agents (day sections / night sections) once the tokens and motion core land. Every sub-agent updates `docs/PROGRESS.md`.
+## 3. Recommendations for Q9 and Q11
 
-## 2. Higgsfield credit estimate for finals
+**Q9: repo.** Keep building in **`son-1202/anime-site`**. The design docs, drafts, asset manifest and history are already here, and Cloudflare deploys from any repo. You can rename it later (GitHub redirects the old name). A new repo only adds a migration step.
+**Domain:** your email is on **1202design.com**. If you already own that domain, use it for the site too (one domain for site + email, and Email Routing works out of the box). Otherwise buy the new one through **Cloudflare Registrar** (at-cost pricing, and DNS is already in the right place for the form email).
 
-Balance now **390 credits** (Phase 1 used 9). Quotes come from `estimate_*_cost` on 2026-11-30. "Tries" includes retries for consistency.
+**Q11: hero video.** **No video for v1.** Use layered parallax plus a 12–24-frame sprite loop of the mascot (blink, glint, hoodie flutter).
+- Faster first paint, which affects conversion and Lighthouse on mobile.
+- No 2–5 MB download on phones.
+- Saves ~34 credits.
+- Still feels alive: the anime look comes from timing and impact frames, not from video.
+- Revisit after launch: a 5s Kling 4.0 loop (~19 credits) on desktop only, if you still want it.
+
+## 4. Higgsfield credit estimate for finals (balance 385.5 credits)
+
+Phase 1 so far used 13.5 credits (9 first drafts + 4.5 for the avatar mascot options).
 
 | Asset | Model · settings | Unit | Tries | Credits |
 |---|---|---|---|---|
-| BIT‑1202 turnaround sheet | Seedream 5.5 · 2k · transparent (or `/character-sheet` preset) | 1.5 | 3 | 4.5 |
-| BIT‑1202 expression sheet (8 visor faces) | Seedream 5.5 · 2k | 1.5 | 2 | 3 |
-| BIT‑1202 poses ×4 (hero leap, slam, wave/404, celebrate) | GPT Image 2.6 · high · 2k · transparent | 2 | 6 | 12 |
-| Hero key art A + B finals | GPT Image 2.6 · high · 2k | 2 | 4 | 8 |
-| Mobile 9:16 extensions of the heroes | FLUX.2 Pro Outpaint | ~2* | 2 | ~4 |
-| Parallax layers (Image Decompose granular + remove_background) | — | ~3* | 2 | ~6 |
+| Mascot turnaround sheet (chosen option, avatar photo as ref) | Seedream 5.5 · 2k (or `/character-sheet` preset) | 1.5 | 3 | 4.5 |
+| Mascot expression sheet (5 faces) | Seedream 5.5 · 2k | 1.5 | 2 | 3 |
+| Mascot poses ×4, transparent (hero, rush/slam, 404, celebrate) | GPT Image 2.6 · high · 2k · transparent | 2 | 6 | 12 |
+| Mascot idle loop (12–24 frames) | GPT Image 2.6 GIF · medium | ~1 | 3 | ~3 |
+| Hero key art day + night | GPT Image 2.6 · high · 2k | 2 | 4 | 8 |
+| Mobile crops (outpaint) + parallax layers (decompose) | FLUX.2 Outpaint / Image Decompose | ~2–3* | 4 | ~10 |
 | Service illustrations ×5 | GPT Image 2.6 · high · 2k | 2 | 10 | 20 |
-| Mascot-evolution demo (sketch / color / sheet / 24-frame GIF loop) | GPT Image 2.6 (GIF medium) + reuse sheets | 1–2 | 6 | 8 |
-| Room-redecor demo (3 restyles of one real room photo) | Seedream 5.5 edit · 2k | 1.5 | 3 | 4.5 |
-| Photo-upscale demo (1 old photo) | Topaz generative / Bytedance upscale | ~5* | 2 | ~10 |
+| Demos: mascot evolution, room restyle ×3, photo upscale | GPT Image 2.6 / Seedream edit / Topaz | 1.5–5* | 8 | ~22 |
 | 2 original OCs (concept + sheet) | Nano Banana 2 → Seedream 5.5 | 1.5 | 8 | 12 |
-| SFX lettering, 8 single words | GPT Image 2.6 · high · 1k · transparent | ~1 | 8 | ~8 |
-| Logo + 6 HUD/icon vectors | Recraft V4.1 vector (palette-locked) | 2.5 | 10 | 25 |
-| OG images (EN, VI + 5 services) | GPT Image 2.6 · high · 2k | 2 | 7 | 14 |
-| **Images subtotal** | | | | **≈ 139** |
-| Hero loop, 5s silent, seamless (start = end frame) | Kling 4.0 i2v 1080p (18.75) after 2 Kling 4.0 Flash drafts (7.5 each) | — | — | **≈ 34** *(optional)* |
-| 2 service teaser clips (mascot, character) | Kling 4.0 Flash drafts + Kling 4.0 1080p finals | — | — | **≈ 52** *(optional, recommend v1.1)* |
+| SFX lettering ×8 words | GPT Image 2.6 · high · 1k · transparent | ~1 | 8 | ~8 |
+| Logo + 6 HUD/icon vectors | Recraft V4.1 vector | 2.5 | 10 | 25 |
+| OG images (home + 5 services) | GPT Image 2.6 · high · 2k | 2 | 6 | 12 |
+| **Total (no video)** | | | | **≈ 140–150** |
 
-\* = no quote yet (preset or app pricing); it will be quoted before running.
+\* = no quote yet (preset or app pricing); quoted before running.
 
-**Recommended Phase 2 spend: ~175 credits** (all images plus the hero loop), leaving ~215 in reserve. With teasers it is ~227.
-**Why not Seedance 2.5 for the hero loop:** the quote is 96 credits at 1080p for 6 s (42 at 720p) against 18.75 for Kling 4.0 at 1080p, and the brief's "start = end frame" loop is supported by both. I'd draft both on cheap settings and pick one. The other option is **no video** (layered parallax + sprite idle), which is lighter on LCP and mobile data. That is my default suggestion, with the loop as an enhancement for desktop only.
+## 5. Still open for Son
 
-## 3. Open questions for Son (one message)
-
-1. **Direction:** approve **Hybrid** (day/night episodes), or A or B only?
-2. **Mascot:** approve **BIT‑1202** (nón lá robot)? Keep VOLT / SON‑KUN as secondary (e.g. SON‑KUN on About)?
-3. **Prices ("from $X")** for: Mascot, Photo upscale, Character design, Website. Is room redecor "from $2 / image" right? Any rush fee and extra-revision price?
-4. **Form provider:** Formspree (fastest, free tier with file uploads on paid) · **Resend + Vercel Blob** (my pick: own the data, file uploads, branded email) · Tally embed (least code, least on-brand) · Google Sheet via Apps Script.
-5. **Analytics:** Vercel Web Analytics (simplest) · **Plausible** or Umami (privacy-friendly, no cookie banner) · GA4 (needs a consent banner for EU).
-6. **Payments in FAQ:** PayPal / Wise / bank transfer / MoMo, which ones?
-7. **Portfolio:** can you share 6–9 real projects (images + 1-line result each)? Until then I'll use generated placeholders that are clearly labelled.
-8. **Contact + socials:** email, and which of Instagram / X / Behance / LinkedIn / Facebook / Zalo / Discord / WhatsApp to show.
-9. **Repo and domain:** keep building in `son-1202/anime-site` or create a new repo? Domain (e.g. `1202.studio`)?
-10. **Credits:** OK to spend **~175** (or ~227 with teasers) of the 390 credits on finals?
-11. **Hero video loop:** yes (desktop only) or no (parallax only)?
+1. **Mascot:** A, B or C? Or a mix, e.g. A's chibi design with B's rush pose (see DESIGN.md §7).
+2. **Prices (proposed, for rush/small jobs):** Mascot from $49 (48h) · Room redesign from $3/image (24h) · Photo upscale from $3/photo (24h) · Character from $39 (48–72h) · Landing page from $199 (72h) · **12h rush +50%** · 10+ images −20%. OK or adjust?
+3. **"Link" payment:** do you mean a Stripe Payment Link (card checkout), or something else?
+4. **Bank QR for Vietnam clients:** this is now the only Vietnam mention, in one FAQ line. Keep it, or show it only after a client asks?
+5. **Domain:** use 1202design.com, or a new one?
+6. **Socials** to show in the footer (Instagram / X / Behance / LinkedIn / Discord / …)?

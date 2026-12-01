@@ -7,7 +7,7 @@
 <meta name="description" content="Phase 1 clickable design preview: Direction A / B / Hybrid.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800;900&family=Dela+Gothic+One&family=JetBrains+Mono:wght@400;700&family=Pangolin&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800;900&family=Dela+Gothic+One&family=JetBrains+Mono:wght@400;700&family=Pangolin&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
 <style>
 /* ============ TOKENS (DESIGN.md §1) ============ */
 :root{
@@ -16,7 +16,7 @@
   --void:#0E0D12; --void-hi:#17151D; --bone:#F3E9D8; --bone-muted:#A79F92;
   --amber:#FFB020; --magenta:#FF2E88; --lime:#D4FF3A; --violet:#8F6BFF;
   --f-display:"Anton",Impact,sans-serif; --f-num:"Big Shoulders Display","Anton",sans-serif;
-  --f-body:"Be Vietnam Pro",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --f-body:"Plus Jakarta Sans",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
   --f-hand:"Pangolin","Patrick Hand",cursive; --f-brush:"Sedgwick Ave Display","Pangolin",cursive; --f-jp:"Dela Gothic One",sans-serif;
   --fs-mega:clamp(58px,8.6vw,150px); --fs-h1:clamp(46px,7.2vw,116px); --fs-h2:clamp(30px,3.6vw,56px); --fs-h3:clamp(22px,2.2vw,32px);
   --fs-lead:clamp(17px,1.3vw,20px); --fs-label:12px; --fs-note:clamp(18px,1.6vw,24px);
@@ -110,16 +110,12 @@ html.embed #dp{display:none}
 /* ============ HERO ============ */
 #hero{min-height:100svh;padding-top:72px;overflow:clip}
 .hero-art{position:absolute;right:-2vw;top:64px;bottom:72px;width:min(74vw,1180px);z-index:0}
-.hero-art img{width:100%;height:100%;object-fit:cover;object-position:right center;transform-origin:70% 80%}
+.hero-art img{width:100%;height:100%;object-fit:contain;object-position:right center;transform-origin:70% 80%}
 .hero-art .hb{display:none}
 [data-scene=night] .hero-art .ha{display:none}
 [data-scene=night] .hero-art .hb{display:block}
 .hero-art::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,transparent 26%)}
 .hero-copy{position:relative;z-index:2;padding-top:clamp(40px,8vh,110px);max-width:min(820px,50vw)}
-html[lang=vi] .mega{line-height:1.06;font-size:clamp(48px,6.6vw,118px)}
-html[lang=vi] .h1{line-height:1.04}
-html[lang=vi] .brush{margin-bottom:16px}
-html[lang=vi] .eyebrow{line-height:1.5}
 .brush{font:400 clamp(28px,3.4vw,52px)/1 var(--f-brush);color:var(--fg);display:flex;align-items:center;gap:14px;margin:18px 0 2px}
 .brush b{font-weight:400;color:var(--accent);position:relative}
 .brush b::after{content:"";position:absolute;left:-4%;right:-6%;bottom:-.08em;height:.16em;background:var(--accent-2);transform:rotate(-2deg);z-index:-1;border-radius:4px}
@@ -361,6 +357,7 @@ html.rm .svc .speed{display:none}
   <b>PREVIEW</b>
   <div class="grp" role="group" aria-label="Direction"><span>DIR</span>
     <button data-mode="a" aria-pressed="false">A · Light</button><button data-mode="b" aria-pressed="false">B · Dark</button><button data-mode="hybrid" aria-pressed="true">Hybrid ★</button></div>
+  <div class="grp" role="group" aria-label="Mascot option"><span>MASCOT</span><button data-mascot="a" aria-pressed="true">A</button><button data-mascot="b" aria-pressed="false">B</button><button data-mascot="c" aria-pressed="false">C</button></div>
   <div class="grp"><button id="dpReplay">↻ Intro</button><button id="dpMotion" aria-pressed="true">Motion: on</button><button id="dpMobile">▯ Mobile 390</button></div>
   <button class="x" id="dpMin" aria-label="Collapse preview controls">–</button>
 </div>
@@ -371,7 +368,7 @@ html.rm .svc .speed{display:none}
   <img class="pre-sfx" src="assets/sfx-don.webp" alt="" aria-hidden="true">
   <div class="pre-line" data-i18n="pre">1202 STUDIO PRESENTS</div>
   <button class="pre-skip" id="preSkip" data-i18n="skip">SKIP ⏭</button>
-  <div class="pre-serial" aria-hidden="true">EP.00 // 1202-STUDIO // HCMC 10.7769N 106.7009E<br>OPENING CUT-IN ▮▮▮▮▮▯</div>
+  <div class="pre-serial" aria-hidden="true">EP.00 // 1202-STUDIO // REMOTE · US + EU HOURS<br>OPENING CUT-IN ▮▮▮▮▮▯</div>
 </div>
 
 <header id="nav" data-scene="day">
@@ -380,7 +377,6 @@ html.rm .svc .speed{display:none}
     <a href="#services" data-i18n="nav.services">Services</a><a href="#work" data-i18n="nav.work">Work</a><a href="#process" data-i18n="nav.process">Process</a><a href="#faq" data-i18n="nav.faq">FAQ</a>
   </nav>
   <div class="nav-r">
-    <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="vi" aria-pressed="false">VI</button></div>
     <button class="iconbtn" id="soundBtn" aria-pressed="false" aria-label="Sound effects off" title="Sound effects (off by default)">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M17 9l4 6M21 9l-4 6"/></svg></button>
     <a class="btn sm" href="#commission" data-i18n="nav.cta">Let's talk ↗</a>
@@ -392,23 +388,22 @@ html.rm .svc .speed{display:none}
 <section id="hero" class="band" data-band="day" aria-labelledby="heroTitle">
   <div class="wipe"></div>
   <div class="hero-art" aria-hidden="true">
-    <img class="ha" src="assets/hero-a.webp" alt="" width="1344" height="752" fetchpriority="high">
-    <img class="hb" src="assets/hero-b.webp" alt="" width="1344" height="752">
+    <img id="heroImg" src="assets/son-a.webp" alt="" width="900" height="900" fetchpriority="high">
   </div>
   <svg class="deco" data-depth="30" style="left:37%;top:13%;width:56px" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M32 2v18M32 44v18M2 32h18M44 32h18" stroke="currentColor" stroke-width="1.5"/></svg>
   <svg class="deco" data-depth="-40" style="left:43%;top:70%;width:28px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--accent)"/></svg>
-  <div class="hero-note" data-depth="20"><span class="note" data-i18n="hero.note">same robot,<br>many worlds →</span></div>
+  <div class="hero-note" data-depth="20"><span class="note" data-i18n="hero.note">yes, that's me →</span></div>
   <div class="wrap">
     <div class="hero-copy">
-      <p class="eyebrow" data-i18n="hero.eyebrow">AI art &amp; web studio — Ho Chi Minh City</p>
+      <p class="eyebrow" data-i18n="hero.eyebrow">AI art &amp; web studio · rush jobs in 24–72h</p>
       <p class="brush"><span data-i18n-html="hero.brush">Hey, I'm <b>Son</b></span></p>
       <h1 class="mega" id="heroTitle"><span class="line" data-i18n="hero.l1">We draw</span><span class="line"><span data-i18n="hero.l2">your world</span><span class="dot"></span></span></h1>
-      <p class="hero-sub" data-i18n="hero.sub">Mascots, characters, room makeovers, photo restoration and websites, made with AI and finished by hand. High quality, fast, budget-friendly.</p>
+      <p class="hero-sub" data-i18n="hero.sub">Mascots, characters, room makeovers, photo restoration and landing pages. Small jobs shipped fast: AI-powered, hand-finished, usually in 24–72 hours.</p>
       <div class="hero-ctas">
         <a class="btn" href="#commission" id="heroCta"><span data-i18n="cta.start">Start a commission</span> →</a>
         <a class="btn ghost" href="#work" data-i18n="cta.work">View work</a>
       </div>
-      <div class="chips" aria-label="Highlights"><span data-i18n="chip1">⚡ 48h first draft</span><span data-i18n="chip2">🌏 Clients worldwide</span><span data-i18n="chip3">✦ From $XX</span></div>
+      <div class="chips" aria-label="Highlights"><span data-i18n="chip1">⚡ 24–72h delivery</span><span data-i18n="chip2">⏱ 12h rush available</span><span data-i18n="chip3">✦ From $3</span></div>
     </div>
   </div>
   <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
@@ -483,7 +478,7 @@ html.rm .svc .speed{display:none}
           <div class="budget" id="budget"></div></fieldset>
         <div class="row2 f-block">
           <label><span class="f-label" data-i18n="form.deadline">Deadline</span><input class="field" type="date" name="deadline"></label>
-          <label><span class="f-label" data-i18n="form.contact">Discord / Zalo / WhatsApp</span><input class="field" name="contact" autocomplete="off" placeholder="@handle"></label>
+          <label><span class="f-label" data-i18n="form.contact">Discord / Telegram / WhatsApp</span><input class="field" name="contact" autocomplete="off" placeholder="@handle"></label>
         </div>
         <label class="f-block" style="display:block"><span class="f-label" data-i18n="form.brief">Tell me about it</span>
           <textarea class="field" id="brief" name="brief" rows="5" data-i18n-ph="form.briefPh" placeholder="A mascot for my coffee brand, cute but a bit chaotic…"></textarea>
@@ -506,7 +501,7 @@ html.rm .svc .speed{display:none}
         <p class="sr" aria-live="polite" id="formStatus"></p>
       </form>
       <aside class="summary" aria-label="Request summary">
-        <img src="assets/mascot-a.webp" alt="BIT-1202, the 1202 Studio mascot" width="640" height="640" loading="lazy">
+        <img class="mascot-img" src="assets/son-a.webp" alt="Son, the 1202 Studio mascot" width="900" height="900" loading="lazy">
         <dl>
           <dt>SERVICES</dt><dd id="sumSvc">—</dd>
           <dt>BUDGET</dt><dd id="sumBud">—</dd>
@@ -524,7 +519,7 @@ html.rm .svc .speed{display:none}
   <div class="wrap foot">
     <div><p class="big">1202<span class="dot"></span><br>Studio</p><p class="note" data-i18n="foot.tag" style="margin-top:16px">engineer brain, anime heart</p></div>
     <ul><li><a href="#">Instagram</a></li><li><a href="#">X / Twitter</a></li><li><a href="#">Behance</a></li><li><a href="#">LinkedIn</a></li></ul>
-    <div><small data-i18n="foot.built">Built by 1202 Studio · Ho Chi Minh City</small><br><small>© 2026 1202 STUDIO</small></div>
+    <div><small data-i18n="foot.built">Built by 1202 Studio · son@1202design.com</small><br><small>© 2026 1202 STUDIO</small></div>
   </div>
 </footer>
 
@@ -539,8 +534,8 @@ html.rm .svc .speed{display:none}
 
 <div id="cutin" role="status" aria-live="polite">
   <img class="sfx" src="assets/sfx-baan.webp" alt="" aria-hidden="true">
-  <img class="face" src="assets/mascot-a.webp" alt="">
-  <div><strong data-i18n="toast.t">Request received!</strong><span data-i18n="toast.s">I'll reply within 24h. BIT-1202 is on it.</span></div>
+  <img class="face mascot-img" src="assets/son-a.webp" alt="">
+  <div><strong data-i18n="toast.t">Request received!</strong><span data-i18n="toast.s">I'll reply within 12h and start right away.</span></div>
 </div>
 
 <div id="mframe" aria-hidden="true"><div><div class="dev"><iframe title="Mobile preview" loading="lazy"></iframe></div><p>390 × 844 · click outside to close</p></div></div>
@@ -574,66 +569,46 @@ if (params.has('embed')) root.classList.add('embed');
 /* ---------- i18n ---------- */
 const T = {
  en: {pre:'1202 STUDIO PRESENTS', skip:'SKIP ⏭', 'nav.services':'Services','nav.work':'Work','nav.process':'Process','nav.faq':'FAQ','nav.cta':"Let's talk ↗",
-  'hero.eyebrow':'AI art & web studio — Ho Chi Minh City','hero.brush':"Hey, I'm <b>Son</b>",'hero.l1':'We draw','hero.l2':'your world','hero.note':'same robot,<br>many worlds →',
-  'hero.sub':'Mascots, characters, room makeovers, photo restoration and websites, made with AI and finished by hand. High quality, fast, budget-friendly.',
-  'cta.start':'Start a commission','cta.work':'View work',chip1:'⚡ 48h first draft',chip2:'🌏 Clients worldwide',chip3:'✦ From $XX',
+  'hero.eyebrow':'AI art & web studio · rush jobs in 24–72h','hero.brush':"Hey, I'm <b>Son</b>",'hero.l1':'We draw','hero.l2':'your world','hero.note':'yes, that\'s me →',
+  'hero.sub':'Mascots, characters, room makeovers, photo restoration and landing pages. Small jobs shipped fast: AI-powered, hand-finished, usually in 24–72 hours.',
+  'cta.start':'Start a commission','cta.work':'View work',chip1:'⚡ 24–72h delivery',chip2:'⏱ 12h rush available',chip3:'✦ From $3',
   'svc.title':'Services','svc.lead':'Pick a power-up. Every order includes revisions and commercial usage rights.','svc.note':'tap a card ↓',
   'work.title':'Selected work','proc.title':'How it works','faq.title':'FAQ','faq.note':'no small print ✓',
-  'form.title':'Start a commission','form.lead':'Tell me what you need. I reply within 24 hours, usually faster.','form.svc':'What do you need?','form.budget':'Budget','form.deadline':'Deadline','form.contact':'Discord / Zalo / WhatsApp',
+  'form.title':'Start a commission','form.lead':'Tell me what you need. I reply within 24 hours, usually faster.','form.svc':'What do you need?','form.budget':'Budget','form.deadline':'Deadline','form.contact':'Discord / Telegram / WhatsApp',
   'form.brief':'Tell me about it','form.briefPh':'A mascot for my coffee brand, cute but a bit chaotic…','form.refs':'Reference files (optional)','form.drop':'Drop refs to forge ⚒','form.dropSm':'Images or PDF · up to 5 files · 10 MB each',
-  'form.name':'Name','form.send':'Send it!','form.sendNote':'no spam, promise','toast.t':'Request received!','toast.s':"I'll reply within 24h. BIT-1202 is on it.",
-  'foot.tag':'engineer brain, anime heart','foot.built':'Built by 1202 Studio · Ho Chi Minh City',
+  'form.name':'Name','form.send':'Send it!','form.sendNote':'no spam, promise','toast.t':'Request received!','toast.s':"I'll reply within 12h and start right away.",
+  'foot.tag':'engineer brain, anime heart','foot.built':'Built by 1202 Studio · son@1202design.com',
   mq:['Mascots','Characters','Rooms','Upscale','Websites'], tabs:['All','Mascots','Characters','Rooms','Upscale','Websites'],
-  budget:['< $50','$50–150','$150–500','$500+','Not sure'], commission:'Commission this →', from:'from', days:'Turnaround', rev:'Revisions', price:'From', get:'What you get', demo:'Live demo', ph:'placeholder demo, final uses real client work',
+  budget:['< $25','$25–75','$75–200','$200+','Not sure'], commission:'Commission this →', from:'from', days:'Turnaround', rev:'Revisions', price:'From', get:'What you get', demo:'Live demo', ph:'placeholder demo, final uses real client work',
   dragHint:'drag the image or use the slider', lensHint:'move over the photo: the lens shows the restored version'},
- vi: {pre:'1202 STUDIO HÂN HẠNH GIỚI THIỆU', skip:'BỎ QUA ⏭','nav.services':'Dịch vụ','nav.work':'Dự án','nav.process':'Quy trình','nav.faq':'Hỏi đáp','nav.cta':'Liên hệ ↗',
-  'hero.eyebrow':'Studio AI art & web — TP. Hồ Chí Minh','hero.brush':'Chào, mình là <b>Sơn</b>','hero.l1':'Vẽ nên','hero.l2':'thế giới của bạn','hero.note':'một robot,<br>nhiều thế giới →',
-  'hero.sub':'Mascot, nhân vật, thiết kế lại phòng, phục hồi ảnh và website, tạo bằng AI và hoàn thiện thủ công. Chất lượng cao, nhanh, giá dễ chịu.',
-  'cta.start':'Đặt commission','cta.work':'Xem dự án',chip1:'⚡ Bản nháp trong 48h',chip2:'🌏 Khách hàng toàn cầu',chip3:'✦ Từ $XX',
-  'svc.title':'Dịch vụ','svc.lead':'Chọn "kỹ năng" bạn cần. Mọi đơn đều có chỉnh sửa và quyền sử dụng thương mại.','svc.note':'chạm để xem ↓',
-  'work.title':'Dự án tiêu biểu','proc.title':'Quy trình','faq.title':'Hỏi đáp','faq.note':'rõ ràng, minh bạch ✓',
-  'form.title':'Đặt commission','form.lead':'Kể mình nghe bạn cần gì. Mình phản hồi trong 24 giờ, thường sớm hơn.','form.svc':'Bạn cần gì?','form.budget':'Ngân sách','form.deadline':'Hạn chót','form.contact':'Discord / Zalo / WhatsApp',
-  'form.brief':'Mô tả yêu cầu','form.briefPh':'Một mascot cho thương hiệu cà phê, dễ thương nhưng hơi "lầy"…','form.refs':'File tham khảo (không bắt buộc)','form.drop':'Thả file tham khảo ⚒','form.dropSm':'Ảnh hoặc PDF · tối đa 5 file · 10 MB mỗi file',
-  'form.name':'Tên','form.send':'Gửi!','form.sendNote':'không spam, hứa đó','toast.t':'Đã nhận yêu cầu!','toast.s':'Mình sẽ phản hồi trong 24h. BIT-1202 đang xử lý.',
-  'foot.tag':'đầu kỹ sư, tim anime','foot.built':'Được xây dựng bởi 1202 Studio · TP.HCM',
-  mq:['Mascot','Nhân vật','Phòng','Nâng cấp ảnh','Website'], tabs:['Tất cả','Mascot','Nhân vật','Phòng','Ảnh','Website'],
-  budget:['< $50','$50–150','$150–500','$500+','Chưa rõ'], commission:'Đặt dịch vụ này →', from:'từ', days:'Thời gian', rev:'Chỉnh sửa', price:'Giá từ', get:'Bạn nhận được', demo:'Demo trực tiếp', ph:'demo tạm, bản chính dùng dự án thật',
-  dragHint:'kéo ảnh hoặc dùng thanh trượt', lensHint:'rê chuột lên ảnh: kính lúp hiện bản đã phục hồi'}
 };
 let lang = 'en';
 const t = k => T[lang][k] ?? T.en[k] ?? k;
 
 const SVC = [
- {id:'mascot', no:'01', img:'assets/mascot-a.webp', price:'$XX', days:'3–5d', rev:'2',
-  en:['AI Mascot Creation','A brand mascot with personality: concept, turnaround, expressions, optional animated loop.',['3 concepts → 1 refined','Turnaround sheet (front / side / back)','6 expressions','Transparent PNG set','Optional 2–4s animated loop']],
-  vi:['Tạo mascot AI','Mascot thương hiệu có cá tính: concept, turnaround, biểu cảm, có thể kèm animation lặp.',['3 concept → chọn 1 hoàn thiện','Bảng turnaround (trước / bên / sau)','6 biểu cảm','Bộ PNG nền trong','Tuỳ chọn animation lặp 2–4s']]},
- {id:'room', no:'02', img:'assets/svc-room.webp', price:'$2', days:'24–48h', rev:'1',
-  en:['AI Room Redecoration','Send a photo of your room, get redesigned renders plus a shopping list (Shopee / Taobao / eBay).',['2–3 redesigned renders per photo','Style board','Shopping list with links + estimated total','1 free style change']],
-  vi:['Thiết kế lại phòng','Gửi ảnh phòng, nhận bản thiết kế mới cùng danh sách mua sắm (Shopee / Taobao / eBay).',['2–3 bản thiết kế mỗi ảnh','Bảng phong cách','Danh sách mua sắm kèm link + tổng chi phí','1 lần đổi phong cách miễn phí']]},
- {id:'upscale', no:'03', img:null, price:'$XX', days:'24h', rev:'1',
-  en:['AI Photo Upscaling','Upscale and restore low-res or old photos without the plastic look.',['Up to 4× resolution','Face & detail restoration','Optional colorization','JPG / PNG / TIFF']],
-  vi:['Nâng cấp & phục hồi ảnh','Tăng độ phân giải, phục hồi ảnh cũ, mờ mà vẫn tự nhiên.',['Tăng tới 4× độ phân giải','Phục hồi khuôn mặt & chi tiết','Tuỳ chọn tô màu ảnh trắng đen','JPG / PNG / TIFF']]},
- {id:'character', no:'04', img:'assets/svc-character.webp', price:'$XX', days:'3–7d', rev:'2',
-  en:['AI Character Design','Original characters (OCs) for games, VTubers, stories and brands.',['Concept + full body','Turnaround','4 expressions + palette','Lore / stats card','VTuber-ready layered file (quote)']],
-  vi:['Thiết kế nhân vật','Nhân vật gốc (OC) cho game, VTuber, truyện và thương hiệu.',['Concept + toàn thân','Turnaround','4 biểu cảm + bảng màu','Thẻ lore / chỉ số','File tách lớp cho VTuber (báo giá)']]},
- {id:'web', no:'05', img:'assets/hero-a.webp', price:'$XX', days:'1–3w', rev:'2',
-  en:['Website Development','Landing pages, portfolios and web apps. You\'re looking at the proof.',['Design + build (Next.js)','Responsive + bilingual option','SEO basics','Deploy on your domain','30-day support']],
-  vi:['Phát triển website','Landing page, portfolio, web app. Trang bạn đang xem chính là minh chứng.',['Thiết kế + lập trình (Next.js)','Responsive + tuỳ chọn song ngữ','SEO cơ bản','Triển khai lên tên miền của bạn','Hỗ trợ 30 ngày']]}
+ {id:'mascot', no:'01', img:'assets/mascot-b.webp', price:'$49', days:'48h', rev:'2',
+  en:['AI Mascot Creation','A brand mascot with personality: concept, turnaround, expressions, optional animated loop.',['3 concepts → 1 refined','Turnaround sheet (front / side / back)','6 expressions','Transparent PNG set','Optional 2–4s animated loop']],},
+ {id:'room', no:'02', img:'assets/svc-room.webp', price:'$3', days:'24h', rev:'1',
+  en:['AI Room Redecoration','Send a photo of your room, get redesigned renders plus a shopping list (Amazon / IKEA / eBay).',['2–3 redesigned renders per photo','Style board','Shopping list with links + estimated total','1 free style change']],},
+ {id:'upscale', no:'03', img:null, price:'$3', days:'24h', rev:'1',
+  en:['AI Photo Upscaling','Upscale and restore low-res or old photos without the plastic look.',['Up to 4× resolution','Face & detail restoration','Optional colorization','JPG / PNG / TIFF']],},
+ {id:'character', no:'04', img:'assets/svc-character.webp', price:'$39', days:'48–72h', rev:'2',
+  en:['AI Character Design','Original characters (OCs) for games, VTubers, stories and brands.',['Concept + full body','Turnaround','4 expressions + palette','Lore / stats card','VTuber-ready layered file (quote)']],},
+ {id:'web', no:'05', img:'assets/son-a.webp', price:'$199', days:'72h', rev:'2',
+  en:['Landing Page Sprint','A fast, animated landing page or portfolio, live in 72 hours. You\'re looking at the proof.',['Design + build (Next.js)','Responsive + motion','SEO basics','Deploy on your domain','14-day support']],}
 ];
 const WORK = [
- {cat:'mascots', img:'assets/mascot-a.webp', t:'BIT-1202', s:'1202 Studio · 2026 · Mascot'},
+ {cat:'mascots', img:'assets/son-c.webp', t:'Agent Summoner', s:'1202 Studio · 2026 · Mascot'},
  {cat:'characters', img:'assets/svc-character.webp', t:'OC-07 "Rin"', s:'Indie game · 2026 · Character'},
  {cat:'mascots', img:'assets/mascot-b.webp', t:'VOLT', s:'Concept · 2026 · Mascot'},
- {cat:'websites', img:'assets/hero-a.webp', t:'1202.studio', s:'Own site · 2026 · Web', wide:true, browser:true},
+ {cat:'websites', img:'assets/svc-room.webp', t:'1202 Studio site', s:'Own site · 2026 · Web', wide:true, browser:true},
  {cat:'rooms', img:'assets/svc-room.webp', t:'Studio flat makeover', s:'Client · 2026 · Room'},
  {cat:'upscale', img:'assets/upscale-hi.webp', t:'Volt restore test', s:'Demo · 2026 · Upscale', pixel:true},
- {cat:'characters', img:'assets/mascot-c.webp', t:'Son-kun avatar', s:'Personal · 2026 · Character'},
- {cat:'websites', img:'assets/hero-b.webp', t:'Night key art', s:'1202 Studio · 2026 · Web hero', browser:true}
+ {cat:'characters', img:'assets/son-a.webp', t:'Chibi Operator', s:'Personal · 2026 · Character'},
+ {cat:'websites', img:'assets/son-b.webp', t:'Rush Mode key art', s:'1202 Studio · 2026 · Web hero', browser:true}
 ];
-const EPS = { en:[['Brief','Tell me what you need, share references, pick a budget.','DAY 0'],['Draft','First concepts within 48h, often sooner.','DAY 1–2'],['Revise','Two rounds of changes included.','DAY 2–5'],['Deliver','Final files, usage rights, and a little thank-you.','FINAL']],
-  vi:[['Brief','Kể mình nghe nhu cầu, gửi tham khảo, chọn ngân sách.','NGÀY 0'],['Bản nháp','Concept đầu tiên trong 48h, thường sớm hơn.','NGÀY 1–2'],['Chỉnh sửa','Bao gồm 2 lần chỉnh sửa.','NGÀY 2–5'],['Bàn giao','File hoàn chỉnh, quyền sử dụng và một lời cảm ơn nhỏ.','HOÀN TẤT']] };
-const FAQ = { en:[['How many revisions?','Two rounds are included. Extra rounds from $XX each.'],['Can I use the art commercially?','Yes. You get full commercial usage rights to the final files. In some countries purely AI-generated images have limited copyright protection, so every piece is hand-edited and finished, and your photos are never used to train models.'],['How do I pay?','50% deposit, 50% on delivery, via PayPal, Wise or bank transfer (to be confirmed).']],
-  vi:[['Được chỉnh sửa mấy lần?','Bao gồm 2 lần chỉnh sửa. Mỗi lần thêm từ $XX.'],['Tôi có được dùng thương mại không?','Có. Bạn nhận toàn quyền sử dụng thương mại với file cuối. Ở một số quốc gia, ảnh tạo hoàn toàn bằng AI được bảo hộ bản quyền hạn chế, vì vậy mọi sản phẩm đều được chỉnh sửa thủ công, và ảnh của bạn không bao giờ được dùng để huấn luyện mô hình.'],['Thanh toán thế nào?','Cọc 50%, 50% khi bàn giao, qua PayPal, Wise hoặc chuyển khoản (sẽ xác nhận).']] };
+const EPS = { en:[['Brief','Tell me what you need and share references. Takes 2 minutes.','HOUR 0'],['Draft','First result within 24h, often the same day.','HOUR 24'],['Revise','One or two rounds of changes, depending on the job.','HOUR 48'],['Deliver','Final files and full usage rights.','HOUR 72']] };
+const FAQ = { en:[['How fast is a rush job?','Standard delivery is 24–72 hours. Need it sooner? 12-hour rush is +50%.'],['Can I use the art commercially?','Yes. You get full commercial usage rights to the final files. In some countries purely AI-generated images have limited copyright protection, so every piece is hand-edited and finished, and your photos are never used to train models.'],['How do I pay?','Small jobs are paid upfront; larger ones 50/50. PayPal, Wise or a card payment link. Clients in Vietnam can pay by bank QR.']] };
 
 /* ---------- motion preference ---------- */
 const mq = matchMedia('(prefers-reduced-motion: reduce)');
@@ -688,7 +663,7 @@ function buildServices(){
       <span class="sticker">${t('from').toUpperCase()} ${s.price}</span>
       <span class="thumb">${thumb}</span>
       <span class="meta"><span class="num">${s.no}</span><span class="t">${title}</span><span class="d">${line}</span>
-      <span class="row"><span>⏱ ${s.days}</span><span>${lang==='vi'?'XEM CHI TIẾT':'DETAILS'} →</span></span></span></button>`;
+      <span class="row"><span>⏱ ${s.days}</span><span>DETAILS →</span></span></span></button>`;
   }).join('');
   $$('.svc').forEach(card => {
     const paths = $$('.hud path', card);
@@ -729,8 +704,8 @@ function openService(i, from){
   else if (s.id === 'upscale') demo = `<div class="lens-wrap" id="lensWrap"><img src="assets/upscale-lo.webp" alt="Low resolution original"><div class="lens" id="lens" style="background-image:url(assets/upscale-hi.webp)"></div></div><p class="note" style="font-size:18px">${t('lensHint')}</p>`;
   else if (s.id === 'character') demo = `<img src="assets/svc-character.webp" alt="Character sheet example" style="border:1.5px solid var(--line);max-height:58vh;margin:18px auto">
     <div class="stats">${[['SPD',7],['STR',5],['CHARM',9],['LORE',8]].map(([k,v])=>`<div class="stat"><span>${k}</span><span class="bar" data-v="${v}">${'<i></i>'.repeat(10)}</span><span class="val" data-v="${v*11}">00</span></div>`).join('')}</div>`;
-  else if (s.id === 'mascot') demo = `<div class="evo">${[['s1','01 SKETCH','assets/mascot-a.webp'],['s2','02 COLOR','assets/mascot-a.webp'],['s3','03 SHEET','assets/mascot-b.webp'],['s4','04 LOOP ▶','assets/mascot-c.webp']].map(([c,l,src])=>`<figure class="${c}"><img src="${src}" alt=""><figcaption>${l}</figcaption></figure>`).join('')}</div>`;
-  else demo = `<div style="position:relative;aspect-ratio:16/10;margin:18px 0;border:2px solid var(--line);background:var(--ink)"><div class="mock-browser" style="inset:4%"><img src="assets/hero-a.webp" alt="This website on a laptop screen" style="width:100%;object-fit:cover"></div></div>`;
+  else if (s.id === 'mascot') demo = `<div class="evo">${[['s1','01 SKETCH','assets/mascot-b.webp'],['s2','02 COLOR','assets/mascot-b.webp'],['s3','03 SHEET','assets/son-c.webp'],['s4','04 LOOP ▶','assets/son-b.webp']].map(([c,l,src])=>`<figure class="${c}"><img src="${src}" alt=""><figcaption>${l}</figcaption></figure>`).join('')}</div>`;
+  else demo = `<div style="position:relative;aspect-ratio:16/10;margin:18px 0;border:2px solid var(--line);background:var(--ink)"><div class="mock-browser" style="inset:4%"><img src="assets/son-a.webp" alt="This website on a laptop screen" style="width:100%;object-fit:cover"></div></div>`;
   openPanel(`<p class="ep-card">SERVICE ${s.no} <span class="jp" aria-hidden="true">サービス</span></p>
     <h2 id="pTitle">${title}<span class="dot"></span></h2><p class="lead">${line}</p>
     <p class="f-label" style="margin-top:22px">${t('demo')} <span style="color:var(--fg-muted);letter-spacing:.04em;text-transform:none">· ${t('ph')}</span></p>${demo}
@@ -772,7 +747,7 @@ function buildWork(){
   $$('.tile').forEach(tile => tile.addEventListener('click', () => { const w = WORK[+tile.dataset.i];
     openPanel(`<p class="ep-card">CASE ${String(+tile.dataset.i+1).padStart(2,'0')}</p><h2 id="pTitle">${w.t}<span class="dot"></span></h2><p class="lead">${w.s}</p>
       <img src="${w.img}" alt="${w.t}" style="margin:18px 0;border:1.5px solid var(--line)"><p class="lead">Case-study modal layout: brief → what we did → result (+metric) → gallery → CTA. Content comes from Son's real projects in Phase 2.</p>
-      <p><a class="btn" href="#commission" data-close>${lang==='vi'?'Muốn một bản như thế này? →':'Want one like this? →'}</a></p>`, tile); }));
+      <p><a class="btn" href="#commission" data-close>Want one like this? →</a></p>`, tile); }));
   buildTabs();
 }
 function buildTabs(){
@@ -844,7 +819,7 @@ $('#sendBtn').addEventListener('click', () => submitForm($('#sendBtn')));
 $('#cform').addEventListener('submit', e => { e.preventDefault(); submitForm($('#sendBtn')); });
 function submitForm(btn){
   const f = $('#cform'); const name = f.elements.name, email = f.elements.email;
-  if (!name.value.trim() || !email.validity.valid || !email.value){ $('#formStatus').textContent = lang==='vi' ? 'Vui lòng điền tên và email hợp lệ.' : 'Please add your name and a valid email.'; (name.value.trim()? email : name).focus(); shake(btn.closest('.submit-row'), 5); return; }
+  if (!name.value.trim() || !email.validity.valid || !email.value){ $('#formStatus').textContent = 'Please add your name and a valid email.'; (name.value.trim()? email : name).focus(); shake(btn.closest('.submit-row'), 5); return; }
   setTimeout(() => { btn.done && btn.done(); cutIn(); $('#formStatus').textContent = t('toast.t') + ' ' + t('toast.s'); }, 450);
 }
 function cutIn(){
@@ -867,7 +842,6 @@ function burst(anchor){
 let heroSplit = null;
 function applyLang(l, replay){
   lang = l; root.lang = l;
-  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
   if (heroSplit){ heroSplit.revert(); heroSplit = null; }
   $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; const v = t(k); if (typeof v === 'string') { if (v.includes('<')) el.innerHTML = v; else el.textContent = v; } });
   $$('[data-i18n-html]').forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
@@ -878,9 +852,7 @@ function applyLang(l, replay){
   if (replay) heroIntro(true);
   store.set('lang', l);
 }
-$$('[data-lang]').forEach(b => b.addEventListener('click', () => { if (b.dataset.lang === lang) return;
-  const n = $('#nav .seg'); if (!RM) gsap.fromTo(n, {skewX:-20, x:-6}, {skewX:0, x:0, duration:.3, ease:'slam'}); flash(); thump(300,.06);
-  applyLang(b.dataset.lang, true); }));
+
 
 /* ---------- hero intro (SplitText drop + impact) ---------- */
 function heroIntro(short){
@@ -983,7 +955,7 @@ addEventListener('scroll', updateNav, {passive:true});
 $('#dpReplay').addEventListener('click', () => { lenis ? lenis.scrollTo(0,{immediate:true}) : scrollTo(0,0); preloader(true).then(() => heroIntro(false)); });
 $('#dpMotion').addEventListener('click', () => { RM = !RM; store.set('rm', RM?'1':'0'); location.reload(); });
 $('#dpMin').addEventListener('click', e => { const p = $('#dp'); p.classList.toggle('min'); e.currentTarget.textContent = p.classList.contains('min') ? '+' : '–'; });
-$('#dpMobile').addEventListener('click', () => { const m = $('#mframe'); $('iframe', m).src = location.pathname + '?embed=1&mode=' + root.dataset.mode + '&lang=' + lang; m.classList.add('open'); m.setAttribute('aria-hidden','false'); });
+$('#dpMobile').addEventListener('click', () => { const m = $('#mframe'); $('iframe', m).src = location.pathname + '?embed=1&mode=' + root.dataset.mode + '&mascot=' + MASCOT; m.classList.add('open'); m.setAttribute('aria-hidden','false'); });
 $('#mframe').addEventListener('click', e => { if (e.target === e.currentTarget || e.target.tagName === 'P') { e.currentTarget.classList.remove('open'); $('iframe', e.currentTarget).src = 'about:blank'; } });
 
 /* ---------- optional: Aura Clash hold-to-charge (served over http only, WebGL2, motion on) ---------- */
@@ -993,10 +965,20 @@ if (location.protocol !== 'file:' && !RM && !root.classList.contains('embed')) {
   document.body.appendChild(s);
 }
 
+/* ---------- mascot option (preview only) ---------- */
+let MASCOT = 'a';
+function applyMascot(k){
+  MASCOT = k; $$('#dp [data-mascot]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mascot === k)));
+  $('#heroImg').src = 'assets/son-' + k + '.webp'; $$('.mascot-img').forEach(i => i.src = 'assets/son-' + k + '.webp');
+  store.set('mascot', k);
+}
+$$('#dp [data-mascot]').forEach(b => b.addEventListener('click', () => { applyMascot(b.dataset.mascot); if (!RM) gsap.fromTo('#heroImg', {scale:1.08, opacity:0}, {scale:1, opacity:1, duration:.5, ease:'expo.out'}); }));
+
 /* ---------- boot ---------- */
 if (innerWidth < 700){ $('#dp').classList.add('min'); $('#dpMin').textContent = '+'; }
 applyMode(params.get('mode') || store.get('mode') || 'hybrid');
-applyLang(params.get('lang') || store.get('lang') || 'en', false);
+applyLang('en', false);
+applyMascot(params.get('mascot') || store.get('mascot') || 'a');
 marquee(); wipes(); reveals(); updateNav();
 if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
 new ResizeObserver(() => ScrollTrigger.refresh()).observe(document.querySelector('main'));

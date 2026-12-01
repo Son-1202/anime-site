@@ -1,6 +1,6 @@
 # DESIGN.md — 1202 Studio design system (Phase 1 draft)
 
-> Status: **proposal, waiting for Son's APPROVED.** Clickable preview: `design/preview/index.html`.
+> Status: **proposal, waiting for Son's APPROVED.** · 2026-12-01: Hybrid confirmed; English only (US/EU); no Vietnam-specific references; mascot = Son's own anime avatar (options A/B/C in review). Clickable preview: `design/preview/index.html`.
 > Drafts: `design/drafts/` · Asset log: `assets/MANIFEST.md`
 
 ## 0. Concept in one line
@@ -59,17 +59,17 @@ Implementation: each band is `<section data-scene="day|night">`; the tokens are 
 
 ## 2. Typography
 
-Every family was checked on Google Fonts for a `vietnamese` subset (2026‑11‑30).
+English only (no Vietnamese subset needed any more). All families are Google Fonts; load the `latin` subset only.
 
-| Role | Family | VI | Notes |
+| Role | Family | | Notes |
 |---|---|---|---|
 | Display (headlines) | **Anton** 400 | ✅ | Ultra-condensed grotesk matching ref‑02/03 energy. UPPERCASE, `letter-spacing:-0.01em`, `line-height:.88`. |
 | Display alt / numerals | **Big Shoulders Display** 800–900 | ✅ | Section numbers `01 02 03`, stats, prices, the "08 PROGRAM" HUD numbers. |
-| Body / UI | **Be Vietnam Pro** 400/500/600/700 | ✅ | Designed for Vietnamese; tall x-height. |
+| Body / UI | **Plus Jakarta Sans** 400/500/600/700 | ✅ | Geometric, friendly, tall x-height (replaces Be Vietnam Pro). |
 | HUD mono / micro-text | **JetBrains Mono** 400/700 | ✅ | Serial numbers, barcodes captions, labels, `// comments`. |
-| Handwritten annotations | **Pangolin** 400 | ✅ | ⚠️ **Caveat was rejected: no Vietnamese subset.** Alt: Patrick Hand ✅. |
-| Brush / signature | **Sedgwick Ave Display** | ✅ | Only for "Son" / "Sơn" in the hero and the sign-off (ref‑04 brush energy). Permanent Marker was rejected (latin only). |
-| Katakana SFX (decorative) | **Dela Gothic One** | ✅ (+JP) | Only for decorative katakana. Generated SFX stickers are preferred for big moments. **Never carries meaning:** katakana is always `aria-hidden="true"`, and its meaning is repeated in EN/VI. |
+| Handwritten annotations | **Pangolin** 400 | ✅ | Marker-style. Caveat is now an option too (Vietnamese support no longer needed). |
+| Brush / signature | **Sedgwick Ave Display** | ✅ | Only for "Son" in the hero and the sign-off (ref‑04 brush energy). Permanent Marker was rejected (latin only). |
+| Katakana SFX (decorative) | **Dela Gothic One** | ✅ (+JP) | Only for decorative katakana. Generated SFX stickers are preferred for big moments. **Never carries meaning:** katakana is always `aria-hidden="true"`, and its meaning is repeated in English. |
 
 ### Type scale (fluid, `clamp()`; mobile 360 → desktop 1440)
 
@@ -79,15 +79,15 @@ Every family was checked on Google Fonts for a `vietnamese` subset (2026‑11‑
 | `--fs-h1` | `clamp(48px, 7.5vw, 120px)` | Anton | Section titles ("SELECTED WORK.") |
 | `--fs-h2` | `clamp(32px, 4.2vw, 64px)` | Anton | Card titles, panel titles |
 | `--fs-h3` | `clamp(22px, 2.2vw, 32px)` | Big Shoulders 800 | Sub-heads, prices |
-| `--fs-body-l` | `clamp(17px, 1.3vw, 20px)` | Be Vietnam Pro | Lead paragraph |
-| `--fs-body` | `16px` | Be Vietnam Pro | Body text (`line-height 1.6`; VI needs ≥1.55 for stacked diacritics) |
+| `--fs-body-l` | `clamp(17px, 1.3vw, 20px)` | Plus Jakarta Sans | Lead paragraph |
+| `--fs-body` | `16px` | Plus Jakarta Sans | Body text (`line-height 1.6`) |
 | `--fs-label` | `12px` / `+0.14em` tracking | JetBrains Mono UPPERCASE | HUD labels, eyebrow text |
 | `--fs-micro` | `10px` | JetBrains Mono | Serials and barcodes (deco, `aria-hidden`) |
 | `--fs-note` | `clamp(18px, 1.6vw, 24px)` | Pangolin | Handwritten margin notes (rotated −6°…−10°) |
 
 **Signature detail:** every display headline ends with the **square accent dot** (`.` rendered as a 0.18em pink/magenta square, ref‑02). One per headline, never in body copy.
 
-**Vietnamese overflow rule:** VI strings run ~15–30% longer than EN. Headlines use `text-wrap: balance`, every display container is tested with the VI copy, and Anton at `line-height .88` must keep `padding-top: .08em` so stacked diacritics (ẫ, ỗ, ữ) are not clipped.
+**Overflow rule:** headlines use `text-wrap: balance`; every display container is tested with the longest real copy at 360px.
 
 ---
 
@@ -143,12 +143,28 @@ Rule: **texture is never applied to text or to the form fields.**
 
 ---
 
-## 7. Mascot rules — **BIT‑1202** (recommended concept A)
+## 7. Mascot rules — **Son's anime avatar** (option A / B / C, Son to pick)
 
-**Why A:** a nón lá conical hat with circuit traces plus a CRT pixel face says "Vietnam × engineering × tech" in one silhouette. It is ownable, it reads at 48px, and the face screen can show any expression without redrawing the body (cheap animation). VOLT (B) is a strong runner-up for merch. SON‑KUN (C) works better as Son's personal avatar on the About section.
+The mascot is Son himself, drawn as an anime character from his photo (`references/avatar.jpeg`): short dark hair with soft bangs, **round gold wire glasses**, **black knit beanie with small rainbow embroidery**, oversized black hoodie, one white wireless earbud. These five traits are the identity lock; every pose and expression must keep them. No region-specific symbols. (The earlier BIT‑1202 robot concept is retired.)
+
+| Option | Draft | Personality | Best use |
+|---|---|---|---|
+| **A — Chibi Operator** | `design/drafts/son-mascot-a-chibi-operator.png` | Friendly, approachable; peace sign, typing on a holo keyboard, cube-bot "AI agent" sidekick | Light/day hero, form summary, favicon (head only) |
+| **B — Rush Mode** | `design/drafts/son-mascot-b-rush-mode.png` | Fast, energetic shonen; sprinting with stylus + stopwatch, task cards flying | Dark/night hero, preloader slam, "rush" badge — sells the speed positioning best |
+| **C — Agent Summoner** | `design/drafts/son-mascot-c-agent-summoner.png` | Calm, confident; summons 3 service bots (brush, camera, code) | About section, services intro — explains "AI agents do the work" visually |
+
+**Recommendation:** pick **one character design** (A's chibi proportions read best at small sizes), then reuse B's pose and C's agent bots as *poses* of that same character. The agent cube-bot from A becomes the secondary mascot for loaders and empty states.
 
 | Rule | Spec |
 |---|---|
+| Silhouette | Beanie + round glasses must be readable at 32px (favicon test) |
+| Expressions | Grin (idle), wink (success), focused glint (rush/impact), surprised (error/404), sleepy (loading) |
+| Palette | Hoodie stays near-black/navy in both scenes; accents switch day (peach/cyan/pink) ↔ night (amber/magenta/lime rim light) |
+| Appearances | Hero, preloader, empty states, 404, form success, About |
+| Don'ts | Never stretch; never place over body text; one mascot pose per viewport; keep it flattering and recognisably Son |
+| Assets needed (Phase 2) | Turnaround + expression sheet (Seedream 5.5 / character-sheet preset, avatar photo as reference), 4 transparent poses, 1 idle loop (12–24 frames) |
+
+---|---|
 | Silhouette | Cone hat plus a round head must be readable at 32px (favicon test) |
 | Face screen | Expressions are pixel-eye sprites: `:)` idle, `^^` happy, `>_<` impact, `o_o` surprise, `zZ` loading, `!!` error, `♥` success |
 | Palette | Day: cyan jacket, navy shorts, pink sneakers. Night: jacket recolors **amber**, magenta rim light (as in hero‑B) |
@@ -163,7 +179,7 @@ Rule: **texture is never applied to text or to the form fields.**
 1. A band switch is always a **cut** (iris wipe for big scene changes, diagonal slash for minor ones). Never a gradient fade.
 2. Each night band opens with an **episode card**: `EP.02 — SELECTED WORK` in mono plus a katakana strip, like an anime eyecatch.
 3. Max **3** day↔night switches on the page (comfort; see MOTION.md).
-4. Header theme follows the band under it; the language and sound toggles keep the same position.
+4. Header theme follows the band under it; the sound toggle and CTA keep the same position.
 5. Readability first: FAQ and long copy stay on day bands.
 
 ---
@@ -183,4 +199,4 @@ Rule: **texture is never applied to text or to the form fields.**
 
 ## 10. Copy voice
 
-Confident, playful, short. Anime flavour in *labels* (EP.01, POWER LEVEL, STANCE) but plain words in *actions* ("Start a commission", "See pricing"). VI copy is natural Vietnamese, not literal translation (see SITEMAP.md).
+Confident, playful, short. Anime flavour in *labels* (EP.01, POWER LEVEL, STANCE) but plain words in *actions* ("Start a commission", "See pricing"). Written for US/EU clients: speed and price are stated plainly ("24–72h", "from $49"). No region-specific references.

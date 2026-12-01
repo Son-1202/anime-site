@@ -60,3 +60,24 @@ Notes
 > BRIGHT DAYTIME LIGHT-THEMED hero illustration. The ENTIRE background is flat light paper-grey #E4E6E1 (like newsprint paper) — absolutely no dark areas, no black, no vignette, no glow. NO text, NO UI, NO logos. Image 1 is our mascot BIT-1202 (chibi robot, Vietnamese conical non la hat with circuit lines, black CRT visor face with cyan pixel eyes, cyan bomber jacket with '1202' patch, navy shorts, hot pink sneakers) — keep his design exactly. Image 2 is ONLY a style reference for the light paper background, big peach circle and thin technical line annotations; do NOT copy its character. Composition: mascot leaping toward the viewer in a dynamic foreshortened anime pose, stylus thrust forward, placed in the right 60% of the frame over a large flat peach #FFB38A circle; thin navy technical callout lines with small arrows, crosshair reticles, little stars, lightning doodles, a handwritten-style squiggle; left 40% is empty light paper-grey for a headline. Bold navy ink lineart, flat cel shading, halftone dots, palette navy #1B2440, peach, cyan #3FD3DA, hot pink #FF3D7F.
 
 (#6 used the same prompt as #8 minus the first sentence and the `background: opaque` setting.)
+
+## Phase 1 rev 2 — mascot from Son's photo (2026-12-01) · 4.5 credits (390.04 → 385.54)
+
+BIT‑1202 (#0) and the nón lá hero art (#6–#8) are **retired**: no Vietnam-specific references. They stay in `design/drafts/` for history only and must not be used on the site.
+
+| Ref upload | media_id |
+|---|---|
+| references/avatar.jpeg (Son's own photo, used with his permission as the mascot reference) | `3848c67c-81a5-4ca4-bf57-e52574a52afc` |
+
+| # | File (design/drafts/) | Model · settings | Refs | Job ID | Cost |
+|---|---|---|---|---|---|
+| 9 | son-mascot-a-chibi-operator.png | nano_banana_2 · 1k · 1:1 | avatar + ref-02 | `ad05ac0b-0bb3-473a-9f16-5511cf39587f` | 1.5 |
+| 10 | son-mascot-b-rush-mode.png | nano_banana_2 · 1k · 1:1 | avatar + ref-04 | `3d6cce95-0db4-4906-8aee-3adafb02d8b3` | 1.5 |
+| 11 | son-mascot-c-agent-summoner.png | nano_banana_2 · 1k · 1:1 | avatar + ref-03 | `2adbebe0-8c1c-4dd0-914a-fb14460e9194` | 1.5 |
+
+Shared identity lock in all three prompts: "short dark hair with soft bangs, thin round gold wire-frame glasses, black knit beanie with tiny rainbow embroidery, oversized black hoodie with drawstrings, one white wireless earbud … No text, no logos, no cultural or national symbols."
+Option-specific prompt text:
+- **A Chibi Operator:** chibi 2.5 heads; peace sign; typing on a floating holographic keyboard; cube-shaped AI agent bot with a cursor face; paper-grey background + peach circle. (Model added garbled annotation text; the final version must say "no text".)
+- **B Rush Mode:** ~4 heads; sprinting toward the viewer; glowing stylus + stopwatch; holographic task cards with check marks; speed lines; near-black background with amber/magenta rim light and lime doodles.
+- **C Agent Summoner:** ~3 heads; hand in pocket, open palm summoning 3 orbiting bots (paintbrush, camera lens, code brackets); glasses reflect code; paper-grey background + cyan block.
+Web copies: `design/preview/assets/son-{a,b,c}.webp` (900px).
