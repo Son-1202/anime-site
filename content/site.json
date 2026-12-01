@@ -15,7 +15,7 @@
     { "label": "About", "href": "#about" },
     { "label": "FAQ", "href": "#faq" }
   ],
-  "navCta": "Let's talk ↗",
+  "navCta": "Let's talk",
   "hero": {
     "eyebrow": "AI art & web studio · rush jobs in 24–72h",
     "brushBefore": "Hey, I'm",
@@ -27,11 +27,15 @@
     "ctaSecondary": "View work",
     "note": "yes, that's me →",
     "cards": [
-      { "img": "services/mascot", "label": "Mascot", "meta": "from $49 · 48h" },
-      { "img": "services/room", "label": "Room makeover", "meta": "$3 / image · 24h" },
-      { "img": "services/character", "label": "Character", "meta": "from $39 · 48–72h" }
+      { "img": "services/mascot", "label": "Mascot", "price": "From $49", "time": "48h" },
+      { "img": "services/room", "label": "Room makeover", "price": "$3 per image", "time": "24h" },
+      { "img": "services/character", "label": "Character", "price": "From $39", "time": "48–72h" }
     ],
-    "chips": ["⚡ 24–72h delivery", "⏱ 12h rush available", "✦ From $3"],
+    "chips": [
+      { "icon": "bolt", "text": "24–72h delivery" },
+      { "icon": "clock", "text": "12h rush available" },
+      { "icon": "spark", "text": "From $3" }
+    ],
     "mascotAlt": "Son, the 1202 Studio mascot, with his Helper-bot on his shoulder"
   },
   "marquee": ["Mascots", "Characters", "Rooms", "Upscale", "Websites"],

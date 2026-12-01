@@ -393,7 +393,7 @@ export default function Commission() {
                 <div className="big" aria-hidden="true">
                   Drop refs to forge ⚒
                 </div>
-                <small id="refs-hint">Images or PDF · up to 5 files · 10 MB each</small>
+                <small id="refs-hint">Images or PDF, up to 5 files, 10 MB each</small>
               </div>
               {files.length > 0 && (
                 <ul className="files" aria-label="Selected files">

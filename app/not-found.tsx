@@ -3,6 +3,7 @@ import Nav from '@/components/sections/Nav';
 import { Footer } from '@/components/sections/Static';
 import Link from 'next/link';
 import Picture from '@/components/Picture';
+import Icon from '@/components/ui/Icon';
 
 export const metadata: Metadata = { title: 'Page not found', robots: { index: false } };
 
@@ -25,7 +26,8 @@ export default function NotFound() {
             <p className="lead">The link may be old, or the page moved. The Helper-bot is searching. Meanwhile, the good stuff is back home.</p>
             <p className="mt-8 flex flex-wrap gap-4">
               <Link className="btn" href="/">
-                Back to home →
+                Back to home
+                <Icon name="arrow" />
               </Link>
               <Link className="btn ghost" href="/#commission">
                 Start a commission

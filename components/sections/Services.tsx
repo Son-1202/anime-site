@@ -5,6 +5,7 @@ import { prefersReduced } from '@/lib/motion/reduced';
 import { services, site } from '@/lib/content';
 import Picture from '@/components/Picture';
 import { useUI } from '@/components/ui/UIProvider';
+import Icon from '@/components/ui/Icon';
 
 const HUD_PATHS = ['M0 14V0H14', 'M86 0H100V14', 'M100 86V100H86', 'M14 100H0V86'];
 
@@ -110,8 +111,14 @@ export default function Services() {
                 <span className="t">{s.title}</span>
                 <span className="d">{s.line}</span>
                 <span className="row">
-                  <span>⏱ {s.delivery}</span>
-                  <span>DETAILS →</span>
+                  <span className="ico-row">
+                    <Icon name="clock" />
+                    {s.delivery}
+                  </span>
+                  <span className="ico-row">
+                    Details
+                    <Icon name="arrow" />
+                  </span>
                 </span>
               </span>
             </button>

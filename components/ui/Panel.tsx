@@ -6,6 +6,7 @@ import { lockScroll } from '@/lib/motion/scroll';
 import { formatPrice, services, work } from '@/lib/content';
 import Picture from '@/components/Picture';
 import { BeforeAfterDemo, CharacterDemo, DeviceDemo, EvolutionDemo, LensDemo } from './demos';
+import Icon from '@/components/ui/Icon';
 
 export type PanelContent = { kind: 'service'; index: number } | { kind: 'case'; index: number };
 
@@ -141,7 +142,8 @@ export default function Panel({
               onCommission(s.id);
             }}
           >
-            Commission this →
+            Commission this
+            <Icon name="arrow" />
           </a>
         </p>
       </>
@@ -182,7 +184,8 @@ export default function Panel({
               onCommission(w.service);
             }}
           >
-            Want one like this? →
+            Want one like this?
+            <Icon name="arrow" />
           </a>
         </p>
       </>

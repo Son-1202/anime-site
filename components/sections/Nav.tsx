@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { setSound, thump } from '@/lib/motion/fx';
 import { site } from '@/lib/content';
+import Icon from '@/components/ui/Icon';
 
 /** Fixed header. Its theme follows the band under it (DESIGN.md §1c, §8.4). */
 export default function Nav({ home = true }: { home?: boolean }) {
@@ -67,6 +68,7 @@ export default function Nav({ home = true }: { home?: boolean }) {
         </button>
         <a className="btn sm" href={href('#commission')}>
           {site.navCta}
+          <Icon name="arrow-up-right" />
         </a>
       </div>
     </header>

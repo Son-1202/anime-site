@@ -7,6 +7,7 @@ import { onIntroDone } from '@/lib/motion/intro';
 import { site } from '@/lib/content';
 import Picture from '@/components/Picture';
 import Marquee from './Marquee';
+import Icon, { type IconName } from '@/components/ui/Icon';
 
 const h = site.hero;
 
@@ -108,7 +109,8 @@ export default function Hero() {
           <p className="hero-sub">{h.sub}</p>
           <div className="hero-ctas">
             <a className="btn" href="#commission">
-              {h.ctaPrimary} →
+              {h.ctaPrimary}
+              <Icon name="arrow" />
             </a>
             <a className="btn ghost" href="#work">
               {h.ctaSecondary}
@@ -116,7 +118,10 @@ export default function Hero() {
           </div>
           <ul className="chips" aria-label="Highlights">
             {h.chips.map((c) => (
-              <li key={c}>{c}</li>
+              <li key={c.text}>
+                <Icon name={c.icon as IconName} />
+                {c.text}
+              </li>
             ))}
           </ul>
         </div>
@@ -136,7 +141,10 @@ export default function Hero() {
               <Picture src={c.img} alt="" sizes="220px" />
               <figcaption>
                 <b>{c.label}</b>
-                <span>{c.meta}</span>
+                <span className="cap-row">
+                  <span>{c.price}</span>
+                  <span>{c.time}</span>
+                </span>
               </figcaption>
             </figure>
           ))}
