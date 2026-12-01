@@ -11,6 +11,9 @@
 - [ ] `public/robots.txt` and the sitemap: set the domain (currently `https://1202design.com`).
 - [ ] Room and photo demos use generated stand-ins labelled "Example". Swap in real client work once you have permission.
 
+## 1b. Interim: Vercel (now)
+- [ ] Follow `docs/DEPLOY_VERCEL.md`: a Resend account with son@1202design.com → API key → import the repo on Vercel with `RESEND_API_KEY` → deploy → send a test request.
+
 ## 2. Cloudflare (once, about 30 min, together)
 - [ ] Create a Cloudflare account and turn on 2FA.
 - [ ] Buy the domain in Cloudflare Registrar.

@@ -277,7 +277,7 @@ export default function Commission() {
           <form
             ref={formRef}
             noValidate
-            action="/api/commission"
+            action="/api/commission/"
             method="post"
             encType="multipart/form-data"
             aria-busy={status.kind === 'sending'}

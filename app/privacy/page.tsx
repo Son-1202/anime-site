@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/privacy/' },
 };
 
+const onVercel = process.env.NEXT_PUBLIC_DEPLOY_TARGET === 'vercel';
+
 export default function Privacy() {
   return (
     <>
@@ -30,17 +32,21 @@ export default function Privacy() {
 
           <h2>Reference files</h2>
           <p>
-            Files you attach are stored in Cloudflare R2 so I can work from them, and are deleted automatically after 90 days. Your photos are never used to
-            train AI models.
+            {onVercel
+              ? 'Files you attach are emailed to me (sent through Resend) so I can work from them. I delete them within 90 days of finishing your job.'
+              : 'Files you attach are stored in Cloudflare R2 so I can work from them, and are deleted automatically after 90 days.'}{' '}
+            Your photos are never used to train AI models.
           </p>
 
           <h2>Spam protection</h2>
-          <p>The form uses Cloudflare Turnstile to block bots. Turnstile checks your browser without tracking cookies for advertising.</p>
+          <p>The form uses a hidden honeypot field and, when enabled, Cloudflare Turnstile to block bots. Turnstile checks your browser without tracking cookies for advertising.</p>
 
           <h2>Analytics</h2>
           <p>
-            This site uses Cloudflare Web Analytics, which is cookieless: it counts page views without identifying you or following you across sites. There
-            are no ad trackers and no consent banner, because there is nothing to consent to.
+            {onVercel
+              ? 'This site currently runs no analytics at all.'
+              : 'This site uses Cloudflare Web Analytics, which is cookieless: it counts page views without identifying you or following you across sites.'}{' '}
+            There are no ad trackers and no consent banner, because there is nothing to consent to.
           </p>
 
           <h2>Your data, your call</h2>

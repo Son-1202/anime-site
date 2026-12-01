@@ -7,7 +7,7 @@ import { handleCommission, json, type Env } from './lib';
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
-    if (url.pathname === '/api/commission') return handleCommission(req, env);
+    if (url.pathname === '/api/commission' || url.pathname === '/api/commission/') return handleCommission(req, env);
     if (url.pathname.startsWith('/api/')) return json({ ok: false, error: 'Not found' }, 404);
     return env.ASSETS.fetch(req);
   },

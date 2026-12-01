@@ -17,7 +17,8 @@ _Last updated: 2026-12-01 · Phase: **2 — BUILD (steps 1–8 done; step 9 depl
 - [x] Step 6: preloader (once per session, skippable, speed lines, ドン!, iris), iris/slash wipes, heading drops, reveals, marquee velocity, cut-in toast with request id. QA so far: lint/typecheck/build clean; Playwright Chromium smoke 38/38 (no console errors, 1440 + 390 screenshots, no h-scroll at 390, reduced motion, panel focus/Esc, filter, mock submit, touch targets ≥44px)
 - [x] Step 7: SEO / OG for v1 ( metadata, OG/Twitter with `brand/og.png`, canonical, sitemap.xml, robots.txt, ProfessionalService + Offer JSON-LD; per-service SEO pages deferred to v1.1)
 - [x] Step 8: QA in Chromium (see `docs/QA.md`): Lighthouse desktop 96/100/100/100; mobile ≈82 (79–89)/100/100/100; 0 console errors, 0 crashes, no horizontal scroll; a11y fixes plus the CSS-driven intro landed. Safari, Firefox and real devices are still to check
-- [ ] Step 9: Cloudflare deploy. **Blocked on Son:** account + domain (`docs/LAUNCH_CHECKLIST.md`)
+- [x] Step 9a: **Interim Vercel deploy prepared** (2026-12-01, Son's request): `next.config.ts` switches modes on `VERCEL`; Vercel Function `app/api/commission/route.vercel.ts` sends the request by email via Resend (files attached, 4 MB cap) using the same validation as the Worker (`shared/commission.ts`); the privacy page text follows the host. Tested: Vercel-mode build + `next start` + browser submit → email payload OK; no-key fallback 503; Cloudflare export unchanged; Worker 11/11. Steps for Son: `docs/DEPLOY_VERCEL.md`
+- [ ] Step 9b: Cloudflare deploy (final). **Blocked on Son:** account + domain (`docs/LAUNCH_CHECKLIST.md`)
 
 ## Blocked / waiting on Son
 - Cloudflare account + domain purchase (for deploy and form email)

@@ -15,6 +15,11 @@
  *   TURNSTILE_SECRET (secret)   NOTIFY_FROM, NOTIFY_TO (vars)   AGENT_WEBHOOK_URL (secret, optional)
  */
 import { EmailMessage } from 'cloudflare:email';
+import {
+  validate, checkFiles, json, safeName, newRequestId, headerSafe, emailSubject, emailText, verifyTurnstile,
+  MAX_FILES, MAX_FILE_BYTES,
+  type Commission,
+} from '../../shared/commission';
 
 export interface Env {
   ASSETS: Fetcher;
@@ -29,111 +34,27 @@ export interface Env {
   ALLOWED_ORIGINS?: string; // comma-separated; empty = same-origin only
 }
 
-export const SERVICES = ['mascot', 'room', 'upscale', 'character', 'web'] as const;
-export const BUDGETS = ['< $25', '$25–75', '$75–200', '$200+', 'Not sure'] as const;
-export const SPEEDS = ['standard', 'rush'] as const;
-export const MAX_FILES = 5;
-export const MAX_FILE_BYTES = 10 * 1024 * 1024;
-export const ALLOWED_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/heic', 'application/pdf'];
+export {
+  SERVICES, BUDGETS, SPEEDS, MAX_FILES, MAX_FILE_BYTES, ALLOWED_TYPES, validate, checkFiles, json,
+} from '../../shared/commission';
+export type { Commission } from '../../shared/commission';
 
-export type Commission = {
-  services: string[];
-  speed: string;
-  budget: string;
-  deadline: string;
-  brief: string;
-  name: string;
-  email: string;
-  contact: string;
-};
-
-export const json = (body: unknown, status = 200, headers: HeadersInit = {}) =>
-  new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...headers } });
-
-/** Pure validation, exported for unit tests. Returns the clean record or a list of field errors. */
-export function validate(fd: FormData): { ok: true; data: Commission } | { ok: false; errors: Record<string, string> } {
-  const errors: Record<string, string> = {};
-  const str = (k: string, max: number) => String(fd.get(k) ?? '').trim().slice(0, max);
-  const services = fd.getAll('service').map(String).filter((s) => (SERVICES as readonly string[]).includes(s));
-  const speed = str('speed', 20) || 'standard';
-  const budget = str('budget', 20);
-  const deadline = str('deadline', 10);
-  const brief = str('brief', 5000);
-  const name = str('name', 120);
-  const email = str('email', 200);
-  const contact = str('contact', 200);
-
-  if (!services.length) errors.service = 'Pick at least one service.';
-  if (!(SPEEDS as readonly string[]).includes(speed)) errors.speed = 'Unknown delivery option.';
-  if (budget && !(BUDGETS as readonly string[]).includes(budget)) errors.budget = 'Unknown budget option.';
-  if (deadline && !/^\d{4}-\d{2}-\d{2}$/.test(deadline)) errors.deadline = 'Use the date picker.';
-  if (brief.length < 10) errors.brief = 'Tell me a bit more (10+ characters).';
-  if (!name) errors.name = 'Add your name.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = 'Add a valid email.';
-
-  return Object.keys(errors).length
-    ? { ok: false, errors }
-    : { ok: true, data: { services, speed, budget, deadline, brief, name, email, contact } };
-}
-
-/** Validate uploaded files; returns usable File objects or an error string. */
-export function checkFiles(fd: FormData): { files: File[]; error?: string } {
-  const files = fd.getAll('refs').filter((f): f is File => typeof f === 'object' && f !== null && 'arrayBuffer' in f && (f as File).size > 0);
-  if (files.length > MAX_FILES) return { files: [], error: `Up to ${MAX_FILES} files.` };
-  for (const f of files) {
-    if (f.size > MAX_FILE_BYTES) return { files: [], error: `${f.name} is over 10 MB.` };
-    if (!ALLOWED_TYPES.includes(f.type)) return { files: [], error: `${f.name}: images or PDF only.` };
-  }
-  return { files };
-}
-
-const safeName = (n: string) => n.replace(/[^\w.\-]+/g, '_').slice(-80) || 'file';
-
-/** Plain-text email (RFC 5322). Header values are sanitised against CR/LF injection. */
+/** Raw RFC 5322 message for the Email Routing send_email binding. */
 export function buildEmail(env: Pick<Env, 'NOTIFY_FROM' | 'NOTIFY_TO'>, id: string, c: Commission, fileKeys: string[]): string {
-  const h = (v: string) => v.replace(/[\r\n]+/g, ' ').trim();
-  const subject = `New commission ${id}: ${c.services.join(', ')}${c.speed === 'rush' ? ' [RUSH 12h]' : ''}`;
-  const body = [
-    `Request ID: ${id}`,
-    `Services:   ${c.services.join(', ')}`,
-    `Delivery:   ${c.speed === 'rush' ? 'RUSH 12h (+50%)' : 'Standard 24–72h'}`,
-    `Budget:     ${c.budget || '—'}`,
-    `Deadline:   ${c.deadline || 'flexible'}`,
-    `Name:       ${c.name}`,
-    `Email:      ${c.email}`,
-    `Contact:    ${c.contact || '—'}`,
-    '',
-    'Brief:',
-    c.brief,
-    '',
-    `Reference files (R2 bucket, prefix ${id}/):`,
-    ...(fileKeys.length ? fileKeys.map((k) => `  - ${k}`) : ['  (none)']),
-  ].join('\r\n');
+  const h = headerSafe;
   return [
     `From: 1202 Studio Forms <${h(env.NOTIFY_FROM)}>`,
     `To: ${h(env.NOTIFY_TO)}`,
     `Reply-To: ${h(c.name)} <${h(c.email)}>`,
-    `Subject: ${h(subject)}`,
+    `Subject: ${emailSubject(id, c)}`,
     `Message-ID: <${id}@${h(env.NOTIFY_FROM.split('@')[1] ?? 'forms.local')}>`,
     `Date: ${new Date().toUTCString()}`,
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=utf-8',
     'Content-Transfer-Encoding: 8bit',
     '',
-    body,
+    emailText(id, c, fileKeys, `Reference files (R2 bucket, prefix ${id}/):`),
   ].join('\r\n');
-}
-
-async function verifyTurnstile(secret: string | undefined, token: string, ip: string | null): Promise<boolean> {
-  if (!secret) return true; // not configured (local dev) → skip
-  if (!token) return false;
-  const body = new FormData();
-  body.append('secret', secret);
-  body.append('response', token);
-  if (ip) body.append('remoteip', ip);
-  const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
-  const j = (await r.json()) as { success?: boolean };
-  return !!j.success;
 }
 
 function corsHeaders(req: Request, env: Env): Record<string, string> {
@@ -177,7 +98,7 @@ export async function handleCommission(req: Request, env: Env): Promise<Response
   }
 
   const d = new Date();
-  const id = `C${d.toISOString().slice(2, 10).replace(/-/g, '')}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
+  const id = newRequestId(d);
   const keys: string[] = [];
   for (const file of f.files) {
     const key = `${id}/${keys.length + 1}-${safeName(file.name)}`;

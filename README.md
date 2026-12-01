@@ -71,3 +71,8 @@ design/, docs/       approved preview and Phase 1 design docs
   Space) and is decided before first paint by the inline script in `app/layout.tsx`. Add `?nointro` to skip it.
 - Every band uses `overflow-x: clip`, because sakuga elements draw outside their boxes.
 - Dialog: focus moves in, Tab is trapped, Esc/scrim close it, focus returns to the opener, the page behind is `inert`.
+
+## Hosting
+- **Now (interim): Vercel.** See `docs/DEPLOY_VERCEL.md`. The form API is `app/api/commission/route.vercel.ts` (Resend email).
+- **Target: Cloudflare.** See `worker/README.md`. It uses the static export plus the Worker form API.
+- Both use the same form contract and validation: `shared/commission.ts`.

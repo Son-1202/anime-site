@@ -3,7 +3,7 @@
 // XMLHttpRequest instead of fetch so upload progress can drive <sakuga-progress>.
 // NEXT_PUBLIC_FORM_MOCK=1 simulates a successful send for local runs (no Worker needed).
 
-export const ENDPOINT = '/api/commission';
+export const ENDPOINT = '/api/commission/'; // trailing slash: Next (trailingSlash) would 308-redirect; the Worker accepts both
 
 export type SubmitResult =
   | { ok: true; id: string }

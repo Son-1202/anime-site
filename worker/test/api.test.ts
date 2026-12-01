@@ -122,6 +122,14 @@ describe('handleCommission', () => {
     expect(res.status).toBe(200);
     expect(e.run).toHaveBeenCalledOnce();
   });
+  it('routes both /api/commission and /api/commission/ through the entry', async () => {
+    const { default: entry } = await import('../src/index');
+    const e = env();
+    for (const path of ['/api/commission', '/api/commission/']) {
+      const res = await entry.fetch(new Request('https://x.dev' + path, { method: 'POST', body: good() }), e.env as never);
+      expect(res.status).toBe(200);
+    }
+  });
   it('rejects GET', async () => {
     const res = await handleCommission(new Request('https://x.dev/api/commission'), env().env);
     expect(res.status).toBe(405);
