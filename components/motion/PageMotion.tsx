@@ -21,13 +21,13 @@ export default function PageMotion() {
         .timeline({ scrollTrigger: { trigger: sec, start: 'top 92%', end: 'top 18%', scrub: 0.4 } })
         .fromTo(
           w,
-          { clipPath: iris ? 'circle(0vmax at 50% 0%)' : 'polygon(0% 0%, 0% 0%, -40% 100%, -40% 100%)' },
-          { clipPath: iris ? 'circle(140vmax at 50% 0%)' : 'polygon(0% 0%, 140% 0%, 100% 100%, -40% 100%)', ease: 'power2.in', duration: 1 },
+          { clipPath: iris ? 'circle(0% at 50% 0%)' : 'polygon(0% 0%, 0% 0%, -40% 100%, -40% 100%)' },
+          { clipPath: iris ? 'circle(150% at 50% 0%)' : 'polygon(0% 0%, 140% 0%, 100% 100%, -40% 100%)', ease: 'power2.in', duration: 1 },
         )
         .fromTo(content, { opacity: 0, y: 60 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.4 }, 0.6);
     });
 
-    gsap.to('.radar .sweep', { rotate: 360, duration: 4, ease: 'none', repeat: -1 });
+    gsap.to('.radar .sweep', { rotation: 360, svgOrigin: '50 50', duration: 4, ease: 'none', repeat: -1 });
 
     ScrollTrigger.batch('.svc, .ep, .faq details, .about-art, .tools li', {
       start: 'top 88%',

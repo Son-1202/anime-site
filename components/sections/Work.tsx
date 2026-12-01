@@ -63,7 +63,7 @@ export default function Work() {
           <circle cx="50" cy="50" r="16" />
           <path d="M50 0v100M0 50h100" />
         </g>
-        <path className="sweep" d="M50 50L50 2A48 48 0 0 1 84 16z" fill="currentColor" opacity=".35" style={{ transformOrigin: '50px 50px' }} />
+        <path className="sweep" d="M50 50L50 2A48 48 0 0 1 84 16z" fill="currentColor" opacity=".35" />
       </svg>
       <div className="vtext" aria-hidden="true">
         セレクテッド・ワーク ／ 一二〇二

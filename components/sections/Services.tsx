@@ -1,5 +1,5 @@
 'use client';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { gsap, useGSAP } from '@/lib/motion/gsap';
 import { prefersReduced } from '@/lib/motion/reduced';
 import { services, site } from '@/lib/content';
@@ -12,6 +12,23 @@ const HUD_PATHS = ['M0 14V0H14', 'M86 0H100V14', 'M100 86V100H86', 'M14 100H0V86
 export default function Services() {
   const root = useRef<HTMLElement>(null);
   const ui = useUI();
+
+  // On phones the cards are a horizontal carousel: lazy images there only start loading once swiped into
+  // the scrollport (pop-in). Flip them to eager as the section approaches instead.
+  useEffect(() => {
+    const sec = root.current;
+    if (!sec) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        sec.querySelectorAll<HTMLImageElement>('.thumb img').forEach((img) => (img.loading = 'eager'));
+      },
+      { rootMargin: '100% 0px' },
+    );
+    io.observe(sec);
+    return () => io.disconnect();
+  }, []);
 
   useGSAP(
     (_, contextSafe) => {

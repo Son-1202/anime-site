@@ -235,6 +235,14 @@ export default function Commission() {
     return () => b.removeEventListener('click', onClick);
   }, []);
 
+  /** Setter that also clears the field's error once the user edits it. */
+  const clearing =
+    <T,>(k: Field, set: (v: T) => void) =>
+    (v: T) => {
+      set(v);
+      if (errors[k]) setErrors((e) => ({ ...e, [k]: undefined }));
+    };
+
   const err = (k: Field) =>
     errors[k] ? { 'aria-invalid': true as const, 'aria-describedby': `err-${k}` } : { 'aria-invalid': false as const };
   const errMsg = (k: Field) => (
@@ -313,7 +321,7 @@ export default function Commission() {
                     ] as const
                   ).map(([v, label]) => (
                     <label key={v}>
-                      <input type="radio" name="speed" value={v} checked={speed === v} onChange={() => setSpeed(v)} />
+                      <input type="radio" name="speed" value={v} checked={speed === v} onChange={() => clearing('speed', setSpeed)(v)} />
                       <span>{label}</span>
                     </label>
                   ))}
@@ -323,7 +331,7 @@ export default function Commission() {
               <div>
                 <label>
                   <span className="f-label">Deadline</span>
-                  <input className="field" type="date" name="deadline" value={deadline} disabled={flexible} onChange={(e) => setDeadline(e.target.value)} {...err('deadline')} />
+                  <input className="field" type="date" name="deadline" value={deadline} disabled={flexible} onChange={(e) => clearing('deadline', setDeadline)(e.target.value)} {...err('deadline')} />
                 </label>
                 <label className="check">
                   <input type="checkbox" checked={flexible} onChange={(e) => setFlexible(e.target.checked)} />
@@ -338,7 +346,7 @@ export default function Commission() {
               <div className="seg-radio">
                 {F.budgets.map((b) => (
                   <label key={b}>
-                    <input type="radio" name="budget" value={b} checked={budget === b} onChange={() => setBudget(b)} />
+                    <input type="radio" name="budget" value={b} checked={budget === b} onChange={() => clearing('budget', setBudget)(b)} />
                     <span>{b}</span>
                   </label>
                 ))}
@@ -410,19 +418,19 @@ export default function Commission() {
             <div className="row2 f-block">
               <label>
                 <span className="f-label">Name</span>
-                <input className="field" name="name" autoComplete="name" required value={name} onChange={(e) => setName(e.target.value)} {...err('name')} />
+                <input className="field" name="name" autoComplete="name" required value={name} onChange={(e) => clearing('name', setName)(e.target.value)} {...err('name')} />
                 {errMsg('name')}
               </label>
               <label>
                 <span className="f-label">Email</span>
-                <input className="field" type="email" name="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} {...err('email')} />
+                <input className="field" type="email" name="email" autoComplete="email" required value={email} onChange={(e) => clearing('email', setEmail)(e.target.value)} {...err('email')} />
                 {errMsg('email')}
               </label>
             </div>
             <div className="f-block">
               <label>
                 <span className="f-label">Discord / Telegram / WhatsApp (optional)</span>
-                <input className="field" name="contact" autoComplete="off" placeholder="@handle" value={contact} onChange={(e) => setContact(e.target.value)} {...err('contact')} />
+                <input className="field" name="contact" autoComplete="off" placeholder="@handle" value={contact} onChange={(e) => clearing('contact', setContact)(e.target.value)} {...err('contact')} />
                 {errMsg('contact')}
               </label>
             </div>

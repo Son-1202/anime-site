@@ -218,7 +218,7 @@ html.js .mega { opacity: 0; animation: reveal 0s 3.6s forwards; }
 .ba .knob span { transform: rotate(-45deg); color: var(--cta-fg); font: 700 14px/1 var(--f-mono); }
 .ba .tag { position: absolute; top: 12px; font: 700 11px/1 var(--f-mono); letter-spacing: .14em; padding: 7px 9px; background: var(--ink); color: var(--paper); }
 .ba .tag.l { left: 12px; } .ba .tag.r { right: 12px; background: var(--accent); color: var(--ink); }
-.ba-ctl { display: flex; justify-content: center; --sk-slider-width: min(360px, 80vw); min-height: 96px; }
+.ba-ctl { display: flex; justify-content: center; --sk-slider-width: min(360px, 80vw); min-height: 96px; margin-top: 28px; }
 .ba-styles { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 6px 0 4px; }
 .ba-styles button { min-height: 44px; padding: 8px 14px; border: 1.5px solid var(--fg); background: var(--surface); font: 700 12px/1 var(--f-mono); letter-spacing: .1em; cursor: pointer; }
 .ba-styles button[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
@@ -248,7 +248,9 @@ html.js .mega { opacity: 0; animation: reveal 0s 3.6s forwards; }
 @media (max-width: 900px) { #panel .sheet { width: 100%; border-left: 0; } .deliv { columns: 1; } .dl { grid-template-columns: 1fr 1fr; } .evo { grid-template-columns: 1fr 1fr; } }
 
 /* ============ WORK ============ */
-.work-tabs { margin-bottom: 28px; max-width: 100%; min-height: 64px; }
+/* tabs scroll sideways on narrow screens; the band's overflow-x: clip catches sakuga's out-of-box effects */
+.work-tabs { margin: 0 -8px 20px; padding: 8px 8px 12px; max-width: calc(100% + 16px); min-height: 72px; overflow-x: auto; scrollbar-width: none; }
+.work-tabs::-webkit-scrollbar { display: none; }
 .work-tabs sakuga-tabs { --sk-r: 0; }
 .work-tabs sakuga-tabs:not(:defined) { display: none; }
 .work-grid { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.6vw, 22px); }
@@ -382,11 +384,13 @@ sakuga-button::part(button) { font: 400 22px/1 var(--f-display); font-style: nor
 
 /* ============ TOAST (cut-in) ============ */
 #cutin { position: fixed; right: 0; top: 22vh; z-index: 1800; display: none; align-items: center; gap: 18px; padding: 18px 28px 18px 18px; background: var(--amber); color: var(--void); border-block: 3px solid var(--void); clip-path: polygon(40px 0, 100% 0, 100% 100%, 0 100%); max-width: min(560px, 94vw); box-shadow: 0 0 0 2px var(--magenta); }
-#cutin img.face { width: 96px; height: 96px; object-fit: cover; object-position: 50% 18%; border: 3px solid var(--void); background: var(--paper); margin-left: 26px; flex: none; }
+#cutin .face { width: 96px; height: 96px; overflow: hidden; border: 3px solid var(--void); background: var(--paper); margin-left: 26px; flex: none; position: relative; }
+/* son-celebrate is a full-body cutout: zoom in on the face */
+#cutin .face img { position: absolute; width: 230%; max-width: none; height: auto; left: -58%; top: -4%; }
 #cutin strong { display: block; font: 400 30px/1 var(--f-display); text-transform: uppercase; }
 #cutin span { font: 500 14px/1.4 var(--f-body); }
 #cutin .sfx { position: absolute; left: -30px; top: -46px; width: 150px; transform: rotate(-12deg); }
-@media (max-width: 480px) { #cutin img.face { width: 64px; height: 64px; margin-left: 30px; } #cutin strong { font-size: 24px; } #cutin .sfx { width: 110px; left: -20px; top: -36px; } }
+@media (max-width: 480px) { #cutin .face { width: 64px; height: 64px; margin-left: 30px; } #cutin strong { font-size: 24px; } #cutin .sfx { width: 110px; left: -20px; top: -36px; } }
 .burst { position: fixed; z-index: 1790; pointer-events: none; width: 18px; height: 18px; left: 0; top: 0; }
 
 /* ============ FOOTER ============ */
@@ -423,3 +427,9 @@ footer.band { padding: 64px 0 120px; }
 #cutin small.ref:empty { display: none; }
 #pre .pre-bot { position: absolute; right: 16px; bottom: 16px; width: 64px; height: 64px; }
 main:focus { outline: none; }
+.upl[hidden] { display: none; }
+@media (max-width: 900px) { .dl div:last-child:nth-child(odd) { grid-column: span 2; } }
+@media (max-width: 480px) {
+  .seg-radio { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); width: 100%; }
+  .seg-radio span { text-align: center; border-bottom: 1px solid color-mix(in srgb, var(--fg-muted) 40%, transparent); }
+}

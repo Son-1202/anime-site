@@ -74,7 +74,9 @@ const CutIn = forwardRef<CutInHandle>(function CutIn(_, ref) {
   return (
     <div id="cutin" ref={el} data-scene="night" aria-hidden="true">
       <img className="sfx" ref={sfx} src="/assets/sfx/baan.webp" alt="" />
-      <Picture className="face" src="mascot/son-celebrate" alt="" sizes="96px" loading="eager" />
+      <span className="face">
+        <Picture src="mascot/son-celebrate" alt="" sizes="220px" loading="eager" />
+      </span>
       <div>
         <strong>{site.form.successTitle}</strong>
         <span>{site.form.successText}</span>
