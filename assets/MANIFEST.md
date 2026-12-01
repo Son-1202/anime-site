@@ -122,3 +122,38 @@ Model: **seedream_5_5** · 2k · 3:4 · edit of job #16 (`be0b23b3-926a-4ba1-a9a
 
 Use the chosen job ID as the identity reference for every Phase 2 mascot asset (turnaround, expressions, poses, idle loop).
 Close-up sheet: `design/drafts/3a-pet-closeups.png` (PIL crop). Web copies: `design/preview/assets/son-p{1,2,3}.webp`.
+
+## Phase 2 — final assets (2026-12-01) · 35.75 credits (372.54 → 336.79)
+
+Identity reference for all mascot finals: job #20 `4eddb2d0-bb4f-4bb3-a167-fa20aaf7ac1c` (3A + P3 Helper-bot).
+Source PNGs are not committed (too large); they can be re-downloaded from the job IDs. The web versions are in `assets/web/` (built by `scripts/optimize-assets.py`; demo pairs aligned by `scripts/align-pair.py`) and are copied to `public/assets/` per `docs/ASSETS.md`.
+
+| Output | Model · settings | Job ID | Notes |
+|---|---|---|---|
+| mascot/son-hero | image_background_remover on #20 | `1be90127-af29-4a9c-b8be-79d9a8c8bd63` | Cutout of the approved P3 image |
+| mascot/son-wave | seedream_5_5 · 2k · 3:4 · transparent | `3ca0c4be-6539-47ca-b0fe-41d31a9bff79` | Wave hello, bot waves too |
+| mascot/son-celebrate | seedream_5_5 · 2k · 1:1 · transparent | `be9b0164-5660-4432-ae42-35dca1c53a5d` | Jump + fist pump, bot loops |
+| mascot/son-rush | seedream_5_5 · 2k · 3:4 · transparent | `29ec85dc-4bbe-4f70-8b52-410e78d222b4` | Sprint with glowing stylus, bot flies along |
+| mascot/sheet-turnaround | seedream_5_5 · 2k · 16:9 | `ca3898a5-f105-4b87-8200-880d425b6f43` | Front / side / back |
+| mascot/sheet-expressions | seedream_5_5 · 2k · 16:9 | `16eea84f-e345-4576-b392-0f46ff933777` | 6 faces (grin, wink, glint ×2, surprised, sleepy) |
+| mascot/bot-idle | seedream_5_5 · 2k · 1:1 · transparent | `4420753e-038c-4cf9-b9ec-365f9c124391` | Helper-bot waving |
+| mascot/bot-working | seedream_5_5 · 2k · 1:1 · transparent | `44a9ccb1-74b1-4ac4-a114-23c253e379ad` | Helper-bot ticking a holo checklist |
+| mascot/bot-loop-sprite | gpt_image_2_6 · medium · GIF 256² · 12 frames · 80 ms | `21791b04-ca95-442a-bdae-35786d252c65` | Paper background keyed out → 12-frame strip 3072×256 |
+| services/mascot | gpt_image_2_6 · high · 2k · 4:3 · ref-03 | `a681d85c-cbd9-4207-8a49-1bb9140d1a97` | Coffee-bean mascot sketch → color → sheet (also cropped into demos/mascot-evo-1..3) |
+| services/room | gpt_image_2_6 · high · 2k · 4:3 · ref-03 | `7f067fb5-b9d7-4949-83cf-e238ad7a0759` | Sketch/color diagonal split |
+| services/upscale | gpt_image_2_6 · high · 2k · 4:3 · ref-03 | `acbe76d5-2173-41b4-a116-889d29378013` | Old photo + restoring lens |
+| services/character | gpt_image_2_6 · high · 2k · 4:3 · ref-01 | `5e7896db-bdfe-49d1-b283-bfeb56b55150` | Original courier-girl OC in HUD stats card (also demos/oc-1) |
+| services/web | gpt_image_2_6 · high · 2k · 4:3 · ref #20 | `3f271556-3e33-445b-b089-75d7967bae0b` | Laptop + phone with the mascot, bot with stopwatch |
+| demos/room-before | gpt_image_2_6 · medium · 2k · 4:5 | `ab3de71d-3e9b-4820-9813-6378d482f29e` | Plain rental bedroom "client photo" (generated stand-in) |
+| demos/room-after-1 (Japandi) | seedream_5_5 edit · 2k | `9648e5bd-ac22-4931-bcfb-4698771015fb` | Centre-cropped to 4:5 to match the before photo |
+| demos/room-after-2 (creator den) | seedream_5_5 edit · 2k | `84f6198d-2964-4e8e-bacb-61735d6bda9e` | same |
+| demos/room-after-3 (Scandi) | seedream_5_5 edit · 2k | `3aa132fc-8794-4d13-adc7-0f0c708da12e` | same |
+| demos/upscale-lo | gpt_image_2_6 · medium · 1k · 1:1 | `7e4d8ca8-7dd8-4180-9bf0-ee08a95ba0f3` | Damaged 1970s seaside-street scan (generated stand-in) |
+| demos/upscale-hi | seedream_5_5 edit · 2k (restore) | `843c66ac-61b7-4fd8-b589-4c172260a6ca` | Homography-aligned to the original (813 inliers) |
+| demos/oc-2 | gpt_image_2_6 · high · 2k · 4:5 · ref-03 | `bca97cdb-f430-48e9-be67-6e0c420e3403` | Original "Mochi" cloud-spirit VTuber sheet |
+| sfx/{don,gogogo,baan,shu,kira,zuba} | gpt_image_2_6 · high · 2k · 3:2 · transparent | `f9d2242c-38ac-4d1d-96f0-4a8e1ffc20d4` | Sheet cut into 6 stickers (400px) |
+| brand/og.png | composed in PIL (Anton, JetBrains Mono, Sedgwick Ave Display) + son-hero | — | 1200×630, exact text |
+| brand/favicon-32/192, apple-touch-icon | crop of bot-idle head | — | — |
+| textures/grain.png | PIL random noise 128² | — | — |
+
+Honesty note: the room photo and the damaged photo are **generated stand-ins** so the demos show the real Seedream edit/restore pipeline. Replace them with real client work (with permission) when available, and label the demos "example" on the site until then.
