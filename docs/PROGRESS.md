@@ -17,11 +17,13 @@ _Last updated: 2026-12-01 · Phase: **1 — DESIGN (revision 3, waiting for the 
   - Prices approved; payments = Wise, PayPal, MoMo, Alipay; socials = X, Instagram; new domain to be bought on Cloudflare
   - Preview mascot switch now has 9 options (A, B, C, 1A–3B)
 
+- [x] Rev 4 (2026-12-01): Son chose **3A**. Seedream 5.5 edits removed the backpack and made the shoulder robot a pet assistant, in 3 versions (P1 cat, P2 puppy, P3 helper), 4.5 credits. The preview's pet switch shows all three.
+
 ## Next
-- Son picks the mascot (1 of 9) → APPROVED → Phase 2
+- Son picks the pet (P1/P2/P3) → APPROVED → Phase 2
 
 ## Blocked / waiting on Son
-- Mascot pick (9 options), domain name idea, portfolio items (see PHASE2_PLAN §5)
+- Pet pick (P1/P2/P3), domain name idea, portfolio items (see PHASE2_PLAN §5)
 
 ## How to view the preview
-Open `design/preview/index.html` in a browser, or use the published link above. The bottom-left panel switches Direction, Mascot (9 options) and Motion.
+Open `design/preview/index.html` in a browser, or use the published link above. The bottom-left panel switches Direction, Pet (Cat / Puppy / Helper) and Motion.

@@ -109,3 +109,16 @@ All jobs: nano_banana_2 · 1k · 3:4 · refs = avatar (`3848c67c-…`) + that st
 | 16 | s3a-chibi-gear.png | ref7–9 | `be0b23b3-926a-4ba1-a9a8-c50df7ae2609` | Chibi game-design sheet, utility vest, orange tech backpack with a robot buddy, peach cloud |
 | 17 | s3b-chibi-robot-buddy.png | ref7–9 | `ba17d298-5de0-4eb6-9d12-2d01fdae6e0a` | Chibi + white TV-head robot sidekick, fist bump, dark background with pink glow |
 Web copies: `design/preview/assets/son-{1a,1b,2a,2b,3a,3b}.webp`.
+
+## Phase 1 rev 4: chosen mascot 3A + pet assistant (2026-12-01) · 4.5 credits
+
+Model: **seedream_5_5** · 2k · 3:4 · edit of job #16 (`be0b23b3-926a-4ba1-a9a8-c50df7ae2609`, option 3A) as the only reference. Each prompt keeps face, outfit, pose, style and background identical, removes the backpack, antenna and cables, and restyles the shoulder robot as a pet assistant.
+
+| # | File (design/drafts/) | Job ID | Pet |
+|---|---|---|---|
+| 18 | 3a-pet-1-cat.png | `140e8f39-4c12-4542-b509-bbaf5c4af875` | Round white-orange bot, cat-ear antennas, waving, curly cable tail |
+| 19 | 3a-pet-2-puppy.png | `1030a5d9-bc2f-4c7c-95ff-92a453486729` | Chubby puppy-bot, floppy ear panels, leaning on his cheek |
+| 20 | 3a-pet-3-helper.png | `4eddb2d0-bb4f-4bb3-a167-fa20aaf7ac1c` | Original bot, bigger, propeller antenna, mini stylus, floating holo checklist |
+
+Use the chosen job ID as the identity reference for every Phase 2 mascot asset (turnaround, expressions, poses, idle loop).
+Close-up sheet: `design/drafts/3a-pet-closeups.png` (PIL crop). Web copies: `design/preview/assets/son-p{1,2,3}.webp`.

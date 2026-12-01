@@ -143,7 +143,21 @@ Rule: **texture is never applied to text or to the form fields.**
 
 ---
 
-## 7. Mascot rules — **Son's anime avatar** (option A / B / C, Son to pick)
+## 7. Mascot rules — **Son's anime avatar, option 3A + pet robot assistant** ✅ chosen 2026-12-01
+
+**Chosen:** option **3A** (chibi tech-gear style from ref7–9) **without the backpack**. The tiny robot on his left shoulder is now his **pet assistant**. Three pet versions are drafted for Son to pick from:
+
+| Pet | Draft | Character |
+|---|---|---|
+| **P1 Cat-bot** | `design/drafts/3a-pet-1-cat.png` | Cat-ear antennas, curly cable tail, waving at the viewer |
+| **P2 Puppy-bot** | `design/drafts/3a-pet-2-puppy.png` | Chubby, floppy ear panels, leaning on Son's cheek |
+| **P3 Helper-bot** | `design/drafts/3a-pet-3-helper.png` | The original bot, bigger, with a propeller antenna, a mini stylus and a floating holo checklist ("ready to help") |
+
+Close-ups of the three pets: `design/drafts/3a-pet-closeups.png`.
+
+**Locked design:** chibi ~3 heads tall · black beanie with rainbow embroidery · round gold wire glasses · white earbud · black hoodie · grey utility vest · black cargo shorts · orange/white chunky sneakers. The pet always sits on his left shoulder, or floats next to him in action poses. **The pet is the site's "AI agent" character:** it runs loaders, "working on it" states and the form success, while Son appears in the hero, About and 404.
+
+### Earlier explorations (not chosen)
 
 The mascot is Son himself, drawn as an anime character from his photo (`references/avatar.jpeg`): short dark hair with soft bangs, **round gold wire glasses**, **black knit beanie with small rainbow embroidery**, oversized black hoodie, one white wireless earbud. These five traits are the identity lock; every pose and expression must keep them. No region-specific symbols. (The earlier BIT‑1202 robot concept is retired.)
 

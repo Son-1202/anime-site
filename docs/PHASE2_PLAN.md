@@ -5,7 +5,7 @@
 | # | Topic | Decision |
 |---|---|---|
 | 1 | Direction | **Hybrid** (day/night episodes) |
-| 2 | Mascot | **Son's own anime avatar** from `references/avatar.jpeg`; 9 options drafted (A/B/C, plus 1A/1B, 2A/2B, 3A/3B in Son's three reference styles); Son picks one, then approves |
+| 2 | Mascot | **Option 3A** (chibi tech gear) without the backpack, plus a **pet robot assistant** on his shoulder; pet variant P1/P2/P3 to pick |
 | 3 | Positioning | **Small rush jobs**, fulfilment automated with AI agents; not big projects. **Prices approved:** mascot $49 · room $3/img · upscale $3/photo · character $39 · landing page $199 · 12h rush +50% · 10+ images −20% |
 | 4–5 | Form + analytics | **Cloudflare** (see §1) |
 | 6 | Payments | **Wise · PayPal · MoMo · Alipay** (manual payment details sent with each quote; no checkout on the site) |
@@ -78,7 +78,7 @@ Phase 1 so far used 13.5 credits (9 first drafts + 4.5 for the avatar mascot opt
 
 ## 5. Still open for Son
 
-1. **Mascot:** pick one of the 9 options (A, B, C, 1A, 1B, 2A, 2B, 3A, 3B) or a mix (e.g. 3A's character with 1A's poster background). After the pick → APPROVED → Phase 2.
+1. **Mascot:** ✅ 3A without the backpack, robot on the shoulder as a pet assistant. **Pick the pet: P1 Cat-bot, P2 Puppy-bot or P3 Helper-bot.** Then APPROVED → Phase 2.
 2. **Domain:** we'll buy it on Cloudflare during setup. Have a name in mind? (Short, .com or .studio; check availability together.)
 3. **Portfolio items:** send whenever ready (6–9 projects).
 

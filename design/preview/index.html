@@ -357,7 +357,7 @@ html.rm .svc .speed{display:none}
   <b>PREVIEW</b>
   <div class="grp" role="group" aria-label="Direction"><span>DIR</span>
     <button data-mode="a" aria-pressed="false">A · Light</button><button data-mode="b" aria-pressed="false">B · Dark</button><button data-mode="hybrid" aria-pressed="true">Hybrid ★</button></div>
-  <div class="grp" role="group" aria-label="Mascot option"><span>MASCOT</span><button data-mascot="a" aria-pressed="true">A</button><button data-mascot="b" aria-pressed="false">B</button><button data-mascot="c" aria-pressed="false">C</button><button data-mascot="1a" aria-pressed="false">1A</button><button data-mascot="1b" aria-pressed="false">1B</button><button data-mascot="2a" aria-pressed="false">2A</button><button data-mascot="2b" aria-pressed="false">2B</button><button data-mascot="3a" aria-pressed="false">3A</button><button data-mascot="3b" aria-pressed="false">3B</button></div>
+  <div class="grp" role="group" aria-label="Mascot option"><span>PET</span><button data-mascot="p1" aria-pressed="true">CAT</button><button data-mascot="p2" aria-pressed="false">PUPPY</button><button data-mascot="p3" aria-pressed="false">HELPER</button></div>
   <div class="grp"><button id="dpReplay">↻ Intro</button><button id="dpMotion" aria-pressed="true">Motion: on</button><button id="dpMobile">▯ Mobile 390</button></div>
   <button class="x" id="dpMin" aria-label="Collapse preview controls">–</button>
 </div>
@@ -388,7 +388,7 @@ html.rm .svc .speed{display:none}
 <section id="hero" class="band" data-band="day" aria-labelledby="heroTitle">
   <div class="wipe"></div>
   <div class="hero-art" aria-hidden="true">
-    <img id="heroImg" src="assets/son-a.webp" alt="" width="900" height="900" fetchpriority="high">
+    <img id="heroImg" src="assets/son-p1.webp" alt="" width="750" height="1002" fetchpriority="high">
   </div>
   <svg class="deco" data-depth="30" style="left:37%;top:13%;width:56px" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M32 2v18M32 44v18M2 32h18M44 32h18" stroke="currentColor" stroke-width="1.5"/></svg>
   <svg class="deco" data-depth="-40" style="left:43%;top:70%;width:28px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--accent)"/></svg>
@@ -501,7 +501,7 @@ html.rm .svc .speed{display:none}
         <p class="sr" aria-live="polite" id="formStatus"></p>
       </form>
       <aside class="summary" aria-label="Request summary">
-        <img class="mascot-img" src="assets/son-a.webp" alt="Son, the 1202 Studio mascot" width="900" height="900" loading="lazy">
+        <img class="mascot-img" src="assets/son-p1.webp" alt="Son, the 1202 Studio mascot" width="900" height="900" loading="lazy">
         <dl>
           <dt>SERVICES</dt><dd id="sumSvc">—</dd>
           <dt>BUDGET</dt><dd id="sumBud">—</dd>
@@ -534,7 +534,7 @@ html.rm .svc .speed{display:none}
 
 <div id="cutin" role="status" aria-live="polite">
   <img class="sfx" src="assets/sfx-baan.webp" alt="" aria-hidden="true">
-  <img class="face mascot-img" src="assets/son-a.webp" alt="">
+  <img class="face mascot-img" src="assets/son-p1.webp" alt="">
   <div><strong data-i18n="toast.t">Request received!</strong><span data-i18n="toast.s">I'll reply within 12h and start right away.</span></div>
 </div>
 
@@ -978,7 +978,7 @@ $$('#dp [data-mascot]').forEach(b => b.addEventListener('click', () => { applyMa
 if (innerWidth < 700){ $('#dp').classList.add('min'); $('#dpMin').textContent = '+'; }
 applyMode(params.get('mode') || store.get('mode') || 'hybrid');
 applyLang('en', false);
-applyMascot(['a','b','c','1a','1b','2a','2b','3a','3b'].includes(params.get('mascot') || store.get('mascot')) ? (params.get('mascot') || store.get('mascot')) : 'a');
+applyMascot(['p1','p2','p3'].includes(params.get('mascot') || store.get('mascot')) ? (params.get('mascot') || store.get('mascot')) : 'p1');
 marquee(); wipes(); reveals(); updateNav();
 if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
 new ResizeObserver(() => ScrollTrigger.refresh()).observe(document.querySelector('main'));
