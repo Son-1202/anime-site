@@ -153,6 +153,19 @@ The mascot is Son himself, drawn as an anime character from his photo (`referenc
 | **B — Rush Mode** | `design/drafts/son-mascot-b-rush-mode.png` | Fast, energetic shonen; sprinting with stylus + stopwatch, task cards flying | Dark/night hero, preloader slam, "rush" badge — sells the speed positioning best |
 | **C — Agent Summoner** | `design/drafts/son-mascot-c-agent-summoner.png` | Calm, confident; summons 3 service bots (brush, camera, code) | About section, services intro — explains "AI agents do the work" visually |
 
+### Round 2 — three reference styles (2026-12-01)
+
+Son supplied 9 style references in `references/Characters/` (ref1–3, ref4–6, ref7–9). They are used **for style only**: ref1–3 are fan art of an existing franchise and ref6 carries an artist's signature, so no characters, logos, symbols or signatures from them may appear. ref5 was rejected by Higgsfield's content moderation; Style 2 used ref4 + ref6 plus a written description of ref5's look.
+
+| Option | Style | Draft | Look |
+|---|---|---|---|
+| **1A** | Style 1: doodle poster (ref1–3) | `design/drafts/s1a-doodle-cyan.png` | Chibi, big round eyes, hands in pocket, "SON" bubble graffiti, cyan background packed with work doodles |
+| **1B** | Style 1 | `design/drafts/s1b-doodle-yellow.png` | Same style, peace sign + glowing stylus, "1202" lettering, yellow background |
+| **2A** | Style 2: moody streetwear (ref4–6) | `design/drafts/s2a-moody-portrait.png` | 90s cel-anime half-body portrait, glasses glint, navy + ice-blue, red "1202" patch |
+| **2B** | Style 2 | `design/drafts/s2b-techwear-fullbody.png` | Full-body techwear coat, giant stylus on his back, orange/teal brush strokes (final must drop the extra sword) |
+| **3A** | Style 3: chibi tech gear (ref7–9) | `design/drafts/s3a-chibi-gear.png` | Chibi game-character design, utility vest, orange tech backpack with a robot buddy |
+| **3B** | Style 3 | `design/drafts/s3b-chibi-robot-buddy.png` | Chibi with a white robot sidekick (TV-screen face), dark background, pink glow |
+
 **Recommendation:** pick **one character design** (A's chibi proportions read best at small sizes), then reuse B's pose and C's agent bots as *poses* of that same character. The agent cube-bot from A becomes the secondary mascot for loaders and empty states.
 
 | Rule | Spec |

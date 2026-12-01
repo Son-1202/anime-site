@@ -81,3 +81,31 @@ Option-specific prompt text:
 - **B Rush Mode:** ~4 heads; sprinting toward the viewer; glowing stylus + stopwatch; holographic task cards with check marks; speed lines; near-black background with amber/magenta rim light and lime doodles.
 - **C Agent Summoner:** ~3 heads; hand in pocket, open palm summoning 3 orbiting bots (paintbrush, camera lens, code brackets); glasses reflect code; paper-grey background + cyan block.
 Web copies: `design/preview/assets/son-{a,b,c}.webp` (900px).
+
+## Phase 1 rev 3 — avatar in Son's three reference styles (2026-12-01) · 9 credits (385.54 → 376.54)
+
+Style references (style only; never copy characters, logos, symbols, text or signatures from them). ref1–3 are fan art of an existing franchise; ref6 carries an artist signature.
+
+| Ref | media_id |
+|---|---|
+| references/Characters/ref1.jpg | `abee8b66-86b3-4524-8665-558e6e3087c6` |
+| references/Characters/ref2.jpg | `99fadc60-9ae1-41b1-9f8c-d1211f713209` |
+| references/Characters/ref3.jpg | `6a60b8df-b5d8-4654-a48f-ed24783e2b24` |
+| references/Characters/ref4.jpg | `7e9bb47f-4ee6-4582-8d57-efb8d63e4570` |
+| references/Characters/ref5.jpg | ❌ rejected by Higgsfield content moderation (not usable) |
+| references/Characters/ref6.jpg | `4412cb5e-a2cd-4934-8a61-be1c640eb849` |
+| references/Characters/ref7.jpg | `af487f78-60d0-4dc1-a675-6fd59aa274bf` |
+| references/Characters/ref8.jpg | `944a5a21-b782-4422-8bfa-e8e89be05bc3` |
+| references/Characters/ref9.jpg | `7f18f434-fd2d-4279-b057-e590116276bb` |
+
+All jobs: nano_banana_2 · 1k · 3:4 · refs = avatar (`3848c67c-…`) + that style's refs · 1.5 credits each. Prompts share the identity lock (dark hair with soft bangs, round gold wire glasses, black beanie with small rainbow embroidery, oversized black hoodie, white earbud) plus "Do NOT copy any character, logo, text or signature from the style references".
+
+| # | File (design/drafts/) | Style refs | Job ID | Prompt gist |
+|---|---|---|---|---|
+| 12 | s1a-doodle-cyan.png | ref1–3 | `b581b046-7e73-4f93-84a0-a8e1d382ad0c` | Chibi doodle poster, hands in pocket, "SON" bubble graffiti, cyan background, work doodles, bubbles "RUSH JOB!", "SHIP IT!", "AI POWERED" (one garbled "RISK" bubble to remove in the final) |
+| 13 | s1b-doodle-yellow.png | ref1–3 | `65527588-3439-453b-939b-cb70686be5eb` | Same style, peace sign + glowing stylus, "1202" lettering, yellow background, "24H!", "NEW DROP", "LET'S GO!" |
+| 14 | s2a-moody-portrait.png | ref4, ref6 | `4f93b483-e70c-4900-9231-36b400eedbc2` | 90s cel half-body portrait, glasses glint, navy/ice blue, red "1202" patch |
+| 15 | s2b-techwear-fullbody.png | ref4, ref6 | `cf31f02d-437d-42ec-8df3-973063524a3b` | Full-body techwear coat, giant stylus slung on back, orange/teal brush strokes on paper (model added a katana; remove it in the final) |
+| 16 | s3a-chibi-gear.png | ref7–9 | `be0b23b3-926a-4ba1-a9a8-c50df7ae2609` | Chibi game-design sheet, utility vest, orange tech backpack with a robot buddy, peach cloud |
+| 17 | s3b-chibi-robot-buddy.png | ref7–9 | `ba17d298-5de0-4eb6-9d12-2d01fdae6e0a` | Chibi + white TV-head robot sidekick, fist bump, dark background with pink glow |
+Web copies: `design/preview/assets/son-{1a,1b,2a,2b,3a,3b}.webp`.

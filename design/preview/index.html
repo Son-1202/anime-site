@@ -357,7 +357,7 @@ html.rm .svc .speed{display:none}
   <b>PREVIEW</b>
   <div class="grp" role="group" aria-label="Direction"><span>DIR</span>
     <button data-mode="a" aria-pressed="false">A · Light</button><button data-mode="b" aria-pressed="false">B · Dark</button><button data-mode="hybrid" aria-pressed="true">Hybrid ★</button></div>
-  <div class="grp" role="group" aria-label="Mascot option"><span>MASCOT</span><button data-mascot="a" aria-pressed="true">A</button><button data-mascot="b" aria-pressed="false">B</button><button data-mascot="c" aria-pressed="false">C</button></div>
+  <div class="grp" role="group" aria-label="Mascot option"><span>MASCOT</span><button data-mascot="a" aria-pressed="true">A</button><button data-mascot="b" aria-pressed="false">B</button><button data-mascot="c" aria-pressed="false">C</button><button data-mascot="1a" aria-pressed="false">1A</button><button data-mascot="1b" aria-pressed="false">1B</button><button data-mascot="2a" aria-pressed="false">2A</button><button data-mascot="2b" aria-pressed="false">2B</button><button data-mascot="3a" aria-pressed="false">3A</button><button data-mascot="3b" aria-pressed="false">3B</button></div>
   <div class="grp"><button id="dpReplay">↻ Intro</button><button id="dpMotion" aria-pressed="true">Motion: on</button><button id="dpMobile">▯ Mobile 390</button></div>
   <button class="x" id="dpMin" aria-label="Collapse preview controls">–</button>
 </div>
@@ -518,7 +518,7 @@ html.rm .svc .speed{display:none}
   <div class="wipe"></div>
   <div class="wrap foot">
     <div><p class="big">1202<span class="dot"></span><br>Studio</p><p class="note" data-i18n="foot.tag" style="margin-top:16px">engineer brain, anime heart</p></div>
-    <ul><li><a href="#">Instagram</a></li><li><a href="#">X / Twitter</a></li><li><a href="#">Behance</a></li><li><a href="#">LinkedIn</a></li></ul>
+    <ul><li><a href="#">X</a></li><li><a href="#">Instagram</a></li></ul>
     <div><small data-i18n="foot.built">Built by 1202 Studio · son@1202design.com</small><br><small>© 2026 1202 STUDIO</small></div>
   </div>
 </footer>
@@ -608,7 +608,7 @@ const WORK = [
  {cat:'websites', img:'assets/son-b.webp', t:'Rush Mode key art', s:'1202 Studio · 2026 · Web hero', browser:true}
 ];
 const EPS = { en:[['Brief','Tell me what you need and share references. Takes 2 minutes.','HOUR 0'],['Draft','First result within 24h, often the same day.','HOUR 24'],['Revise','One or two rounds of changes, depending on the job.','HOUR 48'],['Deliver','Final files and full usage rights.','HOUR 72']] };
-const FAQ = { en:[['How fast is a rush job?','Standard delivery is 24–72 hours. Need it sooner? 12-hour rush is +50%.'],['Can I use the art commercially?','Yes. You get full commercial usage rights to the final files. In some countries purely AI-generated images have limited copyright protection, so every piece is hand-edited and finished, and your photos are never used to train models.'],['How do I pay?','Small jobs are paid upfront; larger ones 50/50. PayPal, Wise or a card payment link. Clients in Vietnam can pay by bank QR.']] };
+const FAQ = { en:[['How fast is a rush job?','Standard delivery is 24–72 hours. Need it sooner? 12-hour rush is +50%.'],['Can I use the art commercially?','Yes. You get full commercial usage rights to the final files. In some countries purely AI-generated images have limited copyright protection, so every piece is hand-edited and finished, and your photos are never used to train models.'],['How do I pay?','Small jobs are paid upfront; larger ones 50/50. PayPal, Wise, Alipay or MoMo.']] };
 
 /* ---------- motion preference ---------- */
 const mq = matchMedia('(prefers-reduced-motion: reduce)');
@@ -978,7 +978,7 @@ $$('#dp [data-mascot]').forEach(b => b.addEventListener('click', () => { applyMa
 if (innerWidth < 700){ $('#dp').classList.add('min'); $('#dpMin').textContent = '+'; }
 applyMode(params.get('mode') || store.get('mode') || 'hybrid');
 applyLang('en', false);
-applyMascot(params.get('mascot') || store.get('mascot') || 'a');
+applyMascot(['a','b','c','1a','1b','2a','2b','3a','3b'].includes(params.get('mascot') || store.get('mascot')) ? (params.get('mascot') || store.get('mascot')) : 'a');
 marquee(); wipes(); reveals(); updateNav();
 if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
 new ResizeObserver(() => ScrollTrigger.refresh()).observe(document.querySelector('main'));

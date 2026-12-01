@@ -5,13 +5,13 @@
 | # | Topic | Decision |
 |---|---|---|
 | 1 | Direction | **Hybrid** (day/night episodes) |
-| 2 | Mascot | **Son's own anime avatar** from `references/avatar.jpeg`; 3 options drafted (A Chibi Operator / B Rush Mode / C Agent Summoner); Son picks one, then approves |
-| 3 | Positioning | **Small rush jobs**, fulfilment automated with AI agents; not big projects |
+| 2 | Mascot | **Son's own anime avatar** from `references/avatar.jpeg`; 9 options drafted (A/B/C, plus 1A/1B, 2A/2B, 3A/3B in Son's three reference styles); Son picks one, then approves |
+| 3 | Positioning | **Small rush jobs**, fulfilment automated with AI agents; not big projects. **Prices approved:** mascot $49 · room $3/img · upscale $3/photo · character $39 · landing page $199 · 12h rush +50% · 10+ images −20% |
 | 4–5 | Form + analytics | **Cloudflare** (see §1) |
-| 6 | Payments | PayPal · Wise · payment "Link" (meaning to confirm) · bank QR for clients in Vietnam |
+| 6 | Payments | **Wise · PayPal · MoMo · Alipay** (manual payment details sent with each quote; no checkout on the site) |
 | 7 | Portfolio | Son provides real projects later; labelled placeholders until then |
-| 8 | Contact | son@1202design.com |
-| 9 | Repo / domain | Recommendation: **keep this repo** (§3); domain coming from Son |
+| 8 | Contact | son@1202design.com · socials: **X, Instagram** |
+| 9 | Repo / domain | Keep this repo; **buy a new domain on Cloudflare** together during setup |
 | 10 | Credits | OK to spend on finals (≈150; see §4) |
 | 11 | Hero video | Recommendation: **no video in v1** (§3) |
 | — | Language / region | **English only, US/EU focus. No Vietnamese page and no Vietnam-specific references** (removed nón lá robot, HCMC mentions, Shopee/Zalo/MoMo) |
@@ -78,9 +78,15 @@ Phase 1 so far used 13.5 credits (9 first drafts + 4.5 for the avatar mascot opt
 
 ## 5. Still open for Son
 
-1. **Mascot:** A, B or C? Or a mix, e.g. A's chibi design with B's rush pose (see DESIGN.md §7).
-2. **Prices (proposed, for rush/small jobs):** Mascot from $49 (48h) · Room redesign from $3/image (24h) · Photo upscale from $3/photo (24h) · Character from $39 (48–72h) · Landing page from $199 (72h) · **12h rush +50%** · 10+ images −20%. OK or adjust?
-3. **"Link" payment:** do you mean a Stripe Payment Link (card checkout), or something else?
-4. **Bank QR for Vietnam clients:** this is now the only Vietnam mention, in one FAQ line. Keep it, or show it only after a client asks?
-5. **Domain:** use 1202design.com, or a new one?
-6. **Socials** to show in the footer (Instagram / X / Behance / LinkedIn / Discord / …)?
+1. **Mascot:** pick one of the 9 options (A, B, C, 1A, 1B, 2A, 2B, 3A, 3B) or a mix (e.g. 3A's character with 1A's poster background). After the pick → APPROVED → Phase 2.
+2. **Domain:** we'll buy it on Cloudflare during setup. Have a name in mind? (Short, .com or .studio; check availability together.)
+3. **Portfolio items:** send whenever ready (6–9 projects).
+
+## 6. Domain + Cloudflare setup checklist (for later, with Son)
+
+1. Create or log in to a Cloudflare account and enable 2FA.
+2. Buy the domain in **Cloudflare Registrar** (at-cost pricing, auto-renew on).
+3. **Email Routing**: forward `hello@<domain>` → son@1202design.com and verify the destination; this enables the form's `send_email` binding.
+4. Create the **R2** bucket (`commission-refs`), **D1** database (`commissions`) and **Turnstile** site key.
+5. Connect this GitHub repo to **Workers/Pages** for automatic preview deploys; add secrets with `wrangler secret put` (never committed).
+6. Turn on **Web Analytics** for the domain.

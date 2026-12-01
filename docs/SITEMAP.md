@@ -2,7 +2,7 @@
 
 > **Audience: US / EU clients. English only. No Vietnam-specific references** (decided by Son, 2026-12-01).
 > Positioning: **small AI-powered jobs, delivered fast** (24–72h, 12h rush), with fulfilment automated by agents.
-> Prices marked *(proposed)* are drafts waiting for Son's OK.
+> Prices approved by Son on 2026-12-01 (the *(proposed)* labels below are kept only for history).
 > Scene column: ☀ day (Direction A), ☾ night (Direction B). See DESIGN.md §1c.
 
 ## Routes
@@ -94,7 +94,7 @@ Title **HOW IT WORKS.**
 |---|---|
 | How fast is a rush job? | Standard delivery is 24–72 hours. Need it sooner? 12-hour rush is +50%. |
 | How many revisions? | One or two rounds depending on the service (listed on each card). Extra rounds from $__. |
-| How do I pay? | Small jobs are paid upfront; larger ones 50/50. PayPal, Wise or a card payment link. Clients in Vietnam can pay by bank QR. *(see question in PHASE2_PLAN)* |
+| How do I pay? | Small jobs are paid upfront; larger ones 50/50. PayPal, Wise, Alipay or MoMo. |
 | Can I use the art commercially? Who owns AI output? | Yes. You get full commercial usage rights to the final files. In some countries purely AI-generated images have limited copyright protection, so every piece is hand-edited and finished, and your photos are never used to train models. |
 | Do you work with existing characters? | Your own characters and brand: yes. I don't recreate copyrighted characters from other franchises. |
 | What do you need for a room redesign? | 1–3 well-lit photos, rough room size, budget and style. Product links are suggestions; prices may change. |
@@ -118,4 +118,4 @@ Title **HOW IT WORKS.**
 
 ## 09 · Footer ☾
 
-`1202 STUDIO.` · "Engineer brain, anime heart." · socials *(Son to pick)* · son@1202design.com · sound toggle · "Built by 1202 Studio" · © 2026.
+`1202 STUDIO.` · "Engineer brain, anime heart." · socials: X, Instagram · son@1202design.com · sound toggle · "Built by 1202 Studio" · © 2026.

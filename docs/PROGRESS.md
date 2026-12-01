@@ -1,6 +1,6 @@
 # PROGRESS
 
-_Last updated: 2026-12-01 · Phase: **1 — DESIGN (revision 2, waiting for the mascot pick and then APPROVED)**_
+_Last updated: 2026-12-01 · Phase: **1 — DESIGN (revision 3, waiting for the mascot pick and then APPROVED)**_
 
 ## Done
 - [x] Rev 1 (2026-11-30): RESEARCH, DESIGN, MOTION, SITEMAP, drafts, clickable preview, Phase 2 plan
@@ -12,11 +12,16 @@ _Last updated: 2026-12-01 · Phase: **1 — DESIGN (revision 2, waiting for the 
   - Stack → all Cloudflare (static export, Worker form API + Turnstile + R2 + D1 + Email Routing, Web Analytics)
   - Preview: mascot A/B/C switch in the panel; BIT‑1202 art removed from all sections
 
+- [x] Rev 3 (2026-12-01):
+  - 6 more mascot options in Son's 3 reference styles (1A/1B doodle poster, 2A/2B moody streetwear, 3A/3B chibi tech gear), 9 credits; ref5 rejected by moderation
+  - Prices approved; payments = Wise, PayPal, MoMo, Alipay; socials = X, Instagram; new domain to be bought on Cloudflare
+  - Preview mascot switch now has 9 options (A, B, C, 1A–3B)
+
 ## Next
-- Son picks the mascot (A/B/C) → APPROVED → Phase 2
+- Son picks the mascot (1 of 9) → APPROVED → Phase 2
 
 ## Blocked / waiting on Son
-- Mascot pick, price confirmation, meaning of the "Link" payment, VietQR placement, domain, socials, portfolio items (see PHASE2_PLAN §5)
+- Mascot pick (9 options), domain name idea, portfolio items (see PHASE2_PLAN §5)
 
 ## How to view the preview
-Open `design/preview/index.html` in a browser, or use the published link above. The bottom-left panel switches Direction, Mascot A/B/C and Motion.
+Open `design/preview/index.html` in a browser, or use the published link above. The bottom-left panel switches Direction, Mascot (9 options) and Motion.
