@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+out/
+.next/
+.env*
+!.env.example
+.dev.vars
+.claude/worktrees/

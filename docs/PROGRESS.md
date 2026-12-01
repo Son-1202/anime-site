@@ -9,11 +9,11 @@ _Last updated: 2026-12-01 · Phase: **2 — BUILD (approved by Son 2026-12-01)**
 
 ## Phase 2 — in progress
 - [x] Step 0: asset contract (`docs/ASSETS.md`)
-- [ ] Step 1: final assets (Higgsfield, ≈150 credits approved)
-- [ ] Step 2: scaffold Next.js static export + tokens + fonts + content JSON
+- [x] Step 1: final assets: mascot set (hero/wave/celebrate/rush, turnaround, expressions, bot idle/working/loop), 5 service illustrations, demos (room ×3 aligned, photo restore aligned, mascot evolution, 2 OCs), SFX stickers, OG, favicons, grain. 35.75 credits (balance 336.79). Staged in `assets/web/`
+- [ ] Step 2 (sub-agent, in progress): scaffold Next.js static export + tokens + fonts + content JSON
 - [ ] Step 3: motion core (GSAP/Lenis/sakuga wrappers, reduced motion)
 - [ ] Step 4: sections (hero → services → work → process → about → FAQ → form → footer)
-- [ ] Step 5: Cloudflare Worker form API (Turnstile, R2, D1, Email Routing)
+- [x] Step 5: Cloudflare Worker form API (`worker/`, `wrangler.jsonc`): validation, honeypot, rate limit, Turnstile, R2, D1, Email Routing, agent webhook, 90-day cleanup cron. 10 unit tests pass; verified end to end with `wrangler dev` (local R2/D1/email)
 - [ ] Step 6: preloader + wipes + polish
 - [ ] Step 7: SEO / OG
 - [ ] Step 8: QA (Chromium/WebKit/Firefox, mobile, reduced motion, axe, Lighthouse)

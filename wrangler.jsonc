@@ -1,0 +1,26 @@
+// Cloudflare Worker: serves the static Next.js export (./out) and the form API.
+// Fill in the IDs after creating the resources (see worker/README.md). No secrets in this file.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "studio-1202",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "r2_buckets": [{ "binding": "REFS", "bucket_name": "commission-refs" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "commissions", "database_id": "REPLACE_WITH_D1_ID" }],
+  "send_email": [{ "name": "EMAIL", "destination_address": "son@1202design.com" }],
+  "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1202", "simple": { "limit": 5, "period": 60 } }],
+  "triggers": { "crons": ["17 3 * * *"] },
+  "vars": {
+    "NOTIFY_FROM": "forms@REPLACE_WITH_DOMAIN",
+    "NOTIFY_TO": "son@1202design.com",
+    "ALLOWED_ORIGINS": ""
+  },
+  "observability": { "enabled": true }
+}
