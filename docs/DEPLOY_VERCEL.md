@@ -25,7 +25,7 @@ The privacy page text changes with the host automatically.
      - `TURNSTILE_SECRET` + `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (Cloudflare Turnstile works even before the domain moves; it only needs a free Cloudflare account).
      - `AGENT_WEBHOOK_URL`.
    - Click **Deploy**.
-3. **Production branch:** the site lives on `claude/laughing-heisenberg-73vz1d` for now. Either set *Settings → Git → Production Branch* to that branch, or merge it into `main`. I can open a pull request to `main` whenever you want.
+3. **Production branch:** `main` (Vercel's default). `vercel.json` pins the framework to Next.js; if the dashboard ever shows a 404 with only `/robots.txt` working, check *Settings → Build and Deployment → Framework Preset* = Next.js and that *Output Directory* has no override.
 4. Test it: open the URL, send a real request through **SEND IT!**, and check son@1202design.com for the email.
 
 If `RESEND_API_KEY` is missing, the form shows "The form is offline right now. Please email me instead." with your email link, so nobody hits a dead end.
