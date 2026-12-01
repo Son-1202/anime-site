@@ -6,3 +6,6 @@ out/
 !.env.example
 .dev.vars
 .claude/worktrees/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store

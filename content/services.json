@@ -1,0 +1,99 @@
+{
+  "rush": { "hours": 12, "surcharge": 0.5, "label": "12h rush +50%" },
+  "bulk": { "minImages": 10, "discount": 0.2, "label": "10+ images −20%" },
+  "items": [
+    {
+      "id": "mascot",
+      "no": "01",
+      "title": "AI Mascot Creation",
+      "line": "A brand mascot with personality: concept, turnaround, expressions, optional animated loop.",
+      "price": 49,
+      "unit": "",
+      "delivery": "48h",
+      "revisions": 2,
+      "image": "/assets/services/mascot.webp",
+      "demo": "evolution",
+      "deliverables": [
+        "3 concepts → 1 refined",
+        "Turnaround sheet (front / side / back)",
+        "6 expressions",
+        "Transparent PNG set",
+        "Optional 2–4s animated loop (GIF / WebP / MP4)"
+      ]
+    },
+    {
+      "id": "room",
+      "no": "02",
+      "title": "AI Room Redecoration",
+      "line": "Send a photo of your room, get redesigned renders plus a shopping list (Amazon / IKEA / eBay).",
+      "price": 3,
+      "unit": "image",
+      "delivery": "24h",
+      "revisions": 1,
+      "image": "/assets/services/room.webp",
+      "demo": "before-after",
+      "deliverables": [
+        "2–3 redesigned renders per photo",
+        "Style board",
+        "Shopping list with links + estimated total",
+        "1 free style change"
+      ]
+    },
+    {
+      "id": "upscale",
+      "no": "03",
+      "title": "AI Photo Upscaling",
+      "line": "Upscale and restore low-res or old photos without the plastic look.",
+      "price": 3,
+      "unit": "photo",
+      "delivery": "24h",
+      "revisions": 1,
+      "image": "/assets/services/upscale.webp",
+      "demo": "lens",
+      "deliverables": [
+        "Up to 4× resolution",
+        "Face & detail restoration",
+        "Optional colorization",
+        "JPG / PNG / TIFF"
+      ]
+    },
+    {
+      "id": "character",
+      "no": "04",
+      "title": "AI Character Design",
+      "line": "Original characters (OCs) for games, VTubers, stories and brands.",
+      "price": 39,
+      "unit": "",
+      "delivery": "48–72h",
+      "revisions": 2,
+      "image": "/assets/services/character.webp",
+      "demo": "character",
+      "deliverables": [
+        "Concept + full body",
+        "Turnaround",
+        "4 expressions + palette",
+        "Lore / stats card",
+        "VTuber-ready layered file (quoted separately)"
+      ]
+    },
+    {
+      "id": "web",
+      "no": "05",
+      "title": "Landing Page Sprint",
+      "line": "A fast, animated landing page or portfolio, live in 72 hours. You're looking at the proof.",
+      "price": 199,
+      "unit": "",
+      "delivery": "72h",
+      "revisions": 2,
+      "image": "/assets/services/web.webp",
+      "demo": "device",
+      "deliverables": [
+        "Design + build (Next.js)",
+        "Responsive + motion",
+        "SEO basics",
+        "Deploy on your domain",
+        "14-day support"
+      ]
+    }
+  ]
+}

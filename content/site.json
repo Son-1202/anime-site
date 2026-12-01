@@ -1,0 +1,85 @@
+{
+  "name": "1202 Studio",
+  "url": "https://1202design.com",
+  "title": "1202 Studio · AI art & web, rush jobs in 24–72h",
+  "description": "Mascots, characters, room makeovers, photo restoration and landing pages. Small jobs shipped fast: AI-powered, hand-finished, usually in 24–72 hours.",
+  "email": "son@1202design.com",
+  "socials": [
+    { "label": "X", "href": "#" },
+    { "label": "Instagram", "href": "#" }
+  ],
+  "nav": [
+    { "label": "Services", "href": "#services" },
+    { "label": "Work", "href": "#work" },
+    { "label": "Process", "href": "#process" },
+    { "label": "About", "href": "#about" },
+    { "label": "FAQ", "href": "#faq" }
+  ],
+  "navCta": "Let's talk ↗",
+  "hero": {
+    "eyebrow": "AI art & web studio · rush jobs in 24–72h",
+    "brushBefore": "Hey, I'm",
+    "brushName": "Son",
+    "line1": "We draw",
+    "line2": "your world",
+    "sub": "Mascots, characters, room makeovers, photo restoration and landing pages. Small jobs shipped fast: AI-powered, hand-finished, usually in 24–72 hours.",
+    "ctaPrimary": "Start a commission",
+    "ctaSecondary": "View work",
+    "note": "yes, that's me →",
+    "chips": ["⚡ 24–72h delivery", "⏱ 12h rush available", "✦ From $3"],
+    "mascotAlt": "Son, the 1202 Studio mascot, with his Helper-bot on his shoulder"
+  },
+  "marquee": ["Mascots", "Characters", "Rooms", "Upscale", "Websites"],
+  "services": {
+    "title": "Services",
+    "lead": "Pick a power-up. Every order includes revisions and commercial usage rights.",
+    "note": "tap a card ↓"
+  },
+  "work": {
+    "title": "Selected work",
+    "empty": "Nothing here yet. Be the first!"
+  },
+  "process": {
+    "title": "How it works",
+    "steps": [
+      { "title": "Brief", "text": "Tell me what you need and share references. Takes 2 minutes.", "clock": "HOUR 0" },
+      { "title": "Draft", "text": "First result within 24h, often the same day.", "clock": "HOUR 24" },
+      { "title": "Revise", "text": "One or two rounds of changes, depending on the job.", "clock": "HOUR 48" },
+      { "title": "Deliver", "text": "Final files and full usage rights.", "clock": "HOUR 72" }
+    ]
+  },
+  "about": {
+    "title": "Hi, I'm Son",
+    "story": "Founder of 1202 Studio. Double degree in Electrical Engineering & IT. I run an IT company building web apps and automation, and 1202 Studio is where that engineering meets anime-grade art. I use AI agents to handle the repetitive parts, so small jobs ship in hours instead of weeks.",
+    "tools": ["Higgsfield", "GPT Image", "Seedream", "Kling", "Claude", "Next.js", "GSAP", "Figma"],
+    "note": "engineer brain, anime heart",
+    "statsPlaceholder": true,
+    "stats": [
+      { "label": "Jobs shipped", "value": "00", "suffix": "" },
+      { "label": "Avg. delivery", "value": "00", "suffix": "h" },
+      { "label": "Repeat clients", "value": "00", "suffix": "%" }
+    ]
+  },
+  "faq": {
+    "title": "FAQ",
+    "note": "no small print ✓"
+  },
+  "form": {
+    "title": "Start a commission",
+    "lead": "Tell me what you need. I reply within 24 hours, usually faster.",
+    "budgets": ["< $25", "$25–75", "$75–200", "$200+", "Not sure"],
+    "briefPlaceholder": "A mascot for my coffee brand, cute but a bit chaotic…",
+    "send": "Send it!",
+    "sendNote": "no spam, promise",
+    "successTitle": "Request received!",
+    "successText": "I'll reply within 12h and start right away.",
+    "errorText": "Something broke. Email me at son@1202design.com instead."
+  },
+  "footer": {
+    "tagline": "engineer brain, anime heart",
+    "built": "Built by 1202 Studio"
+  },
+  "privacy": {
+    "updated": "2026-12-01"
+  }
+}

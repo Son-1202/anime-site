@@ -1,0 +1,150 @@
+{
+  "categories": [
+    {
+      "id": "all",
+      "label": "All"
+    },
+    {
+      "id": "mascots",
+      "label": "Mascots"
+    },
+    {
+      "id": "characters",
+      "label": "Characters"
+    },
+    {
+      "id": "rooms",
+      "label": "Rooms"
+    },
+    {
+      "id": "upscale",
+      "label": "Upscale"
+    },
+    {
+      "id": "websites",
+      "label": "Websites"
+    }
+  ],
+  "items": [
+    {
+      "slug": "son-and-helper-bot",
+      "category": "mascots",
+      "service": "mascot",
+      "title": "Son + Helper-bot",
+      "meta": "1202 Studio · 2026 · Mascot",
+      "image": "/assets/mascot/son-hero.webp",
+      "frame": "plain",
+      "wide": false,
+      "placeholder": true,
+      "brief": "Placeholder case. Son's real projects replace this tile.",
+      "did": "Concept, turnaround and pet-assistant variants.",
+      "result": "Used across this site: hero, loaders, 404.",
+      "fit": "contain"
+    },
+    {
+      "slug": "oc-07-rin",
+      "category": "characters",
+      "service": "character",
+      "title": "OC-07 \"Rin\"",
+      "meta": "Indie game · 2026 · Character",
+      "image": "/assets/demos/oc-1.webp",
+      "frame": "plain",
+      "wide": false,
+      "placeholder": true,
+      "brief": "Placeholder case. Son's real projects replace this tile.",
+      "did": "Concept, full body, palette and stats card.",
+      "result": "Result and metric go here.",
+      "fit": "cover"
+    },
+    {
+      "slug": "bean-buddy",
+      "category": "mascots",
+      "service": "mascot",
+      "title": "Bean Buddy",
+      "meta": "Coffee brand · 2026 · Mascot",
+      "image": "/assets/services/mascot.webp",
+      "frame": "plain",
+      "wide": false,
+      "placeholder": true,
+      "brief": "Placeholder case. Son's real projects replace this tile.",
+      "did": "Brand mascot concept and expression set.",
+      "result": "Result and metric go here.",
+      "fit": "cover"
+    },
+    {
+      "slug": "1202-studio-site",
+      "category": "websites",
+      "service": "web",
+      "title": "1202 Studio site",
+      "meta": "Own site · 2026 · Web",
+      "image": "/assets/services/web.webp",
+      "frame": "browser",
+      "wide": true,
+      "placeholder": true,
+      "brief": "Placeholder case. Son's real projects replace this tile.",
+      "did": "Design + build, Next.js static export, GSAP motion.",
+      "result": "Result and metric go here.",
+      "fit": "cover"
+    },
+    {
+      "slug": "studio-flat-makeover",
+      "category": "rooms",
+      "service": "room",
+      "title": "Studio flat makeover",
+      "meta": "Client · 2026 · Room",
+      "image": "/assets/demos/room-after-1.webp",
+      "frame": "plain",
+      "wide": false,
+      "placeholder": true,
+      "brief": "Placeholder case. Son's real projects replace this tile.",
+      "did": "3 restyles plus a shopping list.",
+      "result": "Result and metric go here.",
+      "fit": "cover"
+    },
+    {
+      "slug": "restore-test",
+      "category": "upscale",
+      "service": "upscale",
+      "title": "Restore test",
+      "meta": "Demo · 2026 · Upscale",
+      "image": "/assets/demos/upscale-hi.webp",
+      "frame": "pixel",
+      "wide": false,
+      "placeholder": true,
+      "brief": "Placeholder case. Son's real projects replace this tile.",
+      "did": "4× upscale with detail restoration.",
+      "result": "Result and metric go here.",
+      "fit": "cover"
+    },
+    {
+      "slug": "oc-sheet-02",
+      "category": "characters",
+      "service": "character",
+      "title": "OC sheet 02",
+      "meta": "Personal · 2026 · Character",
+      "image": "/assets/demos/oc-2.webp",
+      "frame": "plain",
+      "wide": false,
+      "placeholder": true,
+      "brief": "Placeholder case. Son's real projects replace this tile.",
+      "did": "Character sheet and expressions.",
+      "result": "Result and metric go here.",
+      "fit": "cover"
+    },
+    {
+      "slug": "rush-landing",
+      "category": "websites",
+      "service": "web",
+      "title": "Rush Mode landing",
+      "meta": "1202 Studio · 2026 · Web hero",
+      "image": "/assets/mascot/son-rush.webp",
+      "frame": "browser",
+      "wide": false,
+      "placeholder": true,
+      "brief": "Placeholder case. Son's real projects replace this tile.",
+      "did": "Hero key art and landing layout.",
+      "result": "Result and metric go here.",
+      "fit": "contain"
+    }
+  ]
+}
