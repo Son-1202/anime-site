@@ -26,6 +26,11 @@
     "ctaPrimary": "Start a commission",
     "ctaSecondary": "View work",
     "note": "yes, that's me →",
+    "cards": [
+      { "img": "services/mascot", "label": "Mascot", "meta": "from $49 · 48h" },
+      { "img": "services/room", "label": "Room makeover", "meta": "$3 / image · 24h" },
+      { "img": "services/character", "label": "Character", "meta": "from $39 · 48–72h" }
+    ],
     "chips": ["⚡ 24–72h delivery", "⏱ 12h rush available", "✦ From $3"],
     "mascotAlt": "Son, the 1202 Studio mascot, with his Helper-bot on his shoulder"
   },

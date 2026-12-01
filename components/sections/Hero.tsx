@@ -43,7 +43,10 @@ export default function Hero() {
             '.hero-note',
             { scale: 0, rotate: -30, duration: 0.5, ease: 'back.out(3)' },
             '-=.3',
-          );
+          )
+            .from('.stage-disc', { scale: 0.4, opacity: 0, duration: 0.7, ease: 'expo.out' }, 0.1)
+            .from('.stage-card', { y: 60, opacity: 0, rotate: () => gsap.utils.random(-30, 30), duration: 0.6, stagger: 0.08, ease: 'back.out(2)' }, 0.35)
+            .from('.stage-sfx', { scale: 0, duration: 0.45, stagger: 0.08, ease: 'back.out(3)' }, 0.6);
         }
       });
 
@@ -84,20 +87,7 @@ export default function Hero() {
   return (
     <section id="hero" className="band" data-scene="day" aria-labelledby="heroTitle" ref={root}>
       <div className="wipe" />
-      <div className="hero-art" aria-hidden="true">
-        <Picture src="mascot/son-hero" alt="" priority sizes="(max-width: 900px) 100vw, 50vw" />
-      </div>
-      <svg className="deco" data-depth="30" style={{ left: '37%', top: '13%', width: 56 }} viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M32 2v18M32 44v18M2 32h18M44 32h18" stroke="currentColor" strokeWidth="1.5" />
-      </svg>
-      <svg className="deco" data-depth="-40" style={{ left: '43%', top: '70%', width: 28 }} viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--accent)" />
-      </svg>
-      <div className="hero-note" data-depth="20">
-        <span className="note">{h.note}</span>
-      </div>
-      <div className="wrap">
+      <div className="wrap hero-grid">
         <div className="hero-copy">
           <p className="eyebrow">{h.eyebrow}</p>
           <p className="brush">
@@ -129,6 +119,37 @@ export default function Hero() {
               <li key={c}>{c}</li>
             ))}
           </ul>
+        </div>
+
+        {/* Stage: mascot + spotlight + service cards. Decorative; the services section carries the real content. */}
+        <div className="hero-stage" aria-hidden="true">
+          <span className="stage-num" data-depth="-14">1202</span>
+          <span className="stage-disc" data-depth="-22">
+            <span className="rays" />
+          </span>
+          <svg className="deco stage-cross" data-depth="30" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" strokeWidth="1.5" />
+            <path d="M32 2v18M32 44v18M2 32h18M44 32h18" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+          {h.cards.map((c, i) => (
+            <figure key={c.img} className={`stage-card c${i + 1}`} data-depth={String(28 + i * 14)}>
+              <Picture src={c.img} alt="" sizes="220px" />
+              <figcaption>
+                <b>{c.label}</b>
+                <span>{c.meta}</span>
+              </figcaption>
+            </figure>
+          ))}
+          <div className="hero-art">
+            <Picture src="mascot/son-hero" alt="" priority sizes="(max-width: 900px) 100vw, 440px" />
+          </div>
+          <img className="stage-sfx" data-depth="54" src="/assets/sfx/kira.webp" alt="" width={400} height={381} loading="lazy" />
+          <svg className="deco stage-spark" data-depth="-40" viewBox="0 0 24 24">
+            <path d="M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--accent)" />
+          </svg>
+          <div className="hero-note" data-depth="20">
+            <span className="note">{h.note}</span>
+          </div>
         </div>
       </div>
       <Marquee words={site.marquee} />
