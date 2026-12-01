@@ -9,8 +9,6 @@ export type SubmitResult =
   | { ok: true; id: string }
   | { ok: false; status: number; errors?: Record<string, string>; error?: string };
 
-const MOCK = process.env.NEXT_PUBLIC_FORM_MOCK === '1';
-
 function mock(onProgress: (frac: number) => void): Promise<SubmitResult> {
   return new Promise((resolve) => {
     let p = 0;
@@ -25,7 +23,8 @@ function mock(onProgress: (frac: number) => void): Promise<SubmitResult> {
 }
 
 export function submitCommission(fd: FormData, onProgress: (frac: number) => void): Promise<SubmitResult> {
-  if (MOCK) return mock(onProgress);
+  // inlined at build time: without the flag this branch is dead and the mock never runs
+  if (process.env.NEXT_PUBLIC_FORM_MOCK === '1') return mock(onProgress);
   return new Promise((resolve) => {
     const xhr = new XMLHttpRequest();
     xhr.open('POST', ENDPOINT);

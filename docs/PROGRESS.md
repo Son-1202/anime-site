@@ -1,6 +1,6 @@
 # PROGRESS
 
-_Last updated: 2026-12-01 · Phase: **2 — BUILD (approved by Son 2026-12-01)**_
+_Last updated: 2026-12-01 · Phase: **2 — BUILD (approved by Son 2026-12-01)**_ · Site code: see `README.md`
 
 ## Phase 1 — done ✅
 - Rev 1–4: research, design system, motion spec, sitemap (EN only), drafts, clickable preview (https://claude.ai/artifact/Bccn7431NHi4cLPBMdhGeg)
@@ -10,12 +10,12 @@ _Last updated: 2026-12-01 · Phase: **2 — BUILD (approved by Son 2026-12-01)**
 ## Phase 2 — in progress
 - [x] Step 0: asset contract (`docs/ASSETS.md`)
 - [x] Step 1: final assets: mascot set (hero/wave/celebrate/rush, turnaround, expressions, bot idle/working/loop), 5 service illustrations, demos (room ×3 aligned, photo restore aligned, mascot evolution, 2 OCs), SFX stickers, OG, favicons, grain. 35.75 credits (balance 336.79). Staged in `assets/web/`
-- [ ] Step 2 (sub-agent, in progress): scaffold Next.js static export + tokens + fonts + content JSON
-- [ ] Step 3: motion core (GSAP/Lenis/sakuga wrappers, reduced motion)
-- [ ] Step 4: sections (hero → services → work → process → about → FAQ → form → footer)
+- [x] Step 2: Next.js 16.4 static export (`output: 'export'`) + TS + Tailwind v4 (theme + utilities, no Preflight so the preview CSS ports 1:1), tokens and day/night scene aliases in `app/globals.css`, `next/font` (Big Shoulders replaces the renamed Big Shoulders Display; Dela Gothic One is a 4 KB self-hosted kana subset via `next/font/local` instead of 95 KB of CSS), content in `content/{services,work,faq,site}.json`, `<Picture>` AVIF/WebP from `lib/assets.ts`, final assets copied to `public/assets/`. (Case studies stay in `work.json` + the panel; no MDX/`/work/[slug]` pages yet.)
+- [x] Step 3: motion core in `lib/motion/*` + `components/motion/*`: GSAP plugin/ease registry, Lenis↔ScrollTrigger only when motion is allowed, font/resize refresh, reduced-motion hook, flash/shake/thump, sakuga lazy loader + JSX typings (button, tabs, slider, progress)
+- [x] Step 4: sections hero → marquee → services (+5 panel demos) → work (sakuga-tabs + Flip, case panel) → process → about → FAQ → form → footer; 404 (son-wave) and `/privacy`. Form posts the Worker contract via XHR with upload progress; `NEXT_PUBLIC_FORM_MOCK=1` for local runs; Turnstile renders only with a site key
 - [x] Step 5: Cloudflare Worker form API (`worker/`, `wrangler.jsonc`): validation, honeypot, rate limit, Turnstile, R2, D1, Email Routing, agent webhook, 90-day cleanup cron. 10 unit tests pass; verified end to end with `wrangler dev` (local R2/D1/email)
-- [ ] Step 6: preloader + wipes + polish
-- [ ] Step 7: SEO / OG
+- [x] Step 6: preloader (once per session, skippable, speed lines, ドン!, iris), iris/slash wipes, heading drops, reveals, marquee velocity, cut-in toast with request id. QA so far: lint/typecheck/build clean; Playwright Chromium smoke 38/38 (no console errors, 1440 + 390 screenshots, no h-scroll at 390, reduced motion, panel focus/Esc, filter, mock submit, touch targets ≥44px)
+- [ ] Step 7: SEO / OG (partly done: metadata, OG/Twitter with `brand/og.png`, canonical, sitemap.xml, robots.txt, ProfessionalService + Offer JSON-LD; per-service pages/OGs not started)
 - [ ] Step 8: QA (Chromium/WebKit/Firefox, mobile, reduced motion, axe, Lighthouse)
 - [ ] Step 9: Cloudflare preview deploy (needs Son: account + domain)
 

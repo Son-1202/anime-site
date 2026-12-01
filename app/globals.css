@@ -398,9 +398,9 @@ footer.band { padding: 64px 0 120px; }
 .foot { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; align-items: end; }
 .foot .big { font: 400 clamp(56px, 9vw, 140px)/.85 var(--f-display); text-transform: uppercase; margin: 0; }
 .foot ul { list-style: none; margin: 0; padding: 0; font: 600 14px/1.2 var(--f-body); }
-.foot ul a { display: inline-flex; align-items: center; min-height: 44px; }
+.foot ul a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .foot small { font: 400 11px/1.6 var(--f-mono); letter-spacing: .1em; color: var(--fg-muted); }
-.foot small a { display: inline-block; padding: 6px 0; }
+.foot small a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 800px) { .foot { grid-template-columns: 1fr; } }
 
 /* ============ SIMPLE PAGES (404, privacy) ============ */
@@ -422,7 +422,7 @@ footer.band { padding: 64px 0 120px; }
 .linkbtn { background: none; border: 0; padding: 10px 0; min-height: 44px; color: var(--fg); text-decoration: underline; cursor: pointer; font: 600 13px/1 var(--f-body); }
 .sprite.sending { width: 56px; height: 56px; flex: none; }
 .alt-contact { margin: 6px 0 0; font-size: 14px; color: var(--fg-muted); }
-.alt-contact a { display: inline-block; padding: 8px 0; }
+.alt-contact a { display: inline-flex; align-items: center; min-height: 44px; }
 #cutin small.ref { display: block; margin-top: 4px; font: 700 11px/1 var(--f-mono); letter-spacing: .12em; }
 #cutin small.ref:empty { display: none; }
 #pre .pre-bot { position: absolute; right: 16px; bottom: 16px; width: 64px; height: 64px; }
@@ -433,3 +433,4 @@ main:focus { outline: none; }
   .seg-radio { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); width: 100%; }
   .seg-radio span { text-align: center; border-bottom: 1px solid color-mix(in srgb, var(--fg-muted) 40%, transparent); }
 }
+.work-tabs sakuga-tabs::part(tab) { min-height: 44px; }
