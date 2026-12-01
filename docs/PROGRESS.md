@@ -1,6 +1,6 @@
 # PROGRESS
 
-_Last updated: 2026-12-01 · Phase: **2 — BUILD (approved by Son 2026-12-01)**_ · Site code: see `README.md`
+_Last updated: 2026-12-01 · Phase: **2 — BUILD (steps 1–8 done; step 9 deploy waits on Son's Cloudflare account + domain)**_ · Site code: see `README.md`
 
 ## Phase 1 — done ✅
 - Rev 1–4: research, design system, motion spec, sitemap (EN only), drafts, clickable preview (https://claude.ai/artifact/Bccn7431NHi4cLPBMdhGeg)
@@ -15,9 +15,9 @@ _Last updated: 2026-12-01 · Phase: **2 — BUILD (approved by Son 2026-12-01)**
 - [x] Step 4: sections hero → marquee → services (+5 panel demos) → work (sakuga-tabs + Flip, case panel) → process → about → FAQ → form → footer; 404 (son-wave) and `/privacy`. Form posts the Worker contract via XHR with upload progress; `NEXT_PUBLIC_FORM_MOCK=1` for local runs; Turnstile renders only with a site key
 - [x] Step 5: Cloudflare Worker form API (`worker/`, `wrangler.jsonc`): validation, honeypot, rate limit, Turnstile, R2, D1, Email Routing, agent webhook, 90-day cleanup cron. 10 unit tests pass; verified end to end with `wrangler dev` (local R2/D1/email)
 - [x] Step 6: preloader (once per session, skippable, speed lines, ドン!, iris), iris/slash wipes, heading drops, reveals, marquee velocity, cut-in toast with request id. QA so far: lint/typecheck/build clean; Playwright Chromium smoke 38/38 (no console errors, 1440 + 390 screenshots, no h-scroll at 390, reduced motion, panel focus/Esc, filter, mock submit, touch targets ≥44px)
-- [ ] Step 7: SEO / OG (partly done: metadata, OG/Twitter with `brand/og.png`, canonical, sitemap.xml, robots.txt, ProfessionalService + Offer JSON-LD; per-service pages/OGs not started)
-- [ ] Step 8: QA (Chromium/WebKit/Firefox, mobile, reduced motion, axe, Lighthouse)
-- [ ] Step 9: Cloudflare preview deploy (needs Son: account + domain)
+- [x] Step 7: SEO / OG for v1 ( metadata, OG/Twitter with `brand/og.png`, canonical, sitemap.xml, robots.txt, ProfessionalService + Offer JSON-LD; per-service SEO pages deferred to v1.1)
+- [x] Step 8: QA in Chromium (see `docs/QA.md`): Lighthouse desktop 96/100/100/100; mobile ≈82 (79–89)/100/100/100; 0 console errors, 0 crashes, no horizontal scroll; a11y fixes plus the CSS-driven intro landed. Safari, Firefox and real devices are still to check
+- [ ] Step 9: Cloudflare deploy. **Blocked on Son:** account + domain (`docs/LAUNCH_CHECKLIST.md`)
 
 ## Blocked / waiting on Son
 - Cloudflare account + domain purchase (for deploy and form email)
