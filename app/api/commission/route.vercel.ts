@@ -27,6 +27,7 @@ import {
   estimateOf,
 } from '@/shared/commission';
 import { turnstileOn } from '@/lib/turnstile-hosts';
+import site from '@/content/site.json';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -101,7 +102,7 @@ export async function POST(req: Request): Promise<Response> {
 
   // Confirmation to the client. Best effort: the request is already recorded by the email above.
   if (process.env.RESEND_FROM && process.env.CLIENT_CONFIRM !== '0') {
-    const m = clientEmail(id, c, { replyHours: 12, payment: 'Wise, PayPal, MoMo or Alipay', site: 'https://www.1202studio.com' });
+    const m = clientEmail(id, c, { replyHours: 12, payment: site.payment, site: site.url });
     const cr = await fetch(resendUrl, {
       method: 'POST',
       headers: { authorization: `Bearer ${apiKey}`, 'content-type': 'application/json' },

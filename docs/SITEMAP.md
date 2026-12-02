@@ -94,7 +94,7 @@ Title **HOW IT WORKS.**
 |---|---|
 | How fast is a rush job? | Standard delivery is 24–72 hours. Need it sooner? 12-hour rush is +50%. |
 | How many revisions? | One or two rounds depending on the service (listed on each card). Extra rounds from $__. |
-| How do I pay? | Small jobs are paid upfront; larger ones 50/50. PayPal, Wise, Alipay or MoMo. |
+| How do I pay? | Small jobs are paid upfront; larger ones 50/50. Wise (international) or MoMo (Vietnam). |
 | Can I use the art commercially? Who owns AI output? | Yes. You get full commercial usage rights to the final files. In some countries purely AI-generated images have limited copyright protection, so every piece is hand-edited and finished, and your photos are never used to train models. |
 | Do you work with existing characters? | Your own characters and brand: yes. I don't recreate copyrighted characters from other franchises. |
 | What do you need for a room redesign? | 1–3 well-lit photos, rough room size, budget and style. Product links are suggestions; prices may change. |

@@ -545,7 +545,7 @@ export default function Commission() {
               </div>
             </div>
             <p className="est">
-              Estimate from the listed prices. Final quote by email; nothing is charged until you approve it. {services.bulk.label}. Payment: Wise, PayPal, MoMo or Alipay.
+              Estimate from the listed prices. Final quote by email; nothing is charged until you approve it. {services.bulk.label}. Payment: {site.payment}.
             </p>
           </aside>
         </div>
