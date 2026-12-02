@@ -14,13 +14,15 @@ export interface Service {
   line: string;
   /** "From" price in USD */
   price: number;
-  /** "image" / "photo" → renders as "$3 / image"; empty for flat prices */
+  /** "photo" → renders as "$9 / photo"; empty for flat prices */
   unit: string;
   delivery: string;
   revisions: number;
   image: string;
   demo: DemoKind;
   deliverables: string[];
+  /** Optional extras priced per order, e.g. the room shopping list */
+  addons?: { id: string; label: string; line: string; price: number }[];
 }
 
 export interface ServicesContent {

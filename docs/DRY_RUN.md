@@ -27,8 +27,8 @@ Full report with deliveries (private): https://claude.ai/artifact/8hjP46YJfk8V5f
 1. **High:** photo restore: offer Faithful (upscale + clean-up) vs Full restore (AI repaint); client approves one before the batch.
 2. **High:** state that some photos of children can't be AI-processed; check uploads at intake.
 3. **High:** character QA: check left/right details across views; budget manual paint-over.
-4. **Medium:** show an estimated price in the form, the success message and the email; send the client a confirmation email.
-5. **Medium:** reprice rooms per photo (e.g. $9 with 2 renders) and sell the shopping list as an add-on; ask room size and must-keep items.
+4. **Done 2026-12-02:** show an estimated price in the form, the success message and the email; send the client a confirmation email.
+5. **Done 2026-12-02 (awaiting approval):** reprice rooms per photo (e.g. $9 with 2 renders) and sell the shopping list as an add-on; ask room size and must-keep items.
 6. **Medium:** repeat the client's keep-list in every room prompt and check each render against it.
 7. **Medium:** price colorization and the VTuber layered file, or remove those lines.
 8. **Low:** SVG trace extra for print; preview emoji at 32/64px; "no lettering" in character prompts; ship sites with editable monthly content.

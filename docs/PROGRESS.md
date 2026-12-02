@@ -25,6 +25,8 @@ _Last updated: 2026-12-01 · Phase: **2 — BUILD (steps 1–8 done; step 9 depl
 - [x] Turnstile live on Vercel (2026-12-02): widget and server check only on the hosts in `lib/turnstile-hosts.ts`; `TURNSTILE_SECRET` set in Vercel production; real submission from Son's browser delivered
 - [x] Dry run (2026-12-02): 8 fictional orders through the form, fulfilled, rated; findings and fixes in `docs/DRY_RUN.md`. 66 Higgsfield credits (balance 270.79). Sample tiles unchanged
 - [x] Price estimate + client confirmation (2026-12-02, dry-run fix #4, awaiting Son's approval): `shared/pricing.ts` (prices from `content/services.json`: per-unit quantity, bulk 10+ −20% on per-unit lines, rush +50% after discount) drives the form summary, a line under SEND IT!, the success message, the notification email (subject + breakdown) and a new "Got your request" email to the client (Vercel route only; no brief or free text echoed). Quantity field appears for room/upscale. 10 new tests (worker 21/21)
+- [x] Payments: Wise and MoMo only (`site.payment`); Lark Mail reply templates in `docs/REPLY_TEMPLATES.md` (2026-12-02, live)
+- [x] Room redesign repriced (2026-12-02, dry-run fix #5, awaiting Son's approval): $9 per photo for 2 renders from the same angle (was $3 per image); shopping list is a +$9 add-on (`addons` in `content/services.json`, flat per order, no bulk discount); the form asks room size and what stays, and both go to Son's email only. Worker tests 25/25
 
 ## Blocked / waiting on Son
 - Cloudflare account + domain purchase (for deploy and form email)

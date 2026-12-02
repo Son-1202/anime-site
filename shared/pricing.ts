@@ -5,6 +5,7 @@
  * Rules (content/services.json):
  *   - flat services cost `price`; per-unit services (`unit` set, e.g. room / upscale) cost `price × quantity`
  *   - bulk: `bulk.discount` off the per-unit lines when their quantities add up to `bulk.minImages` or more
+ *   - add-ons (`addons` on a service, e.g. the room shopping list) are flat per order, never bulk-discounted
  *   - rush: `rush.surcharge` on the total after the bulk discount
  * It is an estimate ("from" prices); the final quote is sent by email.
  */
@@ -12,7 +13,14 @@ import catalog from '../content/services.json';
 
 export const MAX_QTY = 100;
 
-export type EstimateLine = { id: string; title: string; unit: string; price: number; qty: number; subtotal: number };
+export type EstimateLine = { id: string; title: string; unit: string; price: number; qty: number; subtotal: number; addon?: boolean };
+
+export type Addon = { key: string; service: string; id: string; label: string; line: string; price: number };
+type CatalogAddon = { id: string; label: string; line: string; price: number };
+/** Every add-on, keyed `<service>:<addon>` (the value the form posts as `addon`). */
+export const ADDONS: Addon[] = catalog.items.flatMap((s) =>
+  ((s as { addons?: CatalogAddon[] }).addons ?? []).map((a) => ({ ...a, key: `${s.id}:${a.id}`, service: s.id })),
+);
 export type Estimate = {
   lines: EstimateLine[];
   subtotal: number;
@@ -33,12 +41,20 @@ export const clampQty = (v: unknown) => {
   return Number.isFinite(n) ? Math.min(MAX_QTY, Math.max(1, n)) : 1;
 };
 
-export function estimate(services: readonly string[], speed: string, qty: Readonly<Record<string, number>> = {}): Estimate {
+export function estimate(
+  services: readonly string[],
+  speed: string,
+  qty: Readonly<Record<string, number>> = {},
+  addons: readonly string[] = [],
+): Estimate {
   const lines: EstimateLine[] = catalog.items
     .filter((s) => services.includes(s.id))
-    .map((s) => {
+    .flatMap((s) => {
       const q = s.unit ? clampQty(qty[s.id] ?? 1) : 1;
-      return { id: s.id, title: s.title, unit: s.unit, price: s.price, qty: q, subtotal: round2(s.price * q) };
+      const extras = ADDONS.filter((a) => a.service === s.id && addons.includes(a.key)).map(
+        (a): EstimateLine => ({ id: a.key, title: a.label, unit: '', price: a.price, qty: 1, subtotal: a.price, addon: true }),
+      );
+      return [{ id: s.id, title: s.title, unit: s.unit, price: s.price, qty: q, subtotal: round2(s.price * q) }, ...extras];
     });
   const subtotal = round2(lines.reduce((t, l) => t + l.subtotal, 0));
   const units = lines.filter((l) => l.unit).reduce((t, l) => t + l.qty, 0);
@@ -53,7 +69,7 @@ export const usd = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
 
 /** Plain-text breakdown for emails, one line per item. */
 export function estimateLines(e: Estimate): string[] {
-  const out = e.lines.map((l) => `  ${l.title}${l.unit ? ` (${l.qty} ${l.unit}${l.qty > 1 ? 's' : ''} × ${usd(l.price)})` : ''}: ${usd(l.subtotal)}`);
+  const out = e.lines.map((l) => `  ${l.addon ? '+ ' : ''}${l.title}${l.unit ? ` (${l.qty} ${l.unit}${l.qty > 1 ? 's' : ''} × ${usd(l.price)})` : ''}: ${usd(l.subtotal)}`);
   if (e.bulk) out.push(`  Bulk ${catalog.bulk.minImages}+ (−${Math.round(catalog.bulk.discount * 100)}%): −${usd(-e.bulk)}`);
   if (e.rush) out.push(`  Rush ${catalog.rush.hours}h (+${Math.round(catalog.rush.surcharge * 100)}%): +${usd(e.rush)}`);
   out.push(`  Estimate: ${usd(e.total)} (final quote by email)`);

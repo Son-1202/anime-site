@@ -25,19 +25,21 @@
       "id": "room",
       "no": "02",
       "title": "AI Room Redecoration",
-      "line": "Send a photo of your room, get redesigned renders plus a shopping list (Amazon / IKEA / eBay).",
-      "price": 3,
-      "unit": "image",
+      "line": "Send a photo of your room, get 2 redesigned renders from the same angle. Add a shopping list to buy the look.",
+      "price": 9,
+      "unit": "photo",
       "delivery": "24h",
       "revisions": 1,
       "image": "/assets/services/room.webp",
       "demo": "before-after",
       "deliverables": [
-        "2–3 redesigned renders per photo",
+        "2 redesigned renders per photo, same camera angle",
+        "Furniture you keep stays, at its real size",
         "Style board",
-        "Shopping list with links + estimated total",
-        "1 free style change"
-      ]
+        "1 free style change",
+        "Add-on: shopping list with links + estimated total (+$9)"
+      ],
+      "addons": [{ "id": "shopping", "label": "Shopping list", "line": "Real products with links and an estimated total", "price": 9 }]
     },
     {
       "id": "upscale",

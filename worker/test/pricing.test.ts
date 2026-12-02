@@ -13,8 +13,15 @@ describe('estimate', () => {
   });
   it('per-unit services multiply by quantity, no bulk under 10', () => {
     const e = estimate(['room'], 'standard', { room: 2 });
-    expect(e.total).toBe(6);
+    expect(e.total).toBe(18);
     expect(e.bulk).toBe(0);
+  });
+  it('add-ons are flat per order, only for picked services, and never bulk-discounted', () => {
+    const e = estimate(['room'], 'standard', { room: 10 }, ['room:shopping']);
+    expect(e.lines.map((l) => l.id)).toEqual(['room', 'room:shopping']);
+    expect(e.bulk).toBe(-18);
+    expect(e.total).toBe(81);
+    expect(estimate(['mascot'], 'standard', {}, ['room:shopping']).total).toBe(49);
   });
   it('bulk 10+ units takes 20% off the per-unit lines only', () => {
     const e = estimate(['upscale', 'mascot'], 'standard', { upscale: 11 });
@@ -24,9 +31,9 @@ describe('estimate', () => {
   });
   it('bulk counts units across per-unit services, rush applies after the discount', () => {
     const e = estimate(['room', 'upscale'], 'rush', { room: 4, upscale: 6 });
-    expect(e.bulk).toBe(-6);
-    expect(e.rush).toBe(12);
-    expect(e.total).toBe(36);
+    expect(e.bulk).toBe(-10.8);
+    expect(e.rush).toBe(21.6);
+    expect(e.total).toBe(64.8);
   });
   it('clamps bad quantities to 1..100', () => {
     expect(estimate(['upscale'], 'standard', { upscale: -3 }).total).toBe(3);
@@ -49,6 +56,47 @@ const fd = () => {
   f.append('email', 'hanh@example.com');
   return f;
 };
+
+describe('room details', () => {
+  const room = () => {
+    const f = new FormData();
+    f.append('service', 'room');
+    f.append('qty_room', '2');
+    f.append('addon', 'room:shopping');
+    f.append('addon', 'web:nope');
+    f.append('room_size', '4 x 6 m');
+    f.append('room_keep', 'single bed 100 cm on the left wall');
+    f.append('brief', 'Japandi, calm, warm wood please');
+    f.append('name', 'Thao');
+    f.append('email', 'thao@example.com');
+    return f;
+  };
+  it('keeps known add-ons and the room fields, and shows them to Son', () => {
+    const r = validate(room());
+    if (!r.ok) throw new Error('invalid');
+    expect(r.data.addons).toEqual(['room:shopping']);
+    expect(r.data.roomSize).toBe('4 x 6 m');
+    const t = emailText('C1', r.data, [], 'Files:');
+    expect(t).toContain('Keep:       single bed 100 cm on the left wall');
+    expect(t).toContain('+ Shopping list: $9');
+    expect(t).toContain('Estimate: $27');
+  });
+  it('drops room fields when room is not picked', () => {
+    const f = room();
+    f.set('service', 'mascot');
+    const r = validate(f);
+    if (!r.ok) throw new Error('invalid');
+    expect(r.data.roomKeep).toBe('');
+    expect(r.data.addons).toEqual([]);
+  });
+  it('client email lists the add-on but not the room notes', () => {
+    const r = validate(room());
+    if (!r.ok) throw new Error('invalid');
+    const m = clientEmail('C1', r.data, { replyHours: 12, payment: 'Wise or MoMo', site: 'https://www.1202studio.com' });
+    expect(m.text).toContain('+ Shopping list');
+    expect(m.text).not.toContain('left wall');
+  });
+});
 
 describe('commission + estimate', () => {
   it('reads quantities only for per-unit services', () => {

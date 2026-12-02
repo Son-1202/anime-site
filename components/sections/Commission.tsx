@@ -9,7 +9,7 @@ import Picture from '@/components/Picture';
 import { useUI } from '@/components/ui/UIProvider';
 import { submitCommission, type SubmitResult } from '@/lib/commission';
 import { useTurnstile } from '@/lib/turnstile';
-import { estimate, usd, MAX_QTY } from '@/shared/pricing';
+import { estimate, usd, MAX_QTY, ADDONS } from '@/shared/pricing';
 
 // Limits mirror worker/src/lib.ts (the server re-validates everything).
 const MAX_FILES = 5;
@@ -48,6 +48,9 @@ export default function Commission() {
   const [contact, setContact] = useState('');
   const [website, setWebsite] = useState('');
   const [qty, setQty] = useState<Record<string, number>>({});
+  const [addons, setAddons] = useState<string[]>([]);
+  const [roomSize, setRoomSize] = useState('');
+  const [roomKeep, setRoomKeep] = useState('');
   const [files, setFiles] = useState<File[]>([]);
   const [showProgress, setShowProgress] = useState(false);
   const [over, setOver] = useState(false);
@@ -78,7 +81,9 @@ export default function Commission() {
 
   const chosen = services.items.filter((s) => picked.includes(s.id));
   const perUnit = chosen.filter((s) => s.unit);
-  const est = estimate(picked, speed, qty);
+  const offered = ADDONS.filter((a) => picked.includes(a.service));
+  const est = estimate(picked, speed, qty, addons);
+  const room = picked.includes('room');
 
   /* ---------- brief charge bar (scaleX, MOTION.md §2 #16) ---------- */
   const charge = Math.min(1, brief.length / 240);
@@ -163,6 +168,9 @@ export default function Commission() {
     setDeadline('');
     setFlexible(false);
     setQty({});
+    setAddons([]);
+    setRoomSize('');
+    setRoomKeep('');
     setBrief('');
     setName('');
     setEmail('');
@@ -196,6 +204,11 @@ export default function Commission() {
     fd.append('contact', contact.trim());
     fd.append('website', website);
     est.lines.filter((l) => l.unit).forEach((l) => fd.append(`qty_${l.id}`, String(l.qty)));
+    est.lines.filter((l) => l.addon).forEach((l) => fd.append('addon', l.id));
+    if (room) {
+      fd.append('room_size', roomSize.trim());
+      fd.append('room_keep', roomKeep.trim());
+    }
     files.forEach((f) => fd.append('refs', f, f.name));
     const token = turnstile.token();
     if (token !== null) fd.append('cf-turnstile-response', token);
@@ -229,7 +242,7 @@ export default function Commission() {
       setStatus({ kind: 'error', text: F.errorText });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [picked, speed, budget, deadline, flexible, brief, name, email, contact, website, files, turnstile, ui, est]);
+  }, [picked, speed, budget, deadline, flexible, brief, name, email, contact, website, files, turnstile, ui, est, room, roomSize, roomKeep]);
 
   const submitRef = useRef(submit);
   useEffect(() => {
@@ -338,6 +351,46 @@ export default function Commission() {
                   </label>
                 ))}
               </div>
+            )}
+
+            {room && (
+              <fieldset className="f-block room-details">
+                <legend className="f-label">Your room</legend>
+                <div className="row2">
+                  <label>
+                    <span className="f-sub">Size</span>
+                    <input className="field" name="room_size" id="room_size" maxLength={80} placeholder="e.g. 3 × 4 m or 24 m²" value={roomSize} onChange={(e) => setRoomSize(e.target.value)} />
+                  </label>
+                  <label>
+                    <span className="f-sub">What stays?</span>
+                    <input className="field" name="room_keep" id="room_keep" maxLength={500} placeholder="e.g. single bed 100 cm on the left wall, desk" value={roomKeep} onChange={(e) => setRoomKeep(e.target.value)} />
+                  </label>
+                </div>
+                <small className="f-hint">Furniture you keep stays in place and at its real size in the renders.</small>
+              </fieldset>
+            )}
+
+            {offered.length > 0 && (
+              <fieldset className="f-block addon-pick">
+                <legend className="f-label">Add-ons</legend>
+                {offered.map((a) => (
+                  <label key={a.key} className="check">
+                    <input
+                      type="checkbox"
+                      name="addon"
+                      value={a.key}
+                      checked={addons.includes(a.key)}
+                      onChange={(e) => {
+                        const on = e.target.checked;
+                        setAddons((x) => (on ? [...x, a.key] : x.filter((k) => k !== a.key)));
+                      }}
+                    />
+                    <span>
+                      <b>{a.label}</b> +{usd(a.price)}: {a.line.charAt(0).toLowerCase() + a.line.slice(1)}
+                    </span>
+                  </label>
+                ))}
+              </fieldset>
             )}
 
             <div className="row2 f-block">
@@ -514,7 +567,7 @@ export default function Commission() {
               <dd>{files.length}</dd>
               {est.lines.map((l) => (
                 <div key={l.id} className="est-row">
-                  <dt>{l.unit ? `${l.title.toUpperCase()} ×${l.qty}` : l.title.toUpperCase()}</dt>
+                  <dt>{l.unit ? `${l.title.toUpperCase()} ×${l.qty}` : l.addon ? `+ ${l.title.toUpperCase()}` : l.title.toUpperCase()}</dt>
                   <dd>{usd(l.subtotal)}</dd>
                 </div>
               ))}

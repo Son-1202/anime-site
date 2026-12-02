@@ -4,7 +4,7 @@
  *   - Vercel route        app/api/commission/route.vercel.ts (interim host)
  * Runtime-neutral: uses only web-standard FormData / File / fetch / crypto.
  */
-import { estimate, estimateLines, usd, UNIT_SERVICES, clampQty, RUSH_LABEL, type Estimate } from './pricing';
+import { estimate, estimateLines, usd, UNIT_SERVICES, ADDONS, clampQty, RUSH_LABEL, type Estimate } from './pricing';
 export const SERVICES = ['mascot', 'room', 'upscale', 'character', 'web'] as const;
 export const BUDGETS = ['< $25', '$25–75', '$75–200', '$200+', 'Not sure'] as const;
 export const SPEEDS = ['standard', 'rush'] as const;
@@ -23,6 +23,11 @@ export type Commission = {
   contact: string;
   /** Quantity per per-unit service (room photos, photos to restore), from form fields `qty_<service>`. */
   qty: Record<string, number>;
+  /** Selected add-ons as `<service>:<addon>`, only for services that were picked. */
+  addons: string[];
+  /** Room redecoration details (empty unless the room service is picked). */
+  roomSize: string;
+  roomKeep: string;
 };
 
 export type FieldErrors = Record<string, string>;
@@ -41,6 +46,11 @@ export function validate(fd: FormData): { ok: true; data: Commission } | { ok: f
   const contact = str('contact', 200);
   const qty: Record<string, number> = {};
   for (const id of UNIT_SERVICES) if (services.includes(id)) qty[id] = clampQty(fd.get(`qty_${id}`) ?? 1);
+  const posted = fd.getAll('addon').map(String);
+  const addons = ADDONS.filter((a) => services.includes(a.service) && posted.includes(a.key)).map((a) => a.key);
+  const room = services.includes('room');
+  const roomSize = room ? str('room_size', 80) : '';
+  const roomKeep = room ? str('room_keep', 500) : '';
 
   if (!services.length) errors.service = 'Pick at least one service.';
   if (!(SPEEDS as readonly string[]).includes(speed)) errors.speed = 'Unknown delivery option.';
@@ -52,7 +62,7 @@ export function validate(fd: FormData): { ok: true; data: Commission } | { ok: f
 
   return Object.keys(errors).length
     ? { ok: false, errors }
-    : { ok: true, data: { services, speed, budget, deadline, brief, name, email, contact, qty } };
+    : { ok: true, data: { services, speed, budget, deadline, brief, name, email, contact, qty, addons, roomSize, roomKeep } };
 }
 
 /** Validate uploaded files; returns usable File objects or an error string. */
@@ -83,7 +93,7 @@ export function newRequestId(d = new Date()): string {
 /** Strip CR/LF so values can't inject email headers. */
 export const headerSafe = (v: string) => v.replace(/[\r\n]+/g, ' ').trim();
 
-export const estimateOf = (c: Commission): Estimate => estimate(c.services, c.speed, c.qty);
+export const estimateOf = (c: Commission): Estimate => estimate(c.services, c.speed, c.qty, c.addons);
 
 export function emailSubject(id: string, c: Commission): string {
   return headerSafe(`New commission ${id}: ${c.services.join(', ')}${c.speed === 'rush' ? ' [RUSH 12h]' : ''} · est. ${usd(estimateOf(c).total)}`);
@@ -100,6 +110,7 @@ export function emailText(id: string, c: Commission, fileLines: string[], filesH
     `Name:       ${c.name}`,
     `Email:      ${c.email}`,
     `Contact:    ${c.contact || '—'}`,
+    ...(c.services.includes('room') ? [`Room size:  ${c.roomSize || '—'}`, `Keep:       ${c.roomKeep || '—'}`] : []),
     '',
     'Estimate (what the client saw):',
     ...estimateLines(estimateOf(c)),
@@ -151,7 +162,7 @@ export function clientEmail(id: string, c: Commission, opts: { replyHours: numbe
     `Thanks for your request. Your reference is ${id}.`,
     `I'll reply within ${opts.replyHours}h with a final quote and any questions. Nothing is charged until you approve it.`,
     '',
-    `Services: ${e.lines.map((l) => l.title).join(', ')}`,
+    `Services: ${e.lines.map((l) => (l.addon ? `+ ${l.title}` : l.title)).join(', ')}`,
     `Delivery: ${delivery}`,
     `Deadline: ${c.deadline || 'flexible'}`,
     '',
@@ -168,7 +179,7 @@ export function clientEmail(id: string, c: Commission, opts: { replyHours: numbe
   const row = (k: string, v: string, strong = false) =>
     `<tr><td style="padding:6px 0;color:#4a5470">${escapeHtml(k)}</td><td style="padding:6px 0;text-align:right;${strong ? 'font-weight:700;' : ''}">${escapeHtml(v)}</td></tr>`;
   const rows = [
-    ...e.lines.map((l) => row(l.unit ? `${l.title} (${l.qty} × ${usd(l.price)})` : l.title, usd(l.subtotal))),
+    ...e.lines.map((l) => row(l.unit ? `${l.title} (${l.qty} × ${usd(l.price)})` : l.addon ? `+ ${l.title}` : l.title, usd(l.subtotal))),
     ...(e.bulk ? [row('Bulk discount', `−${usd(-e.bulk)}`)] : []),
     ...(e.rush ? [row('Rush 12h', `+${usd(e.rush)}`)] : []),
     row('Estimate', usd(e.total), true),

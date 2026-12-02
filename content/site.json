@@ -29,7 +29,7 @@
     "note": "yes, that's me →",
     "cards": [
       { "img": "services/mascot", "label": "Mascot", "price": "From $49", "time": "48h" },
-      { "img": "services/room", "label": "Room makeover", "price": "$3 per image", "time": "24h" },
+      { "img": "services/room", "label": "Room makeover", "price": "$9 per photo", "time": "24h" },
       { "img": "services/character", "label": "Character", "price": "From $39", "time": "48–72h" }
     ],
     "chips": [
