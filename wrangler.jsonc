@@ -13,14 +13,15 @@
     "run_worker_first": ["/api/*"]
   },
   "r2_buckets": [{ "binding": "REFS", "bucket_name": "commission-refs" }],
-  "d1_databases": [{ "binding": "DB", "database_name": "commissions", "database_id": "REPLACE_WITH_D1_ID" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "commissions", "database_id": "0d7839ad-cad1-4be9-a9ad-06dc3335473e" }],
   "send_email": [{ "name": "EMAIL", "destination_address": "son@1202design.com" }],
   "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1202", "simple": { "limit": 5, "period": 60 } }],
   "triggers": { "crons": ["17 3 * * *"] },
   "vars": {
-    "NOTIFY_FROM": "forms@REPLACE_WITH_DOMAIN",
+    "NOTIFY_FROM": "forms@1202studio.com",
     "NOTIFY_TO": "son@1202design.com",
     "ALLOWED_ORIGINS": ""
   },
+  "routes": [{ "pattern": "1202studio.com", "custom_domain": true }],
   "observability": { "enabled": true }
 }
