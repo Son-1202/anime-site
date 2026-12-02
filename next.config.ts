@@ -12,9 +12,10 @@ const nextConfig: NextConfig = {
   pageExtensions: onVercel ? ['tsx', 'ts', 'vercel.ts'] : ['tsx', 'ts'],
   env: {
     NEXT_PUBLIC_DEPLOY_TARGET: onVercel ? 'vercel' : 'cloudflare',
-    // Public Turnstile site key (not a secret). The widget only allows 1202studio.com, so it is used on the
-    // Cloudflare build; the Vercel preview (vercel.app) runs without it unless the env var is set there.
-    NEXT_PUBLIC_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? (onVercel ? '' : '0x4AAAAAAGcH6uDhRcd14SNL'),
+    // Public Turnstile site key (not a secret). The widget allows (www.)1202studio.com and the production
+    // vercel.app alias, so it is on for production builds only; Vercel preview links run without it.
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY:
+      process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? (!onVercel || process.env.VERCEL_ENV === 'production' ? '0x4AAAAAAGcH6uDhRcd14SNL' : ''),
   },
   trailingSlash: true,
   images: { unoptimized: true },

@@ -54,7 +54,9 @@ export async function POST(req: Request): Promise<Response> {
   if (f.error) return json({ ok: false, errors: { refs: f.error } }, 422);
 
   const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || null;
-  if (!(await verifyTurnstile(process.env.TURNSTILE_SECRET, String(fd.get('cf-turnstile-response') ?? ''), ip))) {
+  // Verify only where the widget is shown (production); preview builds have no site key and send no token.
+  const secret = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ? process.env.TURNSTILE_SECRET : undefined;
+  if (!(await verifyTurnstile(secret, String(fd.get('cf-turnstile-response') ?? ''), ip))) {
     return json({ ok: false, error: 'Spam check failed. Please reload and try again.' }, 403);
   }
 
