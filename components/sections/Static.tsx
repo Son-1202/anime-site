@@ -56,9 +56,6 @@ export function About() {
         <div className="about-grid">
           <div className="about-art">
             <Picture src="mascot/son-wave" alt="Son waving hello, with his Helper-bot" sizes="(max-width: 900px) 320px, 460px" />
-            <span className="note" aria-hidden="true">
-              {a.note}
-            </span>
           </div>
           <div>
             <p className="ep-card">

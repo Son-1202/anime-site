@@ -375,8 +375,7 @@ html.js .mega { opacity: 0; animation: reveal 0s 3.6s forwards; }
 /* ============ ABOUT ============ */
 .about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
 .about-art { position: relative; max-width: 460px; }
-.about-art img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border: 1.5px solid var(--line); box-shadow: 8px 8px 0 var(--accent-2); background: var(--surface); }
-.about-art .note { position: absolute; left: -6px; bottom: 22px; background: var(--surface); padding: 6px 12px; border: 1.5px solid var(--fg); box-shadow: 3px 3px 0 var(--accent); }
+.about-art img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; object-position: center bottom; padding: clamp(14px, 2vw, 24px) clamp(14px, 2vw, 24px) clamp(10px, 1.4vw, 16px); border: 1.5px solid var(--line); box-shadow: 8px 8px 0 var(--accent-2); background: var(--surface); }
 .about-story { font-size: var(--fs-lead); max-width: 58ch; margin: 0 0 26px; }
 .tools { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 30px; padding: 0; font: 700 12px/1 var(--f-mono); letter-spacing: .06em; }
 .tools li { border: 1.5px solid var(--fg); padding: 8px 10px; background: var(--surface); }

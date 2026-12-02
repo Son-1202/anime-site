@@ -61,7 +61,6 @@
     "title": "Hi, I'm Son",
     "story": "Founder of 1202 Studio. Double degree in Electrical Engineering & IT. I run an IT company building web apps and automation, and 1202 Studio is where that engineering meets anime-grade art. I use AI agents to handle the repetitive parts, so small jobs ship in hours instead of weeks.",
     "tools": ["Higgsfield", "GPT Image", "Seedream", "Kling", "Claude", "Next.js", "GSAP", "Figma"],
-    "note": "engineer brain, anime heart",
     "statsPlaceholder": true,
     "stats": [
       { "label": "Jobs shipped", "value": "00", "suffix": "" },
