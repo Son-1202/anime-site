@@ -2,7 +2,7 @@
 // Fill in the IDs after creating the resources (see worker/README.md). No secrets in this file.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "studio-1202",
+  "name": "1202-studio",
   "main": "worker/src/index.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
