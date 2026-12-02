@@ -1,7 +1,9 @@
 # Reply templates
 
-Copy each one into Gmail as a saved reply: Settings → See all settings → Advanced → Templates: Enable, then in a
-new email ⋮ → Templates → Save draft as template. Fill in the [brackets] before sending.
+Save each one as a Lark Mail template: profile photo → Settings → Email → Email templates → Add Template
+(up to 20). Paste the subject and body, and fill in your Wise and MoMo details in templates 2 and 3 once, there.
+To use one: reply to the client, click **Templates** in the compose toolbar and pick it. A template adds to what
+you've already typed instead of replacing it. Fill in the remaining [brackets] before sending.
 
 Always reply in the client's thread (the order email's Reply-To is the client) and keep the request ID in the
 subject so the whole job stays in one thread.
