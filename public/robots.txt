@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://1202studio.com/sitemap.xml
+Sitemap: https://www.1202studio.com/sitemap.xml
