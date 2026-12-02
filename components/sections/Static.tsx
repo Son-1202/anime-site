@@ -139,9 +139,6 @@ export function Footer({ home = true }: { home?: boolean }) {
             <br />
             Studio
           </p>
-          <p className="note" style={{ marginTop: 16 }}>
-            {site.footer.tagline}
-          </p>
         </div>
         <ul aria-label="Social">
           {site.socials.map((s) => (
