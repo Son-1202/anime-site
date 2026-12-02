@@ -11,6 +11,8 @@
  *                    Resend then only delivers to the Resend account's own address, so sign up with NOTIFY_TO)
  *   TURNSTILE_SECRET optional, same as the Worker
  *   AGENT_WEBHOOK_URL optional JSON webhook for the agent pipeline
+ *   WORKDESK_INTAKE_URL + WORKDESK_INTAKE_SECRET  forward each order to Workdesk (shared/workdesk.ts);
+ *                    failures are logged only, the email above stays the record
  *   CLIENT_CONFIRM   set to 0 to stop the "got your request" email to the client (sent only when RESEND_FROM is set,
  *                    because the onboarding@resend.dev sender can't reach outside addresses)
  */
@@ -28,6 +30,7 @@ import {
 } from '@/shared/commission';
 import { turnstileOn } from '@/lib/turnstile-hosts';
 import site from '@/content/site.json';
+import { sendToWorkdesk } from '@/shared/workdesk';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -98,6 +101,12 @@ export async function POST(req: Request): Promise<Response> {
   if (!res || !res.ok) {
     console.error('resend error', res?.status, res && (await res.text().catch(() => '')));
     return json({ ok: false, error: 'Sending failed. Please email me instead.' }, 502);
+  }
+
+  // Internal order desk. Best effort: never blocks or fails the client's request.
+  if (process.env.WORKDESK_INTAKE_URL && process.env.WORKDESK_INTAKE_SECRET) {
+    const wd = await sendToWorkdesk({ url: process.env.WORKDESK_INTAKE_URL, secret: process.env.WORKDESK_INTAKE_SECRET }, id, c, f.files, ip);
+    if (!wd.ok) console.error('workdesk intake failed', id, wd.status, wd.error);
   }
 
   // Confirmation to the client. Best effort: the request is already recorded by the email above.
