@@ -22,6 +22,7 @@ import {
   emailText,
   verifyTurnstile,
 } from '@/shared/commission';
+import { turnstileOn } from '@/lib/turnstile-hosts';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -54,8 +55,9 @@ export async function POST(req: Request): Promise<Response> {
   if (f.error) return json({ ok: false, errors: { refs: f.error } }, 422);
 
   const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || null;
-  // Verify only where the widget is shown (production); preview builds have no site key and send no token.
-  const secret = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ? process.env.TURNSTILE_SECRET : undefined;
+  // Verify only on the hosts where the page shows the widget (lib/turnstile-hosts.ts); previews send no token.
+  const host = req.headers.get('x-forwarded-host') ?? req.headers.get('host') ?? new URL(req.url).host;
+  const secret = turnstileOn(host) ? process.env.TURNSTILE_SECRET : undefined;
   if (!(await verifyTurnstile(secret, String(fd.get('cf-turnstile-response') ?? ''), ip))) {
     return json({ ok: false, error: 'Spam check failed. Please reload and try again.' }, 403);
   }

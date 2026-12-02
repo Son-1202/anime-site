@@ -1,9 +1,10 @@
 'use client';
 import { useEffect, useMemo, useRef } from 'react';
+import { TURNSTILE_SITE_KEY, turnstileOn } from './turnstile-hosts';
 
-// Cloudflare Turnstile, rendered only when NEXT_PUBLIC_TURNSTILE_SITE_KEY is set at build time.
+// Cloudflare Turnstile, rendered only on the hosts its widget allows (lib/turnstile-hosts.ts).
 // The script loads lazily when the form section nears the viewport.
-const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '';
+const siteKey = () => (typeof window !== 'undefined' && turnstileOn(window.location.hostname) ? TURNSTILE_SITE_KEY : '');
 const SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
 interface TurnstileApi {
@@ -42,6 +43,7 @@ export function useTurnstile(section: React.RefObject<HTMLElement | null>, slot:
   const widget = useRef<string | null>(null);
 
   useEffect(() => {
+    const SITE_KEY = siteKey();
     if (!SITE_KEY || !section.current) return;
     let cancelled = false;
     const io = new IntersectionObserver(
@@ -69,7 +71,7 @@ export function useTurnstile(section: React.RefObject<HTMLElement | null>, slot:
   return useMemo(
     () => ({
       token: (): string | null => {
-        if (!SITE_KEY) return null;
+        if (!siteKey()) return null;
         return (widget.current && window.turnstile?.getResponse(widget.current)) || '';
       },
       reset: () => {
