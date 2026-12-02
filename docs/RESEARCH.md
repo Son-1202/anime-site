@@ -398,3 +398,5 @@ The lead ran the preview in Playwright's bundled headless Chromium (the sub-agen
 
 - **Aura Clash UI removed from the project.** Son chose to keep only the "SEND IT!" sakuga button. The `design/preview/vendor/aura-clash-ui/` copy is deleted. No Aura code, shaders or sounds ship.
 - sakuga-vfx shadow gotcha: `--sk-btn-sh` / `--sk-alt-sh` default to `var(--sk-sh)` resolved at `:root` (lavender), so overriding `--sk-sh` in a scene block does not change the button shadow. Set `--sk-btn-sh`, `--sk-alt-sh` and `--sk-btn-line` explicitly per scene.
+
+**Local patch (2026-12-02):** `public/vendor/sakuga-vfx/progress.js` counted a hidden `<sakuga-progress>` (zero-size rect at 0,0) as on-screen and drew its idle sparkle at the top-left corner of the page. The visibility test now also requires `r.width > 0`. Re-apply this one-liner if the vendored file is ever updated.
