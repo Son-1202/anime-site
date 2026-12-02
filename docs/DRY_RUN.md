@@ -24,11 +24,11 @@ Full report with deliveries (private): https://claude.ai/artifact/8hjP46YJfk8V5f
 | O8 Lửa Ramen | Landing page | $199 | 1.5 | 5 | Needs to edit dates monthly |
 
 ## Fixes, by priority
-1. **High:** photo restore: offer Faithful (upscale + clean-up) vs Full restore (AI repaint); client approves one before the batch.
+1. **Decided 2026-12-02: no faithful mode** (Son). Was: photo restore: offer Faithful (upscale + clean-up) vs Full restore (AI repaint); client approves one before the batch.
 2. **High:** state that some photos of children can't be AI-processed; check uploads at intake.
 3. **High:** character QA: check left/right details across views; budget manual paint-over.
 4. **Done 2026-12-02:** show an estimated price in the form, the success message and the email; send the client a confirmation email.
 5. **Done 2026-12-02 (awaiting approval):** reprice rooms per photo (e.g. $9 with 2 renders) and sell the shopping list as an add-on; ask room size and must-keep items.
 6. **Medium:** repeat the client's keep-list in every room prompt and check each render against it.
-7. **Medium:** price colorization and the VTuber layered file, or remove those lines.
+7. **Decided 2026-12-02:** VTuber layered-file line removed from the character service. Colorization still unpriced.
 8. **Low:** SVG trace extra for print; preview emoji at 32/64px; "no lettering" in character prompts; ship sites with editable monthly content.

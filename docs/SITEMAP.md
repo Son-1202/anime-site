@@ -59,7 +59,7 @@ Deliverables:
 - 01 Mascot: 3 concepts → 1 refined; turnaround (front/side/back); 6 expressions; transparent PNG set; optional 2–4s loop (GIF/WebP/MP4).
 - 02 Room: 2–3 renders per photo; style board; shopping list with links and estimated total; 1 free style change.
 - 03 Upscale: up to 4×; face/detail restoration; optional colorization; JPG/PNG/TIFF.
-- 04 Character: concept + full body; turnaround; 4 expressions + palette; lore/stats card; VTuber-ready layered file (quoted separately).
+- 04 Character: concept + full body; turnaround; 4 expressions + palette; lore/stats card.
 - 05 Landing page: design + build; responsive + motion; SEO basics; deploy on the client's domain; 14-day support.
 
 ## 04 · Selected Work ☾ — "EP.02 / SELECTED WORK"

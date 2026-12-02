@@ -28,7 +28,7 @@ _Last updated: 2026-12-01 · Phase: **2 — BUILD (steps 1–8 done; step 9 depl
 - [x] Payments: Wise and MoMo only (`site.payment`); Lark Mail reply templates in `docs/REPLY_TEMPLATES.md` (2026-12-02, live)
 - [x] Room redesign repriced (2026-12-02, dry-run fix #5, awaiting Son's approval): $9 per photo for 2 renders from the same angle (was $3 per image); shopping list is a +$9 add-on (`addons` in `content/services.json`, flat per order, no bulk discount); the form asks room size and what stays, and both go to Son's email only. Worker tests 25/25
 - [x] Site → Workdesk intake (2026-12-02, awaiting Son's approval): `shared/workdesk.ts` forwards each validated order with its files to `https://workdesk.1202studio.com/api/intake` (HMAC-signed, idempotent on request ID, 8 s timeout) after the notification email; failures are only logged, email stays the record. Vercel production env: `WORKDESK_INTAKE_URL`, `WORKDESK_INTAKE_SECRET` (same value as the Worker secret `INTAKE_SECRET`). Local test order C261202-032F8D accepted
+- [x] Decisions 2026-12-02: no "faithful" restore mode; VTuber layered-file line removed from the character service; stay on Vercel Hobby (Son's call; Hobby is personal/non-commercial use per Vercel's terms); portfolio items, X/Instagram links and About stats: ask Son again later
 
 ## Blocked / waiting on Son
-- Cloudflare account + domain purchase (for deploy and form email)
-- Portfolio items (6–9 projects)
+- Portfolio items (6–9 projects), X/Instagram links, real About stats (ask again later)
