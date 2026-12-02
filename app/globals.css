@@ -6,7 +6,6 @@
 /* Hallmark · waive 80 · doodle crosshair and sparkle SVGs on the hero band · hand-drawn manga marks are the studio's own illustration style */
 /* Hallmark · waive 81 · .stage-disc halftone spotlight behind the mascot · the disc frames the drawn mascot like a manga panel, it is not a stand-in */
 /* Hallmark · waive 59 · day and night bands meet edge to edge · the hybrid day/night band cut is the page's scene-change device */
-/* Hallmark · waive 39b · button.svc is a whole Services card · tapping any card opens its Details panel, so the whole card is the control */
 /* Hallmark · waive 24b · off-scale paddings across the anime UI · the spacing was ported 1:1 from the approved Phase 1 preview */
 /* Hallmark · dismissed 28a · the lazy image is the kira sticker · the LCP is the mascot, which already loads eager with fetchpriority high */
 /* 1202 Studio — global styles.
@@ -238,19 +237,26 @@ html.js .mega { opacity: 0; animation: reveal 0s 3.6s forwards; }
 .svc .thumb { display: block; position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 1.5px solid var(--line); }
 .svc .thumb > img { position: absolute; inset: 0; }
 .svc .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
-.svc:hover .thumb img, .svc:focus-visible .thumb img { transform: scale(1.06); }
+.svc:hover .thumb img, .svc:focus-within .thumb img { transform: scale(1.06); }
 .svc .speed { position: absolute; inset: -30%; z-index: -1; opacity: 0; background: repeating-conic-gradient(from 0deg, var(--fg) 0deg .6deg, transparent .6deg 7deg); -webkit-mask: radial-gradient(circle, transparent 30%, var(--mask) 62%); mask: radial-gradient(circle, transparent 30%, var(--mask) 62%); transition: opacity .2s; pointer-events: none; }
-.svc:hover .speed, .svc:focus-visible .speed { opacity: .16; animation: spin .5s steps(3) infinite; }
+.svc:hover .speed, .svc:focus-within .speed { opacity: .16; animation: spin .5s steps(3) infinite; }
 @keyframes spin { to { transform: rotate(12deg); } }
-.svc .meta { display: grid; padding: 18px 20px 20px; gap: 6px; }
-.svc .num { font: 900 40px/1 var(--f-num); display: flex; justify-content: space-between; align-items: flex-start; }
-.svc .num::after { content: ''; width: 22px; height: 4px; background: var(--accent); margin-top: 8px; }
+.svc .meta { display: grid; grid-template-rows: auto auto 1fr auto; flex: 1; padding: 16px 20px 20px; gap: 8px; }
+.svc .top { display: flex; justify-content: space-between; align-items: center; margin: 0; }
+.svc .num { font: 900 28px/1 var(--f-num); }
+.svc .eta { display: inline-flex; align-items: center; gap: 6px; font: 700 13px/1 var(--f-mono); padding: 6px 8px; border: 1.5px solid var(--line); background: var(--bg); }
 .svc .t { display: block; font: 400 var(--fs-h3)/1 var(--f-display); text-transform: uppercase; margin: 0; letter-spacing: .01em; }
 .svc .d { display: block; margin: 0; color: var(--fg-muted); font-size: 15px; }
-.svc .row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font: 700 12px/1 var(--f-mono); letter-spacing: .08em; }
-.sticker { position: absolute; top: 14px; right: 14px; z-index: 3; background: var(--accent); color: var(--ink); font: 900 18px/1 var(--f-num); padding: 8px 10px 6px; transform: rotate(6deg); box-shadow: 3px 3px 0 var(--ink); transition: transform .25s var(--ease-slam); clip-path: polygon(0 0, 100% 0, 100% 100%, 14px 100%, 0 calc(100% - 14px)); }
+.svc .acts { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 6px; }
+.svc-hit { background: none; border: 0; padding: 0; min-height: 44px; color: var(--fg); font: 600 15px/1 var(--f-body); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; cursor: pointer; }
+.svc-hit::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.svc-hit:focus-visible { outline: none; }
+.svc:has(.svc-hit:focus-visible) { outline: 3px solid var(--focus); outline-offset: 4px; }
+.svc-order { position: relative; z-index: 5; }
+.sticker { position: absolute; top: 14px; right: 14px; z-index: 3; margin: 0; pointer-events: none; display: flex; align-items: baseline; gap: 4px; background: var(--accent); color: var(--ink); font: 900 clamp(24px, 2.2vw, 32px)/1 var(--f-num); padding: 10px 14px 8px; transform: rotate(6deg); box-shadow: 3px 3px 0 var(--ink); transition: transform .25s var(--ease-slam); clip-path: polygon(0 0, 100% 0, 100% 100%, 14px 100%, 0 calc(100% - 14px)); }
+.sticker small { font: 700 13px/1 var(--f-body); }
 .sticker::after { content: ''; position: absolute; left: 0; bottom: 0; width: 14px; height: 14px; background: linear-gradient(45deg, transparent 50%, var(--shade) 50%); }
-.svc:hover .sticker, .svc:focus-visible .sticker { transform: rotate(-4deg) translate(-4px, -6px) scale(1.08); }
+.svc:hover .sticker, .svc:focus-within .sticker { transform: rotate(-4deg) translate(-4px, -6px) scale(1.08); }
 .hud { position: absolute; inset: -7px; z-index: 4; pointer-events: none; overflow: visible; color: var(--accent); width: calc(100% + 14px); height: calc(100% + 14px); }
 .hud path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: square; }
 .svc-web .mock { position: absolute; inset: 14% 10% 0; background: var(--ink); border: 2px solid var(--ink); border-bottom: 0; box-shadow: 0 0 0 6px var(--surface); }
@@ -269,8 +275,16 @@ html.js .mega { opacity: 0; animation: reveal 0s 3.6s forwards; }
 }
 .svc-count { display: none; font: 700 12px/1 var(--f-mono); letter-spacing: .14em; margin-top: 10px; }
 @media (max-width: 640px) { .svc-count { display: block; } }
-.svc-extra { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px; font: 700 12px/1.4 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-muted); }
-.svc-extra b { color: var(--fg); }
+#services.sec { padding-top: clamp(56px, 6vw, 104px); }
+.svc-deals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); margin-top: clamp(28px, 3vw, 44px); }
+.deal { margin: 0; display: flex; align-items: center; gap: 16px; padding: 18px 24px; border: 2px solid var(--ink); color: var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+.deal.rush { background: var(--cyan); rotate: -.6deg; }
+.deal.bulk { background: var(--peach); rotate: .6deg; }
+.deal .ico { width: 28px; height: 28px; }
+.deal .what { flex: 1; font: 400 16px/1.35 var(--f-body); }
+.deal .what b { display: block; font-size: 19px; font-weight: 700; }
+.deal strong { font: 400 clamp(44px, 4.6vw, 68px)/.9 var(--f-display); }
+@media (max-width: 640px) { .svc-deals { grid-template-columns: 1fr; } .deal { padding: 16px 18px; } }
 
 /* ============ DETAIL PANEL ============ */
 #panel { position: fixed; inset: 0; z-index: 1500; display: none; }

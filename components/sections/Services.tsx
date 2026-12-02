@@ -49,14 +49,14 @@ export default function Services() {
           gsap.to(paths, { drawSVG: '0%', duration: prefersReduced() ? 0 : 0.2, ease: 'power2.in', overwrite: true });
         });
         card.addEventListener('pointerenter', on);
-        card.addEventListener('focus', on);
+        card.addEventListener('focusin', on);
         card.addEventListener('pointerleave', off);
-        card.addEventListener('blur', off);
+        card.addEventListener('focusout', off);
         return () => {
           card.removeEventListener('pointerenter', on);
-          card.removeEventListener('focus', on);
+          card.removeEventListener('focusin', on);
           card.removeEventListener('pointerleave', off);
-          card.removeEventListener('blur', off);
+          card.removeEventListener('focusout', off);
         };
       });
       return () => offs.forEach((f) => f());
@@ -87,54 +87,72 @@ export default function Services() {
         </div>
         <div className="svc-grid">
           {services.items.map((s, i) => (
-            <button
-              key={s.id}
-              type="button"
-              className="svc"
-              aria-haspopup="dialog"
-              onClick={(e) => ui.openPanel({ kind: 'service', index: i }, e.currentTarget)}
-            >
+            <article key={s.id} className="svc" aria-labelledby={`svc-t-${s.id}`}>
               <span className="speed" aria-hidden="true" />
               <svg className="hud" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 {HUD_PATHS.map((d) => (
                   <path key={d} vectorEffect="non-scaling-stroke" d={d} />
                 ))}
               </svg>
-              <span className="sticker">
-                FROM ${s.price}
-              </span>
+              <p className="sticker">
+                <small>from</small>${s.price}
+                {s.unit && <small>/{s.unit}</small>}
+              </p>
               <span className="thumb">
                 <Picture src={s.image} alt="" sizes={i < 2 ? '(max-width: 640px) 85vw, (max-width: 1100px) 50vw, 700px' : '(max-width: 640px) 85vw, (max-width: 1100px) 50vw, 460px'} />
               </span>
-              <span className="meta">
-                <span className="num">{s.no}</span>
-                <span className="t">{s.title}</span>
-                <span className="d">{s.line}</span>
-                <span className="row">
-                  <span className="ico-row">
+              <div className="meta">
+                <p className="top">
+                  <span className="num">{s.no}</span>
+                  <span className="eta">
                     <Icon name="clock" />
                     {s.delivery}
                   </span>
-                  <span className="ico-row">
-                    Details
+                </p>
+                <h3 className="t" id={`svc-t-${s.id}`}>
+                  {s.title}
+                </h3>
+                <p className="d">{s.line}</p>
+                <div className="acts">
+                  {/* stretched: a tap anywhere on the card opens the details panel */}
+                  <button type="button" className="svc-hit" aria-haspopup="dialog" onClick={(e) => ui.openPanel({ kind: 'service', index: i }, e.currentTarget)}>
+                    Details<span className="sr"> about {s.title}</span>
+                  </button>
+                  <a
+                    className="btn sm svc-order"
+                    href="#commission"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      ui.commission(s.id);
+                    }}
+                  >
+                    Order<span className="sr"> {s.title}</span>
                     <Icon name="arrow" />
-                  </span>
-                </span>
-              </span>
-            </button>
+                  </a>
+                </div>
+              </div>
+            </article>
           ))}
         </div>
         <p className="svc-count" aria-hidden="true">
           ← SWIPE · 0{services.items.length} SERVICES →
         </p>
-        <p className="svc-extra">
-          <span>
-            <b>Rush:</b> {services.rush.label}
-          </span>
-          <span>
-            <b>Bulk:</b> {services.bulk.label}
-          </span>
-        </p>
+        <div className="svc-deals">
+          <p className="deal rush">
+            <Icon name="bolt" />
+            <span className="what">
+              <b>Need it fast?</b> {services.rush.hours}h rush delivery on any service
+            </span>
+            <strong>+{Math.round(services.rush.surcharge * 100)}%</strong>
+          </p>
+          <p className="deal bulk">
+            <Icon name="spark" />
+            <span className="what">
+              <b>Got a batch?</b> {services.bulk.minImages} or more images in one order
+            </span>
+            <strong>−{Math.round(services.bulk.discount * 100)}%</strong>
+          </p>
+        </div>
       </div>
     </section>
   );
