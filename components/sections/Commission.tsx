@@ -9,6 +9,7 @@ import Picture from '@/components/Picture';
 import { useUI } from '@/components/ui/UIProvider';
 import { submitCommission, type SubmitResult } from '@/lib/commission';
 import { useTurnstile } from '@/lib/turnstile';
+import { estimate, usd, MAX_QTY } from '@/shared/pricing';
 
 // Limits mirror worker/src/lib.ts (the server re-validates everything).
 const MAX_FILES = 5;
@@ -46,6 +47,7 @@ export default function Commission() {
   const [email, setEmail] = useState('');
   const [contact, setContact] = useState('');
   const [website, setWebsite] = useState('');
+  const [qty, setQty] = useState<Record<string, number>>({});
   const [files, setFiles] = useState<File[]>([]);
   const [showProgress, setShowProgress] = useState(false);
   const [over, setOver] = useState(false);
@@ -75,7 +77,8 @@ export default function Commission() {
   }, [pwr]);
 
   const chosen = services.items.filter((s) => picked.includes(s.id));
-  const est = Math.round(chosen.reduce((sum, s) => sum + s.price, 0) * (speed === 'rush' ? 1 + services.rush.surcharge : 1));
+  const perUnit = chosen.filter((s) => s.unit);
+  const est = estimate(picked, speed, qty);
 
   /* ---------- brief charge bar (scaleX, MOTION.md §2 #16) ---------- */
   const charge = Math.min(1, brief.length / 240);
@@ -159,6 +162,7 @@ export default function Commission() {
     setBudget('');
     setDeadline('');
     setFlexible(false);
+    setQty({});
     setBrief('');
     setName('');
     setEmail('');
@@ -191,6 +195,7 @@ export default function Commission() {
     fd.append('email', email.trim());
     fd.append('contact', contact.trim());
     fd.append('website', website);
+    est.lines.filter((l) => l.unit).forEach((l) => fd.append(`qty_${l.id}`, String(l.qty)));
     files.forEach((f) => fd.append('refs', f, f.name));
     const token = turnstile.token();
     if (token !== null) fd.append('cf-turnstile-response', token);
@@ -209,7 +214,10 @@ export default function Commission() {
     if (res.ok) {
       sendBtn.current?.done?.();
       ui.cutIn(res.id);
-      setStatus({ kind: 'success', text: `${F.successTitle} ${F.successText} Reference: ${res.id}.` });
+      setStatus({
+        kind: 'success',
+        text: `${F.successTitle} ${F.successText} Reference: ${res.id}. Estimate: ${usd(est.total)}, final quote by email. A copy is on its way to ${email.trim()}.`,
+      });
       setErrors({});
       reset();
     } else if (res.errors) {
@@ -221,7 +229,7 @@ export default function Commission() {
       setStatus({ kind: 'error', text: F.errorText });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [picked, speed, budget, deadline, flexible, brief, name, email, contact, website, files, turnstile, ui]);
+  }, [picked, speed, budget, deadline, flexible, brief, name, email, contact, website, files, turnstile, ui, est]);
 
   const submitRef = useRef(submit);
   useEffect(() => {
@@ -309,6 +317,28 @@ export default function Commission() {
               ))}
               {errMsg('service')}
             </fieldset>
+
+            {perUnit.length > 0 && (
+              <div className="row2 f-block qty-row">
+                {perUnit.map((s) => (
+                  <label key={s.id}>
+                    <span className="f-label">
+                      {s.title}: how many {s.unit}s?
+                    </span>
+                    <input
+                      className="field"
+                      type="number"
+                      inputMode="numeric"
+                      min={1}
+                      max={MAX_QTY}
+                      name={`qty_${s.id}`}
+                      value={qty[s.id] ?? 1}
+                      onChange={(e) => setQty((q) => ({ ...q, [s.id]: Math.max(1, Math.min(MAX_QTY, Math.floor(Number(e.target.value)) || 1)) }))}
+                    />
+                  </label>
+                ))}
+              </div>
+            )}
 
             <div className="row2 f-block">
               <fieldset className="f-block" style={{ margin: 0 }}>
@@ -450,6 +480,13 @@ export default function Commission() {
               </sakuga-button>
               {status.kind === 'sending' ? <span className="sprite bot-loop sending" aria-hidden="true" /> : <span className="note">{F.sendNote}</span>}
             </div>
+            {est.total > 0 && (
+              <p className="est-line">
+                Estimate <b>{usd(est.total)}</b>
+                {est.bulk ? ` · bulk −${usd(-est.bulk)}` : ''}
+                {est.rush ? ` · rush +${usd(est.rush)}` : ''} · final quote by email, nothing is charged until you approve it.
+              </p>
+            )}
             <p className={`form-status${status.kind === 'error' ? ' error' : ''}`} role="status" aria-live="polite">
               {status.kind === 'error' && status.text === F.errorText ? (
                 <>
@@ -475,8 +512,26 @@ export default function Commission() {
               <dd>{budget || '—'}</dd>
               <dt>FILES</dt>
               <dd>{files.length}</dd>
-              <dt>EST. FROM</dt>
-              <dd>{est ? `$${est}` : '—'}</dd>
+              {est.lines.map((l) => (
+                <div key={l.id} className="est-row">
+                  <dt>{l.unit ? `${l.title.toUpperCase()} ×${l.qty}` : l.title.toUpperCase()}</dt>
+                  <dd>{usd(l.subtotal)}</dd>
+                </div>
+              ))}
+              {est.bulk ? (
+                <div className="est-row">
+                  <dt>BULK −{Math.round(services.bulk.discount * 100)}%</dt>
+                  <dd>−{usd(-est.bulk)}</dd>
+                </div>
+              ) : null}
+              {est.rush ? (
+                <div className="est-row">
+                  <dt>RUSH +{Math.round(services.rush.surcharge * 100)}%</dt>
+                  <dd>+{usd(est.rush)}</dd>
+                </div>
+              ) : null}
+              <dt>ESTIMATE</dt>
+              <dd>{est.total ? usd(est.total) : '—'}</dd>
             </dl>
             <div className="power">
               <div className="lbl">
@@ -490,7 +545,7 @@ export default function Commission() {
               </div>
             </div>
             <p className="est">
-              Final quote by email. {services.rush.label}; {services.bulk.label}. Payment: Wise, PayPal, MoMo or Alipay.
+              Estimate from the listed prices. Final quote by email; nothing is charged until you approve it. {services.bulk.label}. Payment: Wise, PayPal, MoMo or Alipay.
             </p>
           </aside>
         </div>

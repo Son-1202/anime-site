@@ -22,7 +22,8 @@ The privacy page text changes with the host automatically.
    - **Environment Variables:** add `RESEND_API_KEY` = the key from step 1.
    - Optional variables:
      - `NOTIFY_TO` (defaults to son@1202design.com).
-     - `TURNSTILE_SECRET` + `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (Cloudflare Turnstile works even before the domain moves; it only needs a free Cloudflare account).
+     - `RESEND_FROM` (e.g. `1202 Studio <forms@1202studio.com>` once the domain is verified in Resend). While it is set, each client also gets a "Got your request" email with their request ID and the price estimate; set `CLIENT_CONFIRM=0` to turn that off.
+     - `TURNSTILE_SECRET` (the site key lives in `lib/turnstile-hosts.ts`).
      - `AGENT_WEBHOOK_URL`.
    - Click **Deploy**.
 3. **Production branch:** `main` (Vercel's default). `vercel.json` pins the framework to Next.js; if the dashboard ever shows a 404 with only `/robots.txt` working, check *Settings → Build and Deployment → Framework Preset* = Next.js and that *Output Directory* has no override.

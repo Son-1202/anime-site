@@ -476,6 +476,12 @@ textarea.field { resize: vertical; min-height: 140px; }
 .summary dt { color: var(--fg-muted); letter-spacing: .1em; }
 .summary dd { margin: 0; text-align: right; }
 .summary .est { margin: 14px 0 0; font: 400 11px/1.5 var(--f-mono); color: var(--fg-muted); }
+.summary .est-row { display: contents; }
+.summary .est-row dt { letter-spacing: .04em; }
+.summary .est-row ~ dt, .summary .est-row ~ dt + dd { padding-top: 6px; border-top: 1px dashed var(--fg-muted); color: var(--fg); font-weight: 700; }
+.summary .est-row ~ dt { margin-right: -14px; padding-right: 14px; }
+.est-line { margin: 4px 0 0; font: 400 13px/1.5 var(--f-mono); color: var(--fg-muted); }
+.est-line b { color: var(--fg); font-size: 15px; }
 .power { margin-top: 18px; }
 .power .lbl { display: flex; justify-content: space-between; font: 700 11px/1 var(--f-mono); letter-spacing: .14em; margin-bottom: 8px; }
 .power .bar { height: 16px; display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; }

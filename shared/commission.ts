@@ -4,6 +4,7 @@
  *   - Vercel route        app/api/commission/route.vercel.ts (interim host)
  * Runtime-neutral: uses only web-standard FormData / File / fetch / crypto.
  */
+import { estimate, estimateLines, usd, UNIT_SERVICES, clampQty, RUSH_LABEL, type Estimate } from './pricing';
 export const SERVICES = ['mascot', 'room', 'upscale', 'character', 'web'] as const;
 export const BUDGETS = ['< $25', '$25–75', '$75–200', '$200+', 'Not sure'] as const;
 export const SPEEDS = ['standard', 'rush'] as const;
@@ -20,6 +21,8 @@ export type Commission = {
   name: string;
   email: string;
   contact: string;
+  /** Quantity per per-unit service (room photos, photos to restore), from form fields `qty_<service>`. */
+  qty: Record<string, number>;
 };
 
 export type FieldErrors = Record<string, string>;
@@ -36,6 +39,8 @@ export function validate(fd: FormData): { ok: true; data: Commission } | { ok: f
   const name = str('name', 120);
   const email = str('email', 200);
   const contact = str('contact', 200);
+  const qty: Record<string, number> = {};
+  for (const id of UNIT_SERVICES) if (services.includes(id)) qty[id] = clampQty(fd.get(`qty_${id}`) ?? 1);
 
   if (!services.length) errors.service = 'Pick at least one service.';
   if (!(SPEEDS as readonly string[]).includes(speed)) errors.speed = 'Unknown delivery option.';
@@ -47,7 +52,7 @@ export function validate(fd: FormData): { ok: true; data: Commission } | { ok: f
 
   return Object.keys(errors).length
     ? { ok: false, errors }
-    : { ok: true, data: { services, speed, budget, deadline, brief, name, email, contact } };
+    : { ok: true, data: { services, speed, budget, deadline, brief, name, email, contact, qty } };
 }
 
 /** Validate uploaded files; returns usable File objects or an error string. */
@@ -78,8 +83,10 @@ export function newRequestId(d = new Date()): string {
 /** Strip CR/LF so values can't inject email headers. */
 export const headerSafe = (v: string) => v.replace(/[\r\n]+/g, ' ').trim();
 
+export const estimateOf = (c: Commission): Estimate => estimate(c.services, c.speed, c.qty);
+
 export function emailSubject(id: string, c: Commission): string {
-  return headerSafe(`New commission ${id}: ${c.services.join(', ')}${c.speed === 'rush' ? ' [RUSH 12h]' : ''}`);
+  return headerSafe(`New commission ${id}: ${c.services.join(', ')}${c.speed === 'rush' ? ' [RUSH 12h]' : ''} · est. ${usd(estimateOf(c).total)}`);
 }
 
 /** Plain-text summary used as the notification email body. */
@@ -87,12 +94,15 @@ export function emailText(id: string, c: Commission, fileLines: string[], filesH
   return [
     `Request ID: ${id}`,
     `Services:   ${c.services.join(', ')}`,
-    `Delivery:   ${c.speed === 'rush' ? 'RUSH 12h (+50%)' : 'Standard 24–72h'}`,
+    `Delivery:   ${c.speed === 'rush' ? RUSH_LABEL.toUpperCase() : 'Standard 24–72h'}`,
     `Budget:     ${c.budget || '—'}`,
     `Deadline:   ${c.deadline || 'flexible'}`,
     `Name:       ${c.name}`,
     `Email:      ${c.email}`,
     `Contact:    ${c.contact || '—'}`,
+    '',
+    'Estimate (what the client saw):',
+    ...estimateLines(estimateOf(c)),
     '',
     'Brief:',
     c.brief,
@@ -117,3 +127,61 @@ export async function verifyTurnstile(secret: string | undefined, token: string,
 
 export const json = (body: unknown, status = 200, headers: HeadersInit = {}) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...headers } });
+
+/* ---------- confirmation email to the client ---------- */
+
+const escapeHtml = (v: string) => v.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!);
+/** First name only, no links: the client's address is unverified, so the email must not echo free text someone could abuse. */
+const greetingName = (name: string) => (name.split(/\s+/)[0] ?? '').replace(/[^\p{L}\p{M}'-]/gu, '').slice(0, 30);
+
+export type ClientEmail = { subject: string; text: string; html: string };
+
+/**
+ * "Got it" email to the client: request ID, what they picked and the estimate. It deliberately leaves out the brief
+ * and any other free text (the address is unverified, so this must not work as a relay for someone else's message).
+ */
+export function clientEmail(id: string, c: Commission, opts: { replyHours: number; payment: string; site: string }): ClientEmail {
+  const e = estimateOf(c);
+  const hi = greetingName(c.name);
+  const delivery = c.speed === 'rush' ? RUSH_LABEL : 'Standard 24–72h';
+  const subject = headerSafe(`Got your request ${id} · 1202 Studio`);
+  const text = [
+    `Hi${hi ? ` ${hi}` : ''},`,
+    '',
+    `Thanks for your request. Your reference is ${id}.`,
+    `I'll reply within ${opts.replyHours}h with a final quote and any questions. Nothing is charged until you approve it.`,
+    '',
+    `Services: ${e.lines.map((l) => l.title).join(', ')}`,
+    `Delivery: ${delivery}`,
+    `Deadline: ${c.deadline || 'flexible'}`,
+    '',
+    'Estimate:',
+    ...estimateLines(e),
+    '',
+    `Payment after you approve the quote: ${opts.payment}.`,
+    'To add files or details, reply to this email.',
+    '',
+    'Son · 1202 Studio',
+    opts.site,
+  ].join('\r\n');
+
+  const row = (k: string, v: string, strong = false) =>
+    `<tr><td style="padding:6px 0;color:#4a5470">${escapeHtml(k)}</td><td style="padding:6px 0;text-align:right;${strong ? 'font-weight:700;' : ''}">${escapeHtml(v)}</td></tr>`;
+  const rows = [
+    ...e.lines.map((l) => row(l.unit ? `${l.title} (${l.qty} × ${usd(l.price)})` : l.title, usd(l.subtotal))),
+    ...(e.bulk ? [row('Bulk discount', `−${usd(-e.bulk)}`)] : []),
+    ...(e.rush ? [row('Rush 12h', `+${usd(e.rush)}`)] : []),
+    row('Estimate', usd(e.total), true),
+  ].join('');
+  const html = `<!doctype html><html><body style="margin:0;background:#e4e6e1;font-family:Arial,Helvetica,sans-serif;color:#1b2440">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e4e6e1;padding:24px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#f2f3ef;border:2px solid #1b2440;padding:24px">
+<tr><td style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#c2185b;font-weight:700">Request received</td></tr>
+<tr><td style="padding:8px 0 4px;font-size:24px;font-weight:700">${escapeHtml(id)}</td></tr>
+<tr><td style="padding:8px 0 16px;font-size:15px;line-height:1.5">Hi${hi ? ` ${escapeHtml(hi)}` : ''}, thanks for your request. I'll reply within ${opts.replyHours}h with a final quote and any questions. Nothing is charged until you approve it.</td></tr>
+<tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;border-top:1px solid #c9ccc4;border-bottom:1px solid #c9ccc4">${rows}</table></td></tr>
+<tr><td style="padding:12px 0 0;font-size:13px;color:#4a5470;line-height:1.5">Delivery: ${escapeHtml(delivery)} · Deadline: ${escapeHtml(c.deadline || 'flexible')}<br>Estimates use the "from" prices on the site; the final quote may differ once I've read your brief.<br>Payment after you approve the quote: ${escapeHtml(opts.payment)}.</td></tr>
+<tr><td style="padding:16px 0 0;font-size:15px">To add files or details, just reply to this email.<br><br>Son · <a href="${escapeHtml(opts.site)}" style="color:#c2185b">1202 Studio</a></td></tr>
+</table></td></tr></table></body></html>`;
+  return { subject, text, html };
+}

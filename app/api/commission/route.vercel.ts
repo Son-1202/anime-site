@@ -11,6 +11,8 @@
  *                    Resend then only delivers to the Resend account's own address, so sign up with NOTIFY_TO)
  *   TURNSTILE_SECRET optional, same as the Worker
  *   AGENT_WEBHOOK_URL optional JSON webhook for the agent pipeline
+ *   CLIENT_CONFIRM   set to 0 to stop the "got your request" email to the client (sent only when RESEND_FROM is set,
+ *                    because the onboarding@resend.dev sender can't reach outside addresses)
  */
 import {
   validate,
@@ -21,6 +23,8 @@ import {
   emailSubject,
   emailText,
   verifyTurnstile,
+  clientEmail,
+  estimateOf,
 } from '@/shared/commission';
 import { turnstileOn } from '@/lib/turnstile-hosts';
 
@@ -71,12 +75,14 @@ export async function POST(req: Request): Promise<Response> {
     })),
   );
 
-  const res = await fetch(process.env.RESEND_API_URL ?? 'https://api.resend.com/emails', {
+  const resendUrl = process.env.RESEND_API_URL ?? 'https://api.resend.com/emails';
+  const notifyTo = process.env.NOTIFY_TO ?? 'son@1202design.com';
+  const res = await fetch(resendUrl, {
     method: 'POST',
     headers: { authorization: `Bearer ${apiKey}`, 'content-type': 'application/json' },
     body: JSON.stringify({
       from: process.env.RESEND_FROM ?? '1202 Studio Forms <onboarding@resend.dev>',
-      to: [process.env.NOTIFY_TO ?? 'son@1202design.com'],
+      to: [notifyTo],
       reply_to: c.email,
       subject: emailSubject(id, c),
       text: emailText(id, c, attachments.map((a) => a.filename), 'Reference files (attached):'),
@@ -93,6 +99,20 @@ export async function POST(req: Request): Promise<Response> {
     return json({ ok: false, error: 'Sending failed. Please email me instead.' }, 502);
   }
 
+  // Confirmation to the client. Best effort: the request is already recorded by the email above.
+  if (process.env.RESEND_FROM && process.env.CLIENT_CONFIRM !== '0') {
+    const m = clientEmail(id, c, { replyHours: 12, payment: 'Wise, PayPal, MoMo or Alipay', site: 'https://www.1202studio.com' });
+    const cr = await fetch(resendUrl, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${apiKey}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ from: process.env.RESEND_FROM, to: [c.email], reply_to: notifyTo, subject: m.subject, text: m.text, html: m.html }),
+    }).catch((e: unknown) => {
+      console.error('client confirmation failed', e);
+      return null;
+    });
+    if (cr && !cr.ok) console.error('client confirmation error', cr.status, await cr.text().catch(() => ''));
+  }
+
   if (process.env.AGENT_WEBHOOK_URL) {
     await fetch(process.env.AGENT_WEBHOOK_URL, {
       method: 'POST',
@@ -101,7 +121,7 @@ export async function POST(req: Request): Promise<Response> {
     }).catch((e: unknown) => console.error('agent webhook failed', e));
   }
 
-  return json({ ok: true, id });
+  return json({ ok: true, id, estimate: estimateOf(c).total });
 }
 
 export function GET(): Response {

@@ -24,6 +24,7 @@ _Last updated: 2026-12-01 · Phase: **2 — BUILD (steps 1–8 done; step 9 depl
 - [x] Live on **https://www.1202studio.com** (apex redirects; Vercel CNAMEs `05a84908ac7474e5.vercel-dns-017.com`). Resend domain verified, `RESEND_FROM` = forms@1202studio.com; test C261202-1086BC delivered. DNS also has Resend DKIM/`send`/`rsend`, `_dmarc p=none`, and Email Routing catch-all → son@1202design.com
 - [x] Turnstile live on Vercel (2026-12-02): widget and server check only on the hosts in `lib/turnstile-hosts.ts`; `TURNSTILE_SECRET` set in Vercel production; real submission from Son's browser delivered
 - [x] Dry run (2026-12-02): 8 fictional orders through the form, fulfilled, rated; findings and fixes in `docs/DRY_RUN.md`. 66 Higgsfield credits (balance 270.79). Sample tiles unchanged
+- [x] Price estimate + client confirmation (2026-12-02, dry-run fix #4, awaiting Son's approval): `shared/pricing.ts` (prices from `content/services.json`: per-unit quantity, bulk 10+ −20% on per-unit lines, rush +50% after discount) drives the form summary, a line under SEND IT!, the success message, the notification email (subject + breakdown) and a new "Got your request" email to the client (Vercel route only; no brief or free text echoed). Quantity field appears for room/upscale. 10 new tests (worker 21/21)
 
 ## Blocked / waiting on Son
 - Cloudflare account + domain purchase (for deploy and form email)
