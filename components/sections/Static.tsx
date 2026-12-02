@@ -3,6 +3,7 @@
 import { faq, site } from '@/lib/content';
 import Link from 'next/link';
 import Picture from '@/components/Picture';
+import Icon from '@/components/ui/Icon';
 
 type Style = React.CSSProperties & Record<`--${string}`, string>;
 
@@ -34,7 +35,6 @@ export function Process() {
                 <span>{s.clock}</span>
               </div>
               <div className="tx">
-                <p className="ep-card">EP.0{i + 1}</p>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
                 <p className="sr">Around {s.clock.toLowerCase()}.</p>
@@ -74,6 +74,7 @@ export function About() {
                 <li key={t}>{t}</li>
               ))}
             </ul>
+            {!a.statsPlaceholder && (
             <dl className="about-stats">
               {a.stats.map((s) => (
                 <div key={s.label}>
@@ -85,7 +86,7 @@ export function About() {
                 </div>
               ))}
             </dl>
-            {a.statsPlaceholder && <p className="about-stats-note">Stats are placeholders until launch.</p>}
+            )}
           </div>
         </div>
       </div>
@@ -114,13 +115,27 @@ export function Faq() {
           <div className="rule" />
           <span className="note">{site.faq.note}</span>
         </div>
-        <div className="faq">
-          {faq.items.map((f, i) => (
-            <details key={f.q} open={i === 0}>
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
+        <div className="faq-grid">
+          <div className="faq">
+            {faq.items.map((f, i) => (
+              <details key={f.q} open={i === 0}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+          <aside className="faq-ask" aria-labelledby="faqAsk">
+            <Picture src="mascot/bot-working" alt="" sizes="140px" />
+            <h3 id="faqAsk">Still unsure?</h3>
+            <p>Ask me anything before you order. I reply within 24 hours, usually faster.</p>
+            <a className="btn" href={`mailto:${site.email}`}>
+              Email me
+              <Icon name="arrow" />
+            </a>
+            <a className="faq-alt" href="#commission">
+              or start a commission
+            </a>
+          </aside>
         </div>
       </div>
     </section>
@@ -141,15 +156,21 @@ export function Footer({ home = true }: { home?: boolean }) {
           </p>
         </div>
         <ul aria-label="Social">
-          {site.socials.map((s) => (
-            <li key={s.label}>
-              <a href={s.href} rel="me noopener">
-                {s.label}
-              </a>
-            </li>
-          ))}
+          {site.socials
+            .filter((s) => s.href && s.href !== '#')
+            .map((s) => (
+              <li key={s.label}>
+                <a href={s.href} rel="me noopener">
+                  {s.label}
+                  <Icon name="arrow-up-right" />
+                </a>
+              </li>
+            ))}
           <li>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={`mailto:${site.email}`}>
+              {site.email}
+              <Icon name="arrow-up-right" />
+            </a>
           </li>
         </ul>
         <div>
