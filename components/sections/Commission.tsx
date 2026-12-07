@@ -123,15 +123,26 @@ export default function Commission() {
       err = `${big.name} is over 10 MB.`;
       ok = ok.filter((f) => f.size <= MAX_BYTES);
     }
+    // Add to what is already picked (a file input replaces its list on every pick), skipping repeats.
+    const key = (f: File) => `${f.name}:${f.size}:${f.lastModified}`;
+    const have = new Set(files.map(key));
+    ok = [...files, ...ok.filter((f) => !have.has(key(f)))];
     if (ok.length > MAX_FILES) {
       err = `Up to ${MAX_FILES} files: kept the first ${MAX_FILES}.`;
       ok = ok.slice(0, MAX_FILES);
     }
     setFiles(ok);
+    if (fileInput.current) fileInput.current.value = ''; // so picking the same file again still fires
     setErrors((e) => ({ ...e, refs: err || undefined }));
     setShowProgress(ok.length > 0);
     clearTimeout(timer.current);
     requestAnimationFrame(() => forge(ok.length));
+  };
+  const removeFile = (i: number) => {
+    const next = files.filter((_, j) => j !== i);
+    setFiles(next);
+    setShowProgress(next.length > 0);
+    setErrors((e) => ({ ...e, refs: undefined }));
   };
   const clearFiles = () => {
     setFiles([]);
@@ -529,9 +540,12 @@ export default function Commission() {
               </div>
               {files.length > 0 && (
                 <ul className="files" aria-label="Selected files">
-                  {files.map((f) => (
-                    <li key={f.name + f.size}>
-                      ⚒ {f.name} · {f.size < 1024 * 1024 ? `${Math.max(1, Math.round(f.size / 1024))} KB` : `${(f.size / 1024 / 1024).toFixed(1)} MB`}
+                  {files.map((f, i) => (
+                    <li key={`${f.name}:${f.size}:${f.lastModified}`}>
+                      ⚒ {f.name} · {f.size < 1024 * 1024 ? `${Math.max(1, Math.round(f.size / 1024))} KB` : `${(f.size / 1024 / 1024).toFixed(1)} MB`}{' '}
+                      <button type="button" className="linkbtn" aria-label={`Remove ${f.name}`} onClick={() => removeFile(i)}>
+                        remove
+                      </button>
                     </li>
                   ))}
                   <li>
