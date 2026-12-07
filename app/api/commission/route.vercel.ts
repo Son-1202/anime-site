@@ -3,7 +3,9 @@
  * Only compiled on Vercel: next.config.ts adds the `vercel.ts` page extension when process.env.VERCEL is set,
  * so the Cloudflare static export never sees this file.
  *
- * No database here: the notification email is the record. Reference files are attached to it.
+ * No database here: the notification email is the record. Small reference files posted with the form are attached
+ * to it. Larger ones go straight from the browser to Workdesk (uploads/route.vercel.ts) and arrive here as `upload`
+ * ids only; then Workdesk holds the files and the email lists their names.
  * Env (Vercel → Project → Settings → Environment Variables):
  *   RESEND_API_KEY   required: without it the endpoint answers 503 and the form shows the email fallback
  *   NOTIFY_TO        default son@1202design.com
@@ -19,7 +21,9 @@
 import {
   validate,
   checkFiles,
+  checkUploads,
   json,
+  MAX_FILES,
   safeName,
   newRequestId,
   emailSubject,
@@ -27,6 +31,7 @@ import {
   verifyTurnstile,
   clientEmail,
   estimateOf,
+  UPLOAD_LOST,
 } from '@/shared/commission';
 import { turnstileOn } from '@/lib/turnstile-hosts';
 import site from '@/content/site.json';
@@ -61,6 +66,13 @@ export async function POST(req: Request): Promise<Response> {
   if (!v.ok) return json({ ok: false, errors: v.errors }, 422);
   const f = checkFiles(fd, VERCEL_MAX_UPLOAD);
   if (f.error) return json({ ok: false, errors: { refs: f.error } }, 422);
+  const up = checkUploads(fd);
+  if (up.error) return json({ ok: false, errors: { refs: up.error } }, 422);
+  if (f.files.length + up.uploads.length > MAX_FILES) return json({ ok: false, errors: { refs: `Up to ${MAX_FILES} files.` } }, 422);
+  const wdUrl = process.env.WORKDESK_INTAKE_URL;
+  const wdSecret = process.env.WORKDESK_INTAKE_SECRET;
+  const wdOn = !!(wdUrl && wdSecret);
+  if (up.uploads.length && !wdOn) return json({ ok: false, error: 'File uploads are unavailable right now. Send the brief without files, then email them to me.' }, 503);
 
   const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || null;
   // Verify only on the hosts where the page shows the widget (lib/turnstile-hosts.ts); previews send no token.
@@ -72,6 +84,16 @@ export async function POST(req: Request): Promise<Response> {
 
   const id = newRequestId();
   const c = v.data;
+  const uploadIds = up.uploads.map((u) => u.id);
+
+  // Uploaded files live only in Workdesk, so with uploads Workdesk goes first: if it can't attach them, the client must
+  // add them again (422), and if Workdesk is down the email below says so.
+  let wd: Awaited<ReturnType<typeof sendToWorkdesk>> | null = null;
+  if (uploadIds.length) {
+    wd = await sendToWorkdesk({ url: wdUrl!, secret: wdSecret! }, id, c, f.files, ip, uploadIds);
+    if (wd.status === 422) return json({ ok: false, errors: { refs: wd.errors?.refs ?? UPLOAD_LOST } }, 422);
+    if (!wd.ok) console.error('workdesk intake failed', id, wd.status, wd.error);
+  }
   const attachments = await Promise.all(
     f.files.map(async (file, i) => ({
       filename: `${i + 1}-${safeName(file.name)}`,
@@ -89,7 +111,16 @@ export async function POST(req: Request): Promise<Response> {
       to: [notifyTo],
       reply_to: c.email,
       subject: emailSubject(id, c),
-      text: emailText(id, c, attachments.map((a) => a.filename), 'Reference files (attached):'),
+      text: emailText(
+        id,
+        c,
+        [
+          ...attachments.map((a) => `${a.filename} (attached)`),
+          ...up.uploads.map((u) => `${u.name} (in Workdesk)`),
+          ...(wd && !wd.ok ? [`WORKDESK INTAKE FAILED (${wd.status}): the uploaded files wait in Workdesk for 24 h as ${uploadIds.join(', ')}`] : []),
+        ],
+        'Reference files:',
+      ),
       attachments,
     }),
   }).catch((e: unknown) => {
@@ -104,9 +135,9 @@ export async function POST(req: Request): Promise<Response> {
   }
 
   // Internal order desk. Best effort: never blocks or fails the client's request.
-  if (process.env.WORKDESK_INTAKE_URL && process.env.WORKDESK_INTAKE_SECRET) {
-    const wd = await sendToWorkdesk({ url: process.env.WORKDESK_INTAKE_URL, secret: process.env.WORKDESK_INTAKE_SECRET }, id, c, f.files, ip);
-    if (!wd.ok) console.error('workdesk intake failed', id, wd.status, wd.error);
+  if (wdOn && !wd) {
+    const r = await sendToWorkdesk({ url: wdUrl!, secret: wdSecret! }, id, c, f.files, ip);
+    if (!r.ok) console.error('workdesk intake failed', id, r.status, r.error);
   }
 
   // Confirmation to the client. Best effort: the request is already recorded by the email above.
@@ -127,7 +158,7 @@ export async function POST(req: Request): Promise<Response> {
     await fetch(process.env.AGENT_WEBHOOK_URL, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ id, ...c, files: attachments.map((a) => a.filename) }),
+      body: JSON.stringify({ id, ...c, files: [...attachments.map((a) => a.filename), ...up.uploads.map((u) => u.name)] }),
     }).catch((e: unknown) => console.error('agent webhook failed', e));
   }
 

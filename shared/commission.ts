@@ -83,6 +83,38 @@ export function checkFiles(fd: FormData, maxTotalBytes = Infinity): { files: Fil
   return { files };
 }
 
+/* ---------- direct uploads (Vercel: files go straight to Workdesk, see shared/workdesk.ts) ---------- */
+
+export type UploadMeta = { name: string; type: string; size: number };
+export const UPLOAD_ID_RE = /^up_[A-Za-z0-9_-]{6,64}$/;
+export const UPLOAD_LOST = "A reference file didn't finish uploading. Please add it again.";
+
+/** Validate the list of files the browser wants upload links for (same limits as checkFiles). */
+export function checkUploadMeta(v: unknown): { files: UploadMeta[]; error?: string } {
+  if (!Array.isArray(v) || v.length === 0) return { files: [], error: 'No files to upload.' };
+  if (v.length > MAX_FILES) return { files: [], error: `Up to ${MAX_FILES} files.` };
+  const files: UploadMeta[] = [];
+  for (const x of v as Record<string, unknown>[]) {
+    const name = typeof x?.name === 'string' ? x.name.replace(/[\r\n]+/g, ' ').trim().slice(-200) : '';
+    const type = typeof x?.type === 'string' ? x.type : '';
+    const size = Number(x?.size);
+    if (!name || !Number.isInteger(size) || size <= 0) return { files: [], error: 'Could not read the file list.' };
+    if (size > MAX_FILE_BYTES) return { files: [], error: `${name} is over 10 MB.` };
+    if (!ALLOWED_TYPES.includes(type)) return { files: [], error: `${name}: images or PDF only.` };
+    files.push({ name, type, size });
+  }
+  return { files };
+}
+
+/** Upload ids (and display names) posted with the form after a direct upload. */
+export function checkUploads(fd: FormData): { uploads: { id: string; name: string }[]; error?: string } {
+  const ids = fd.getAll('upload').map(String);
+  const names = fd.getAll('upload_name').map(String);
+  if (ids.length > MAX_FILES) return { uploads: [], error: `Up to ${MAX_FILES} files.` };
+  if (ids.some((id) => !UPLOAD_ID_RE.test(id))) return { uploads: [], error: UPLOAD_LOST };
+  return { uploads: ids.map((id, i) => ({ id, name: headerSafe(names[i] ?? '').slice(-200) || id })) };
+}
+
 export const safeName = (n: string) => n.replace(/[^\w.\-]+/g, '_').slice(-80) || 'file';
 
 /** C<yymmdd>-<6 hex>, e.g. C261201-9E2826 */

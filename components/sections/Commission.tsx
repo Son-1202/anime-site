@@ -7,7 +7,7 @@ import { loadSakugaNear } from '@/lib/sakuga';
 import { services, site } from '@/lib/content';
 import Picture from '@/components/Picture';
 import { useUI } from '@/components/ui/UIProvider';
-import { submitCommission, type SubmitResult } from '@/lib/commission';
+import { submitCommission, directUploads, requestUploads, putFile, type SubmitResult } from '@/lib/commission';
 import { useTurnstile } from '@/lib/turnstile';
 import { estimate, usd, MAX_QTY, ADDONS } from '@/shared/pricing';
 
@@ -191,6 +191,49 @@ export default function Commission() {
       return;
     }
     busy.current = true;
+    const p = progress.current;
+    const canProgress = files.length > 0 && !!p && !!customElements.get('sakuga-progress');
+
+    // Vercel: upload each file straight to Workdesk first, then send the form with the upload ids only.
+    let uploaded: { id: string; name: string }[] = [];
+    if (files.length && directUploads()) {
+      setStatus({ kind: 'sending', text: 'Uploading your references…' });
+      if (canProgress) {
+        setShowProgress(true);
+        clearTimeout(timer.current);
+        p!.reset();
+      }
+      const fail = (text: string, refs?: string) => {
+        busy.current = false;
+        if (refs) {
+          setErrors({ refs });
+          focusFirstError({ refs });
+        }
+        setStatus({ kind: 'error', text });
+      };
+      const links = await requestUploads(files);
+      if (!links.ok) {
+        if (links.errors?.refs) return fail('Please fix the highlighted fields.', links.errors.refs);
+        return fail(links.status > 0 && links.error && links.error !== 'Request failed' ? links.error : F.errorText);
+      }
+      const total = files.reduce((n, f) => n + f.size, 0) || 1;
+      const done = files.map(() => 0);
+      const results = await Promise.all(
+        files.map((f, i) =>
+          putFile(links.uploads[i]!.url, f, (frac) => {
+            done[i] = frac * f.size;
+            if (canProgress) p!.set(done.reduce((a, b) => a + b, 0) / total);
+          }),
+        ),
+      );
+      const bad = results.findIndex((r) => !r.ok);
+      if (bad >= 0) {
+        const f = files[bad]!;
+        return fail(`${f.name} didn't upload (${results[bad]!.error}). Try again, or send without it and email it to me.`, `${f.name} didn't upload.`);
+      }
+      uploaded = links.uploads.map((u, i) => ({ id: u.id, name: files[i]!.name }));
+    }
+
     setStatus({ kind: 'sending', text: 'Sending… the Helper-bot is on it.' });
 
     const fd = new FormData();
@@ -209,12 +252,16 @@ export default function Commission() {
       fd.append('room_size', roomSize.trim());
       fd.append('room_keep', roomKeep.trim());
     }
-    files.forEach((f) => fd.append('refs', f, f.name));
+    if (uploaded.length) {
+      uploaded.forEach((u) => {
+        fd.append('upload', u.id);
+        fd.append('upload_name', u.name);
+      });
+    } else files.forEach((f) => fd.append('refs', f, f.name));
     const token = turnstile.token();
     if (token !== null) fd.append('cf-turnstile-response', token);
 
-    const p = progress.current;
-    const hasProgress = files.length > 0 && !!p && !!customElements.get('sakuga-progress');
+    const hasProgress = canProgress && !uploaded.length;
     if (hasProgress) {
       setShowProgress(true);
       clearTimeout(timer.current);
@@ -239,7 +286,9 @@ export default function Commission() {
       setStatus({ kind: 'error', text: 'Please fix the highlighted fields.' });
       focusFirstError(fe);
     } else {
-      setStatus({ kind: 'error', text: F.errorText });
+      // Show the server's own reason (too large, spam check, offline…); only unknown failures get the generic line.
+      const known = res.status > 0 && !!res.error && res.error !== 'Request failed';
+      setStatus({ kind: 'error', text: known ? res.error! : F.errorText });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [picked, speed, budget, deadline, flexible, brief, name, email, contact, website, files, turnstile, ui, est, room, roomSize, roomKeep]);
@@ -482,7 +531,7 @@ export default function Commission() {
                 <ul className="files" aria-label="Selected files">
                   {files.map((f) => (
                     <li key={f.name + f.size}>
-                      ⚒ {f.name} · {(f.size / 1024 / 1024).toFixed(1)} MB
+                      ⚒ {f.name} · {f.size < 1024 * 1024 ? `${Math.max(1, Math.round(f.size / 1024))} KB` : `${(f.size / 1024 / 1024).toFixed(1)} MB`}
                     </li>
                   ))}
                   <li>
