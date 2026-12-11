@@ -4,15 +4,15 @@ import { gsap, SplitText, useGSAP } from '@/lib/motion/gsap';
 import { flash, shake, thump } from '@/lib/motion/fx';
 import { hasFinePointer, prefersReduced } from '@/lib/motion/reduced';
 import { onIntroDone } from '@/lib/motion/intro';
-import { site } from '@/lib/content';
+import { useContent } from '@/components/ContentProvider';
 import Picture from '@/components/Picture';
 import Marquee from './Marquee';
 import Icon, { type IconName } from '@/components/ui/Icon';
 
-const h = site.hero;
-
 /** EP.01 hero (day). Intro: SplitText smear-drop → accent square → impact flash + shake (MOTION.md §2 #2–3). */
 export default function Hero() {
+  const { site } = useContent();
+  const h = site.hero;
   const root = useRef<HTMLElement>(null);
 
   useGSAP(

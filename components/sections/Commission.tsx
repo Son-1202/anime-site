@@ -4,18 +4,17 @@ import { gsap } from '@/lib/motion/gsap';
 import { shake } from '@/lib/motion/fx';
 import { prefersReduced } from '@/lib/motion/reduced';
 import { loadSakugaNear } from '@/lib/sakuga';
-import { services, site } from '@/lib/content';
+import { useContent, usePricing } from '@/components/ContentProvider';
 import Picture from '@/components/Picture';
 import { useUI } from '@/components/ui/UIProvider';
 import { submitCommission, directUploads, requestUploads, putFile, type SubmitResult } from '@/lib/commission';
 import { useTurnstile } from '@/lib/turnstile';
-import { estimate, usd, MAX_QTY, ADDONS } from '@/shared/pricing';
+import { usd, MAX_QTY } from '@/shared/pricing';
 
 // Limits mirror worker/src/lib.ts (the server re-validates everything).
 const MAX_FILES = 5;
 const MAX_BYTES = 10 * 1024 * 1024;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const F = site.form;
 
 type Field = 'service' | 'speed' | 'budget' | 'deadline' | 'brief' | 'name' | 'email' | 'contact' | 'refs';
 type Errors = Partial<Record<Field, string>>;
@@ -25,6 +24,9 @@ const isRef = (f: File) => f.type.startsWith('image/') || f.type === 'applicatio
 
 /** EP.04 commission form (night, iris). Contract: worker/README.md (POST multipart to /api/commission). */
 export default function Commission() {
+  const { services, site } = useContent();
+  const { ADDONS, estimate } = usePricing();
+  const F = site.form;
   const ui = useUI();
   const root = useRef<HTMLElement>(null);
   const formRef = useRef<HTMLFormElement>(null);

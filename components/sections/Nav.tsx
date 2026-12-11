@@ -1,11 +1,12 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { setSound, thump } from '@/lib/motion/fx';
-import { site } from '@/lib/content';
+import { useContent } from '@/components/ContentProvider';
 import Icon from '@/components/ui/Icon';
 
 /** Fixed header. Its theme follows the band under it (DESIGN.md §1c, §8.4). */
 export default function Nav({ home = true }: { home?: boolean }) {
+  const { site } = useContent();
   const ref = useRef<HTMLElement>(null);
   const [sound, setSoundState] = useState(false);
 

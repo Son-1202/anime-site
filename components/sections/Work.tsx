@@ -4,7 +4,7 @@ import { Flip, gsap, useGSAP } from '@/lib/motion/gsap';
 import { thump } from '@/lib/motion/fx';
 import { prefersReduced } from '@/lib/motion/reduced';
 import { loadSakugaNear } from '@/lib/sakuga';
-import { site, work } from '@/lib/content';
+import { useContent } from '@/components/ContentProvider';
 import Picture from '@/components/Picture';
 import { useUI } from '@/components/ui/UIProvider';
 
@@ -12,6 +12,7 @@ const TILE_SIZES = '(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw';
 
 /** EP.02 selected work (night, iris wipe). Filter: <sakuga-tabs> change → Flip layout morph (MOTION.md §2 #13). */
 export default function Work() {
+  const { site, work } = useContent();
   const root = useRef<HTMLElement>(null);
   const tabs = useRef<SakugaTabsElement>(null);
   const grid = useRef<HTMLDivElement>(null);

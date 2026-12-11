@@ -4,7 +4,7 @@
  *   - Vercel route        app/api/commission/route.vercel.ts (interim host)
  * Runtime-neutral: uses only web-standard FormData / File / fetch / crypto.
  */
-import { estimate, estimateLines, usd, UNIT_SERVICES, ADDONS, clampQty, RUSH_LABEL, type Estimate } from './pricing';
+import { usd, clampQty, bundledPricing, type Estimate, type Pricing } from './pricing';
 export const SERVICES = ['mascot', 'room', 'upscale', 'character', 'web'] as const;
 export const BUDGETS = ['< $25', '$25–75', '$75–200', '$200+', 'Not sure'] as const;
 export const SPEEDS = ['standard', 'rush'] as const;
@@ -32,8 +32,8 @@ export type Commission = {
 
 export type FieldErrors = Record<string, string>;
 
-/** Pure validation. Returns the clean record or a list of field errors. */
-export function validate(fd: FormData): { ok: true; data: Commission } | { ok: false; errors: FieldErrors } {
+/** Pure validation. Returns the clean record or a list of field errors. `p`: the price list in force (live on Vercel). */
+export function validate(fd: FormData, p: Pricing = bundledPricing): { ok: true; data: Commission } | { ok: false; errors: FieldErrors } {
   const errors: FieldErrors = {};
   const str = (k: string, max: number) => String(fd.get(k) ?? '').trim().slice(0, max);
   const services = fd.getAll('service').map(String).filter((s) => (SERVICES as readonly string[]).includes(s));
@@ -45,9 +45,9 @@ export function validate(fd: FormData): { ok: true; data: Commission } | { ok: f
   const email = str('email', 200);
   const contact = str('contact', 200);
   const qty: Record<string, number> = {};
-  for (const id of UNIT_SERVICES) if (services.includes(id)) qty[id] = clampQty(fd.get(`qty_${id}`) ?? 1);
+  for (const id of p.UNIT_SERVICES) if (services.includes(id)) qty[id] = clampQty(fd.get(`qty_${id}`) ?? 1);
   const posted = fd.getAll('addon').map(String);
-  const addons = ADDONS.filter((a) => services.includes(a.service) && posted.includes(a.key)).map((a) => a.key);
+  const addons = p.ADDONS.filter((a) => services.includes(a.service) && posted.includes(a.key)).map((a) => a.key);
   const room = services.includes('room');
   const roomSize = room ? str('room_size', 80) : '';
   const roomKeep = room ? str('room_keep', 500) : '';
@@ -125,18 +125,18 @@ export function newRequestId(d = new Date()): string {
 /** Strip CR/LF so values can't inject email headers. */
 export const headerSafe = (v: string) => v.replace(/[\r\n]+/g, ' ').trim();
 
-export const estimateOf = (c: Commission): Estimate => estimate(c.services, c.speed, c.qty, c.addons);
+export const estimateOf = (c: Commission, p: Pricing = bundledPricing): Estimate => p.estimate(c.services, c.speed, c.qty, c.addons);
 
-export function emailSubject(id: string, c: Commission): string {
-  return headerSafe(`New commission ${id}: ${c.services.join(', ')}${c.speed === 'rush' ? ' [RUSH 12h]' : ''} · est. ${usd(estimateOf(c).total)}`);
+export function emailSubject(id: string, c: Commission, p: Pricing = bundledPricing): string {
+  return headerSafe(`New commission ${id}: ${c.services.join(', ')}${c.speed === 'rush' ? ` [RUSH ${p.catalog.rush.hours}h]` : ''} · est. ${usd(estimateOf(c, p).total)}`);
 }
 
 /** Plain-text summary used as the notification email body. */
-export function emailText(id: string, c: Commission, fileLines: string[], filesHeading: string): string {
+export function emailText(id: string, c: Commission, fileLines: string[], filesHeading: string, p: Pricing = bundledPricing): string {
   return [
     `Request ID: ${id}`,
     `Services:   ${c.services.join(', ')}`,
-    `Delivery:   ${c.speed === 'rush' ? RUSH_LABEL.toUpperCase() : 'Standard 24–72h'}`,
+    `Delivery:   ${c.speed === 'rush' ? p.RUSH_LABEL.toUpperCase() : 'Standard 24–72h'}`,
     `Budget:     ${c.budget || '—'}`,
     `Deadline:   ${c.deadline || 'flexible'}`,
     `Name:       ${c.name}`,
@@ -145,7 +145,7 @@ export function emailText(id: string, c: Commission, fileLines: string[], filesH
     ...(c.services.includes('room') ? [`Room size:  ${c.roomSize || '—'}`, `Keep:       ${c.roomKeep || '—'}`] : []),
     '',
     'Estimate (what the client saw):',
-    ...estimateLines(estimateOf(c)),
+    ...p.estimateLines(estimateOf(c, p)),
     '',
     'Brief:',
     c.brief,
@@ -183,10 +183,10 @@ export type ClientEmail = { subject: string; text: string; html: string };
  * "Got it" email to the client: request ID, what they picked and the estimate. It deliberately leaves out the brief
  * and any other free text (the address is unverified, so this must not work as a relay for someone else's message).
  */
-export function clientEmail(id: string, c: Commission, opts: { replyHours: number; payment: string; site: string }): ClientEmail {
-  const e = estimateOf(c);
+export function clientEmail(id: string, c: Commission, opts: { replyHours: number; payment: string; site: string }, p: Pricing = bundledPricing): ClientEmail {
+  const e = estimateOf(c, p);
   const hi = greetingName(c.name);
-  const delivery = c.speed === 'rush' ? RUSH_LABEL : 'Standard 24–72h';
+  const delivery = c.speed === 'rush' ? p.RUSH_LABEL : 'Standard 24–72h';
   const subject = headerSafe(`Got your request ${id} · 1202 Studio`);
   const text = [
     `Hi${hi ? ` ${hi}` : ''},`,
@@ -199,7 +199,7 @@ export function clientEmail(id: string, c: Commission, opts: { replyHours: numbe
     `Deadline: ${c.deadline || 'flexible'}`,
     '',
     'Estimate:',
-    ...estimateLines(e),
+    ...p.estimateLines(e),
     '',
     `Payment after you approve the quote: ${opts.payment}.`,
     'To add files or details, reply to this email.',
@@ -213,7 +213,7 @@ export function clientEmail(id: string, c: Commission, opts: { replyHours: numbe
   const rows = [
     ...e.lines.map((l) => row(l.unit ? `${l.title} (${l.qty} × ${usd(l.price)})` : l.addon ? `+ ${l.title}` : l.title, usd(l.subtotal))),
     ...(e.bulk ? [row('Bulk discount', `−${usd(-e.bulk)}`)] : []),
-    ...(e.rush ? [row('Rush 12h', `+${usd(e.rush)}`)] : []),
+    ...(e.rush ? [row(`Rush ${p.catalog.rush.hours}h`, `+${usd(e.rush)}`)] : []),
     row('Estimate', usd(e.total), true),
   ].join('');
   const html = `<!doctype html><html><body style="margin:0;background:#e4e6e1;font-family:Arial,Helvetica,sans-serif;color:#1b2440">

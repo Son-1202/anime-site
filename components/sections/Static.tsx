@@ -1,13 +1,13 @@
 // Server-rendered sections: no client JS of their own. Their scroll motion (wipes, reveals, heading drops,
 // stat scrambles) is attached by <PageMotion /> through data attributes.
-import { faq, site } from '@/lib/content';
+import { bundledContent, type Content } from '@/lib/content';
 import Link from 'next/link';
 import Picture from '@/components/Picture';
 import Icon from '@/components/ui/Icon';
 
 type Style = React.CSSProperties & Record<`--${string}`, string>;
 
-export function Process() {
+export function Process({ content: { site } = bundledContent }: { content?: Content }) {
   return (
     <section id="process" className="band sec" data-scene="night" aria-labelledby="procTitle" style={{ paddingTop: 0, '--prev-bg': 'var(--void)' } as Style}>
       <div className="wipe" />
@@ -47,7 +47,7 @@ export function Process() {
   );
 }
 
-export function About() {
+export function About({ content: { site } = bundledContent }: { content?: Content }) {
   const a = site.about;
   return (
     <section id="about" className="band sec" data-scene="day" data-wipe="slash" aria-labelledby="aboutTitle" style={{ '--prev-bg': 'var(--void)' } as Style}>
@@ -94,7 +94,7 @@ export function About() {
   );
 }
 
-export function Faq() {
+export function Faq({ content: { site, faq } = bundledContent }: { content?: Content }) {
   return (
     <section id="faq" className="band sec" data-scene="day" aria-labelledby="faqTitle" style={{ paddingTop: 0, '--prev-bg': 'var(--paper)' } as Style}>
       <div className="wipe" />
@@ -142,7 +142,7 @@ export function Faq() {
   );
 }
 
-export function Footer({ home = true }: { home?: boolean }) {
+export function Footer({ home = true, content: { site } = bundledContent }: { home?: boolean; content?: Content }) {
   return (
     <footer className="band" data-scene="night" style={{ '--prev-bg': 'var(--void)' } as Style}>
       <div className="wipe" />

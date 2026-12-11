@@ -2,9 +2,10 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { fontVars } from './fonts';
 import { site } from '@/lib/content';
+import { getContent } from '@/lib/live';
 import MotionRoot from '@/components/motion/MotionRoot';
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.title, template: `%s · ${site.name}` },
   description: site.description,
@@ -28,6 +29,18 @@ export const metadata: Metadata = {
     apple: '/assets/brand/apple-touch-icon.png',
   },
 };
+
+/** Title and description follow the Website tab in Workdesk (lib/live.ts). */
+export async function generateMetadata(): Promise<Metadata> {
+  const { site: s } = await getContent();
+  return {
+    ...baseMetadata,
+    title: { default: s.title, template: `%s · ${site.name}` },
+    description: s.description,
+    openGraph: { ...baseMetadata.openGraph, title: s.title, description: s.description },
+    twitter: { ...baseMetadata.twitter, title: s.title, description: s.description },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: '#E4E6E1',

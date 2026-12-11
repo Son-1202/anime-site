@@ -3,7 +3,8 @@ import { useEffect, useRef } from 'react';
 import { gsap, useGSAP } from '@/lib/motion/gsap';
 import { prefersReduced } from '@/lib/motion/reduced';
 import { lockScroll } from '@/lib/motion/scroll';
-import { formatPrice, services, work } from '@/lib/content';
+import { formatPrice } from '@/lib/content';
+import { useContent } from '@/components/ContentProvider';
 import Picture from '@/components/Picture';
 import { BeforeAfterDemo, CharacterDemo, DeviceDemo, EvolutionDemo, LensDemo } from './demos';
 import Icon from '@/components/ui/Icon';
@@ -27,6 +28,7 @@ export default function Panel({
   onClose: () => void;
   onCommission: (serviceId?: string) => void;
 }) {
+  const { services, work } = useContent();
   const root = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
@@ -162,18 +164,20 @@ export default function Panel({
         <p className="lead">{w.meta}</p>
         <Picture className="panel-img" src={w.image} alt={w.title} sizes="(max-width: 900px) 100vw, 560px" loading="eager" />
         <dl className="case-dl">
-          <div>
-            <dt>Brief</dt>
-            <dd>{w.brief}</dd>
-          </div>
-          <div>
-            <dt>What I did</dt>
-            <dd>{w.did}</dd>
-          </div>
-          <div>
-            <dt>Result</dt>
-            <dd>{w.result}</dd>
-          </div>
+          {(
+            [
+              ['Brief', w.brief],
+              ['What I did', w.did],
+              ['Result', w.result],
+            ] as const
+          )
+            .filter(([, v]) => v)
+            .map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
         </dl>
         <p>
           <a

@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap, useGSAP } from '@/lib/motion/gsap';
 import { prefersReduced } from '@/lib/motion/reduced';
-import { services, site } from '@/lib/content';
+import { useContent } from '@/components/ContentProvider';
 import Picture from '@/components/Picture';
 import { useUI } from '@/components/ui/UIProvider';
 import Icon from '@/components/ui/Icon';
@@ -11,6 +11,7 @@ const HUD_PATHS = ['M0 14V0H14', 'M86 0H100V14', 'M100 86V100H86', 'M14 100H0V86
 
 /** EP.01 services (day). Card hover/focus: HUD corners DrawSVG in, pulse, sticker peel, speed lines (MOTION.md §2 #6). */
 export default function Services() {
+  const { services, site } = useContent();
   const root = useRef<HTMLElement>(null);
   const ui = useUI();
 

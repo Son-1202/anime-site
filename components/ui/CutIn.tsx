@@ -3,7 +3,7 @@ import { forwardRef, useImperativeHandle, useRef } from 'react';
 import { gsap } from '@/lib/motion/gsap';
 import { flash, thump } from '@/lib/motion/fx';
 import { prefersReduced } from '@/lib/motion/reduced';
-import { site } from '@/lib/content';
+import { useContent } from '@/components/ContentProvider';
 import Picture from '@/components/Picture';
 
 export interface CutInHandle {
@@ -43,6 +43,7 @@ function burst(anchor: HTMLElement) {
  * Decorative: the form's aria-live region announces the same message, so this is aria-hidden.
  */
 const CutIn = forwardRef<CutInHandle>(function CutIn(_, ref) {
+  const { site } = useContent();
   const el = useRef<HTMLDivElement>(null);
   const sfx = useRef<HTMLImageElement>(null);
   const ref_ = useRef<HTMLElement>(null);

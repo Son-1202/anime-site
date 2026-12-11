@@ -36,6 +36,8 @@ import {
 import { turnstileOn } from '@/lib/turnstile-hosts';
 import site from '@/content/site.json';
 import { sendToWorkdesk } from '@/shared/workdesk';
+import { getContent, liveCatalog } from '@/lib/live';
+import { bundledPricing, pricingFor } from '@/shared/pricing';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -62,7 +64,10 @@ export async function POST(req: Request): Promise<Response> {
 
   if (String(fd.get('website') ?? '').trim()) return json({ ok: true, id: 'ok' }); // honeypot
 
-  const v = validate(fd);
+  // Same live price list the page showed (lib/live.ts), so the emails match the estimate the client saw.
+  const cat = await liveCatalog();
+  const p = cat ? pricingFor(cat) : bundledPricing;
+  const v = validate(fd, p);
   if (!v.ok) return json({ ok: false, errors: v.errors }, 422);
   const f = checkFiles(fd, VERCEL_MAX_UPLOAD);
   if (f.error) return json({ ok: false, errors: { refs: f.error } }, 422);
@@ -110,7 +115,7 @@ export async function POST(req: Request): Promise<Response> {
       from: process.env.RESEND_FROM ?? '1202 Studio Forms <onboarding@resend.dev>',
       to: [notifyTo],
       reply_to: c.email,
-      subject: emailSubject(id, c),
+      subject: emailSubject(id, c, p),
       text: emailText(
         id,
         c,
@@ -120,6 +125,7 @@ export async function POST(req: Request): Promise<Response> {
           ...(wd && !wd.ok ? [`WORKDESK INTAKE FAILED (${wd.status}): the uploaded files wait in Workdesk for 24 h as ${uploadIds.join(', ')}`] : []),
         ],
         'Reference files:',
+        p,
       ),
       attachments,
     }),
@@ -142,7 +148,8 @@ export async function POST(req: Request): Promise<Response> {
 
   // Confirmation to the client. Best effort: the request is already recorded by the email above.
   if (process.env.RESEND_FROM && process.env.CLIENT_CONFIRM !== '0') {
-    const m = clientEmail(id, c, { replyHours: 12, payment: site.payment, site: site.url });
+    const { site: live } = await getContent();
+    const m = clientEmail(id, c, { replyHours: 12, payment: live.payment, site: site.url }, p);
     const cr = await fetch(resendUrl, {
       method: 'POST',
       headers: { authorization: `Bearer ${apiKey}`, 'content-type': 'application/json' },
@@ -162,7 +169,7 @@ export async function POST(req: Request): Promise<Response> {
     }).catch((e: unknown) => console.error('agent webhook failed', e));
   }
 
-  return json({ ok: true, id, estimate: estimateOf(c).total });
+  return json({ ok: true, id, estimate: estimateOf(c, p).total });
 }
 
 export function GET(): Response {

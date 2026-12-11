@@ -64,4 +64,14 @@ export const faq = faqJson as { items: FaqItem[] };
 export const site = siteJson;
 export type Site = typeof siteJson;
 
+/** Everything the page renders from content: the bundled JSON, or the live Workdesk version (lib/live.ts). */
+export interface Content {
+  site: Site;
+  services: ServicesContent;
+  work: WorkContent;
+  faq: { items: FaqItem[] };
+}
+
+export const bundledContent: Content = { site, services, work, faq };
+
 export const formatPrice = (s: Pick<Service, 'price' | 'unit'>) => `$${s.price}${s.unit ? ` / ${s.unit}` : ''}`;
