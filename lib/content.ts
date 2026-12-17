@@ -28,6 +28,8 @@ export interface Service {
 export interface ServicesContent {
   rush: { hours: number; surcharge: number; label: string };
   bulk: { minImages: number; discount: number; label: string };
+  /** Smallest order in USD; 0 or missing = no minimum. */
+  minOrder?: number;
   items: Service[];
 }
 

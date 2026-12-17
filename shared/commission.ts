@@ -214,6 +214,7 @@ export function clientEmail(id: string, c: Commission, opts: { replyHours: numbe
     ...e.lines.map((l) => row(l.unit ? `${l.title} (${l.qty} × ${usd(l.price)})` : l.addon ? `+ ${l.title}` : l.title, usd(l.subtotal))),
     ...(e.bulk ? [row('Bulk discount', `−${usd(-e.bulk)}`)] : []),
     ...(e.rush ? [row(`Rush ${p.catalog.rush.hours}h`, `+${usd(e.rush)}`)] : []),
+    ...(e.minimum ? [row(`Minimum order ${usd(p.MIN_ORDER)}`, `+${usd(e.minimum)}`)] : []),
     row('Estimate', usd(e.total), true),
   ].join('');
   const html = `<!doctype html><html><body style="margin:0;background:#e4e6e1;font-family:Arial,Helvetica,sans-serif;color:#1b2440">

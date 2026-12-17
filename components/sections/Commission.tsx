@@ -25,7 +25,7 @@ const isRef = (f: File) => f.type.startsWith('image/') || f.type === 'applicatio
 /** EP.04 commission form (night, iris). Contract: worker/README.md (POST multipart to /api/commission). */
 export default function Commission() {
   const { services, site } = useContent();
-  const { ADDONS, estimate } = usePricing();
+  const { ADDONS, MIN_ORDER, estimate } = usePricing();
   const F = site.form;
   const ui = useUI();
   const root = useRef<HTMLElement>(null);
@@ -648,6 +648,12 @@ export default function Commission() {
                   <dd>+{usd(est.rush)}</dd>
                 </div>
               ) : null}
+              {est.minimum ? (
+                <div className="est-row">
+                  <dt>MIN. ORDER {usd(MIN_ORDER)}</dt>
+                  <dd>+{usd(est.minimum)}</dd>
+                </div>
+              ) : null}
               <dt>ESTIMATE</dt>
               <dd>{est.total ? usd(est.total) : '—'}</dd>
             </dl>
@@ -663,7 +669,7 @@ export default function Commission() {
               </div>
             </div>
             <p className="est">
-              Estimate from the listed prices. Final quote by email; nothing is charged until you approve it. {services.bulk.label}. Payment: {site.payment}.
+              Estimate from the listed prices. Final quote by email; nothing is charged until you approve it. {services.bulk.label}.{MIN_ORDER ? ` Minimum order ${usd(MIN_ORDER)}.` : ''} Payment: {site.payment}.
             </p>
           </aside>
         </div>

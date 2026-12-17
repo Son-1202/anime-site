@@ -133,7 +133,7 @@ export default function Panel({
           ))}
         </ul>
         <p className="lead" style={{ fontSize: 15 }}>
-          Rush: {services.rush.label}. Bulk: {services.bulk.label}.
+          Rush: {services.rush.label}. Bulk: {services.bulk.label}.{services.minOrder ? ` Minimum order $${services.minOrder}.` : ''}
         </p>
         <p style={{ marginTop: 26 }}>
           <a

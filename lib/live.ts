@@ -111,6 +111,8 @@ export function mergeServices(base: ServicesContent, live: Json): ServicesConten
       discount: ratio(bulk.discount) !== null && (bulk.discount as number) < 1 ? (bulk.discount as number) : base.bulk.discount,
       label: shaped(base.bulk.label, bulk.label),
     },
+    // Workdesk sets it in Services & prices; 0 means no minimum. Missing (older Workdesk) keeps the bundled value.
+    minOrder: money(live.minOrder, 1000) ?? base.minOrder,
     items,
   };
 }

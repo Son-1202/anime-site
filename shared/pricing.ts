@@ -8,6 +8,7 @@
  *   - bulk: `bulk.discount` off the per-unit lines when their quantities add up to `bulk.minImages` or more
  *   - add-ons (`addons` on a service, e.g. the room shopping list) are flat per order, never bulk-discounted
  *   - rush: `rush.surcharge` on the total after the bulk discount
+ *   - minimum order: `minOrder` (USD, optional, 0 = none); a smaller order is topped up to it, after rush
  * It is an estimate ("from" prices); the final quote is sent by email.
  */
 import bundled from '../content/services.json';
@@ -20,6 +21,8 @@ export type CatalogItem = { id: string; title: string; price: number; unit: stri
 export type Catalog = {
   rush: { hours: number; surcharge: number; label: string };
   bulk: { minImages: number; discount: number; label: string };
+  /** Smallest order in USD; 0 or missing = no minimum. */
+  minOrder?: number;
   items: CatalogItem[];
 };
 
@@ -33,6 +36,8 @@ export type Estimate = {
   bulk: number;
   /** positive or 0 */
   rush: number;
+  /** top-up to the minimum order, positive or 0 */
+  minimum: number;
   total: number;
 };
 
@@ -54,6 +59,8 @@ export type Pricing = {
   UNIT_SERVICES: string[];
   /** "Rush 12h (+50%)" */
   RUSH_LABEL: string;
+  /** Smallest order in USD, 0 = none. */
+  MIN_ORDER: number;
   estimate: (services: readonly string[], speed: string, qty?: Readonly<Record<string, number>>, addons?: readonly string[]) => Estimate;
   /** Plain-text breakdown for emails, one line per item. */
   estimateLines: (e: Estimate) => string[];
@@ -63,6 +70,7 @@ export type Pricing = {
 export function pricingFor(catalog: Catalog): Pricing {
   const ADDONS: Addon[] = catalog.items.flatMap((s) => (s.addons ?? []).map((a) => ({ ...a, key: `${s.id}:${a.id}`, service: s.id })));
   const UNIT_SERVICES = catalog.items.filter((s) => s.unit).map((s) => s.id);
+  const MIN_ORDER = typeof catalog.minOrder === 'number' && Number.isFinite(catalog.minOrder) && catalog.minOrder > 0 ? catalog.minOrder : 0;
 
   function estimate(services: readonly string[], speed: string, qty: Readonly<Record<string, number>> = {}, addons: readonly string[] = []): Estimate {
     const lines: EstimateLine[] = catalog.items
@@ -79,21 +87,24 @@ export function pricingFor(catalog: Catalog): Pricing {
     const unitSum = lines.filter((l) => l.unit).reduce((t, l) => t + l.subtotal, 0);
     const bulk = units >= catalog.bulk.minImages ? -round2(unitSum * catalog.bulk.discount) : 0;
     const rush = speed === 'rush' ? round2((subtotal + bulk) * catalog.rush.surcharge) : 0;
-    return { lines, subtotal, bulk, rush, total: round2(subtotal + bulk + rush) };
+    const pre = round2(subtotal + bulk + rush);
+    const minimum = lines.length && pre < MIN_ORDER ? round2(MIN_ORDER - pre) : 0;
+    return { lines, subtotal, bulk, rush, minimum, total: round2(pre + minimum) };
   }
 
   function estimateLines(e: Estimate): string[] {
     const out = e.lines.map((l) => `  ${l.addon ? '+ ' : ''}${l.title}${l.unit ? ` (${l.qty} ${l.unit}${l.qty > 1 ? 's' : ''} × ${usd(l.price)})` : ''}: ${usd(l.subtotal)}`);
     if (e.bulk) out.push(`  Bulk ${catalog.bulk.minImages}+ (−${Math.round(catalog.bulk.discount * 100)}%): −${usd(-e.bulk)}`);
     if (e.rush) out.push(`  Rush ${catalog.rush.hours}h (+${Math.round(catalog.rush.surcharge * 100)}%): +${usd(e.rush)}`);
+    if (e.minimum) out.push(`  Minimum order ${usd(MIN_ORDER)}: +${usd(e.minimum)}`);
     out.push(`  Estimate: ${usd(e.total)} (final quote by email)`);
     return out;
   }
 
   const RUSH_LABEL = `Rush ${catalog.rush.hours}h (+${Math.round(catalog.rush.surcharge * 100)}%)`;
-  return { catalog, ADDONS, UNIT_SERVICES, RUSH_LABEL, estimate, estimateLines };
+  return { catalog, ADDONS, UNIT_SERVICES, RUSH_LABEL, MIN_ORDER, estimate, estimateLines };
 }
 
 /** The catalog bundled with this build (content/services.json). */
 export const bundledPricing = pricingFor(bundled as Catalog);
-export const { ADDONS, UNIT_SERVICES, RUSH_LABEL, estimate, estimateLines } = bundledPricing;
+export const { ADDONS, UNIT_SERVICES, RUSH_LABEL, MIN_ORDER, estimate, estimateLines } = bundledPricing;

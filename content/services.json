@@ -1,6 +1,7 @@
 {
   "rush": { "hours": 12, "surcharge": 0.5, "label": "12h rush +50%" },
-  "bulk": { "minImages": 10, "discount": 0.2, "label": "10+ images −20%" },
+  "bulk": { "minImages": 10, "discount": 0.1, "label": "10+ images −10%" },
+  "minOrder": 15,
   "items": [
     {
       "id": "mascot",
