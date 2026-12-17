@@ -271,6 +271,10 @@ html.js .mega { opacity: 0; animation: reveal 0s 3.6s forwards; }
 @media (max-width: 640px) {
   .svc-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 calc(-1 * var(--gutter)); padding: 10px var(--gutter) 18px; scrollbar-width: none; scroll-padding-inline: var(--gutter); }
   .svc-grid::-webkit-scrollbar { display: none; }
+  /* sideways only: the hover speed-lines (inset -30%) made the row ~120px taller than itself, so on phones a
+     vertical swipe scrolled the cards up inside the row instead of scrolling the page */
+  .svc-grid { overflow-y: hidden; overscroll-behavior-x: contain; }
+  .svc .speed { display: none; }
   .svc { flex: 0 0 85%; scroll-snap-align: center; }
 }
 .svc-count { display: none; font: 700 12px/1 var(--f-mono); letter-spacing: .14em; margin-top: 10px; }
